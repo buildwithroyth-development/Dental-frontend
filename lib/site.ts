@@ -1,0 +1,174 @@
+/* Site content, taken from the clinic's content document. */
+export const site = {
+  "name": "Dr. Bobby Thomas Dental & Implant Centre",
+  "phone": "+91 90360 31742",
+  "phoneHref": "tel:+919036031742",
+  "whatsapp": "https://wa.me/919036031742"
+};
+
+export type Treatment = { id: string; name: string; short: string };
+export const treatments: Treatment[] = [
+  {
+    "id": "general-dentistry",
+    "name": "General Dentistry",
+    "short": "Routine dental examinations, fillings and restorative procedures to maintain oral health and address common dental problems."
+  },
+  {
+    "id": "teeth-cleaning",
+    "name": "Teeth Cleaning & Scaling",
+    "short": "Professional dental cleaning to remove plaque and hardened deposits, supporting healthier teeth and gums."
+  },
+  {
+    "id": "gum-periodontal",
+    "name": "Gum & Periodontal Therapy",
+    "short": "Dental care focused on gum health, including the assessment and management of bleeding gums, gum inflammation and periodontal conditions."
+  },
+  {
+    "id": "root-canal",
+    "name": "Root Canal Treatment",
+    "short": "Treatment to address infection or inflammation inside a tooth while helping preserve the natural tooth wherever possible."
+  },
+  {
+    "id": "dental-implants",
+    "name": "Dental Implants",
+    "short": "Implant-based tooth replacement options designed to restore the function and appearance of missing teeth."
+  },
+  {
+    "id": "cosmetic-dentistry",
+    "name": "Cosmetic & Aesthetic Dentistry",
+    "short": "Dental treatments that enhance the appearance of your smile through options such as whitening, veneers and smile design."
+  },
+  {
+    "id": "crowns-bridges",
+    "name": "Crowns & Bridges",
+    "short": "Restorative dental solutions to strengthen damaged teeth or replace missing teeth while maintaining a natural-looking appearance."
+  },
+  {
+    "id": "orthodontics",
+    "name": "Orthodontics",
+    "short": "Braces and clear aligner options to improve tooth alignment and address bite-related concerns."
+  },
+  {
+    "id": "pediatric-dentistry",
+    "name": "Pediatric Dentistry",
+    "short": "Preventive and general dental care for children, with an emphasis on comfortable dental visits and healthy oral habits."
+  },
+  {
+    "id": "tmj-facial-pain",
+    "name": "TMJ & Facial Pain",
+    "short": "Assessment and management of jaw joint discomfort, jaw clicking, teeth grinding and related facial pain concerns."
+  },
+  {
+    "id": "dentofacial-care",
+    "name": "Dentofacial Care",
+    "short": "Care that looks at how your teeth, jaws, bite and facial structure work together to support comfort, function and appearance."
+  }
+];
+
+export type Doctor = { id: string; name: string; role: string; photo?: string };
+export const doctors: Doctor[] = [
+  {
+    "id": "bobby-thomas",
+    "name": "Dr. Bobby Thomas",
+    "role": "Dentist & Implantologist",
+    "photo": "doctor-bobby-thomas"
+  },
+  {
+    "id": "heena",
+    "name": "Dr. Heena",
+    "role": "Prosthodontist"
+  },
+  {
+    "id": "saad-ahmed",
+    "name": "Dr. Saad Ahmed",
+    "role": "Resident Dentist – Fellowship in Endodontics",
+    "photo": "doctor-saad-ahmed"
+  },
+  {
+    "id": "vandana-ramesh",
+    "name": "Dr. Vandana Ramesh",
+    "role": "General Dentist"
+  },
+  {
+    "id": "pranav",
+    "name": "Dr. Pranav",
+    "role": "Clinic Dentist",
+    "photo": "doctor-pranav"
+  },
+  {
+    "id": "amit-asudani",
+    "name": "Dr. Amit Asudani",
+    "role": "Orthodontics, Clear Aligners & Smile Design",
+    "photo": "doctor-amit-asudani"
+  }
+];
+
+export type Clinic = { id: string; name: string; label: string; address: string; areas: string[]; map: string; tech: string[] };
+export const clinics: Clinic[] = [
+  {
+    "id": "egl",
+    "name": "EGL, Domlur",
+    "label": "EGL – Embassy Golf Links",
+    "address": "First Floor, Above Pyramid Food Court, EGL Embassy Golf Links, Domlur, Bengaluru.",
+    "areas": [
+      "Domlur",
+      "Indiranagar",
+      "Embassy Golf Links"
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=Pyramid+Food+Court+Embassy+Golf+Links+Domlur+Bengaluru",
+    "tech": [
+      "Laser Dentistry",
+      "Digital Dental Scanning",
+      "Scano Air"
+    ]
+  },
+  {
+    "id": "magrath",
+    "name": "Magrath Road, Ashok Nagar",
+    "label": "Magrath Road – Opp. Garuda Mall",
+    "address": "3rd Floor, Sadat Court, Magrath Road, Opposite Garuda Mall, Bengaluru, Karnataka – 560025.",
+    "areas": [
+      "MG Road",
+      "Ashok Nagar",
+      "Richmond Road",
+      "Central Bengaluru"
+    ],
+    "map": "https://www.google.com/maps/search/?api=1&query=Sadat+Court+Magrath+Road+Bengaluru+560025",
+    "tech": [
+      "Laser Dentistry",
+      "Digital Dental Scanning",
+      "Dental Microscope"
+    ]
+  }
+];
+
+export const faqs: [question: string, answer: string][] = [
+  [
+    "How can I book an appointment?",
+    "You can book an appointment through our website, contact our clinic directly or reach out to us through WhatsApp."
+  ],
+  [
+    "What should I bring for my first dental consultation?",
+    "You may bring previous dental records, X-rays, relevant medical information and a list of any dental concerns you would like to discuss."
+  ],
+  [
+    "How do I know which dental treatment is right for me?",
+    "Our dentist will examine your teeth and gums, understand your concerns and explain the suitable treatment options based on your dental condition."
+  ],
+  [
+    "Do you provide dental implant treatment?",
+    "Yes. Dental implant consultations and treatment options are available. Suitability depends on individual oral health and clinical assessment."
+  ],
+  [
+    "Do you provide pre-wedding smile consultations?",
+    "Yes. You can enquire about a pre-wedding smile consultation to explore teeth whitening, smile design and other suitable cosmetic dental options."
+  ],
+  [
+    "How much does dental treatment cost?",
+    "The cost depends on the treatment required, the complexity of the dental condition and the individual treatment plan. Contact our clinic for consultation and fee details."
+  ],
+  [
+    "Where is the dental clinic located?",
+    "The clinic website lists locations at Magrath Road, Ashok Nagar and Domlur, Bengaluru. Please confirm the current operating locations before visiting."
+  ]
+];
