@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Photo } from "./Photo";
+import { Photo } from "@/components/shared/Photo";
 import { Shapes } from "@/components/shared/Shapes";
 
 export function PreWedding() {

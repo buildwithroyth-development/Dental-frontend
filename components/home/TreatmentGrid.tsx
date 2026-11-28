@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { treatments } from "@/lib/site";
-import { Photo } from "./Photo";
+import { Photo } from "@/components/shared/Photo";
 
 type Filter = "all" | "everyday" | "restore" | "smile";
 

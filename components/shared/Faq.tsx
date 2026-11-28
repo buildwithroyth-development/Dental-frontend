@@ -1,7 +1,6 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { faqs } from "@/lib/site";
 
 const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 const running = new WeakMap<HTMLDetailsElement, Animation>();
@@ -42,11 +41,11 @@ function toggle(event: MouseEvent<HTMLElement>) {
   }
 }
 
-export function Faq() {
+export function Faq({ items }: { items: [question: string, answer: string][] }) {
   return (
     <div data-reveal="fade">
       <div className="faq">
-        {faqs.map(([question, answer]) => (
+        {items.map(([question, answer]) => (
           <details key={question}>
             <summary onClick={toggle}>{question}<span className="pm" aria-hidden="true" /></summary>
             <div className="ans"><div className="ans-in">{answer}</div></div>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site, treatments } from "@/lib/site";
 import { images } from "@/lib/images";
-import { Photo } from "@/components/home/Photo";
+import { Photo } from "@/components/shared/Photo";
 import { Brand } from "./Brand";
 
 const Chevron = () => (

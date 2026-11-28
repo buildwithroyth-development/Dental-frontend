@@ -5,10 +5,16 @@ import { Footer } from "@/components/site/Footer";
 /* order matters: later sheets refine earlier ones */
 import "./styles/base.css";
 import "./styles/sections.css";
+import "./styles/pages.css";
 import "./styles/home.css";
 import "./styles/motion.css";
 import "./styles/story.css";
 import "./styles/treatments.css";
+import "./styles/treatment.css";
+import "./styles/doctor.css";
+import "./styles/contact.css";
+import "./styles/careers.css";
+import "./styles/about.css";
 import "./styles/fx.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SplitWords } from "@/components/shared/SplitWords";
-import { TeamGrid } from "./TeamGrid";
+import { TeamGrid } from "@/components/shared/TeamGrid";
 import { Shapes } from "@/components/shared/Shapes";
 
 export function Doctors() {

@@ -8,14 +8,19 @@ export function startEffects(root: HTMLElement) {
   const reduce = prefersReducedMotion();
   const fine = hasFinePointer();
 
+  headlines(root, cleanup);
+  ambience(root, cleanup);
+  pageShapes(root, cleanup);
   stagger(root);
   icons(root);
   reveals(root, cleanup, reduce);
   countUp(root, cleanup, reduce);
+  groupPhoto(root, cleanup, reduce, fine);
   shapes(root, cleanup, reduce, fine);
   if (!reduce) {
     layers(root, cleanup);
     arcs(root, cleanup);
+    stepRails(root, cleanup);
   }
   if (fine) spotlight(root, cleanup);
   if (fine && !reduce) {
@@ -34,7 +39,7 @@ function stagger(root: HTMLElement) {
 
 /* Line icons draw themselves in */
 function icons(root: HTMLElement) {
-  all<SVGSVGElement>(".key-ic svg, .wcard .badge svg, .safety-line svg", root).forEach((svg) => {
+  all<SVGSVGElement>(".key-ic svg, .wcard .badge svg, .safety-line svg, .tech-card .ico svg", root).forEach((svg) => {
     svg.classList.add("draw-ic");
     all("path, rect, circle, line, polyline, ellipse", svg).forEach((shape) => shape.setAttribute("pathLength", "1"));
   });
@@ -42,7 +47,7 @@ function icons(root: HTMLElement) {
 
 function reveals(root: HTMLElement, cleanup: Cleanup, reduce: boolean) {
   const items = all("[data-reveal]:not(.in)", root);
-  const photos = all("[data-uncover]:not(.in)", root);
+  const photos = all("[data-uncover]:not(.in), [data-mask]:not(.in)", root);
   if (reduce) {
     [...items, ...photos].forEach((el) => el.classList.add("in"));
     return;
@@ -84,31 +89,34 @@ function reveals(root: HTMLElement, cleanup: Cleanup, reduce: boolean) {
   });
 }
 
-/* "30+" counts up once when it comes into view (the final value is already in the HTML) */
+/* Figures such as "30+" count up once when they come into view (the final value is already in the HTML) */
 function countUp(root: HTMLElement, cleanup: Cleanup, reduce: boolean) {
-  const el = root.querySelector<HTMLElement>("#yrs");
-  if (!el || reduce) return;
-  let frame = 0;
-  el.textContent = "0";
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
+  if (reduce) return;
+  all("#yrs, [data-count]", root).forEach((el) => {
+    const final = el.textContent ?? "";
+    const target = Number(el.dataset.count ?? final);
+    let frame = 0;
+    el.textContent = "0";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const began = performance.now();
+        const tick = (now: number) => {
+          const p = Math.max(0, Math.min(1, (now - began) / 1400));
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(el);
+    cleanup.add(() => {
       observer.disconnect();
-      const start = performance.now();
-      const tick = (now: number) => {
-        const p = Math.max(0, Math.min(1, (now - start) / 1400));
-        el.textContent = String(Math.round(30 * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
-    },
-    { threshold: 0.6 },
-  );
-  observer.observe(el);
-  cleanup.add(() => {
-    observer.disconnect();
-    cancelAnimationFrame(frame);
-    el.textContent = "30";
+      cancelAnimationFrame(frame);
+      el.textContent = final;
+    });
   });
 }
 
@@ -117,7 +125,8 @@ function shapes(root: HTMLElement, cleanup: Cleanup, reduce: boolean, fine: bool
   const scale = reduce ? 0.4 : 1;
   const items = all(".shp .sh", root).map((el, i) => ({
     el,
-    section: el.closest("section")!,
+    /* null for the page-wide layer, whose shapes are measured one by one */
+    section: el.closest(".shp.pg") ? null : el.closest("section")!,
     speed: [0.08, -0.1, 0.14, -0.06][i % 4] * scale,
     drift: [14, -18, 10][i % 3] * scale,
   }));
@@ -129,9 +138,16 @@ function shapes(root: HTMLElement, cleanup: Cleanup, reduce: boolean, fine: bool
     y += (ty - y) * 0.07;
     const vh = innerHeight;
     items.forEach(({ el, section, speed, drift }) => {
-      const r = section.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) return;
-      const offset = r.top + r.height / 2 - vh / 2;
+      let offset: number;
+      if (section) {
+        const r = section.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        offset = r.top + r.height / 2 - vh / 2;
+      } else {
+        const middle = el.parentElement!.getBoundingClientRect().top + el.offsetTop + el.offsetHeight / 2;
+        if (middle < -300 || middle > vh + 300) return;
+        offset = middle - vh / 2;
+      }
       el.style.transform = `translate3d(${(x * drift).toFixed(1)}px,${(offset * speed + y * drift).toFixed(1)}px,0)`;
     });
     if (Math.abs(tx - x) > 0.002 || Math.abs(ty - y) > 0.002) kick();
@@ -197,7 +213,7 @@ function layers(root: HTMLElement, cleanup: Cleanup) {
 
 /* A soft light follows the pointer across cards */
 function spotlight(root: HTMLElement, cleanup: Cleanup) {
-  all(".t, .wcard, .key, .loc, .result", root).forEach((card) => {
+  all(".t, .wcard, .key, .loc, .result, .tech-card", root).forEach((card) => {
     card.classList.add("spot");
     cleanup.listen<PointerEvent>(card, "pointermove", (e) => {
       const r = card.getBoundingClientRect();
@@ -208,7 +224,8 @@ function spotlight(root: HTMLElement, cleanup: Cleanup) {
 }
 
 function magnetic(root: HTMLElement, cleanup: Cleanup) {
-  all(".btn:not(.btn-sm)", root).forEach((button) => {
+  /* the form's button is left alone: it can hydrate after this runs, and React would see the change */
+  all(".btn:not(.btn-sm):not([type=submit])", root).forEach((button) => {
     button.classList.add("mag");
     cleanup.listen<PointerEvent>(button, "pointermove", (e) => {
       const r = button.getBoundingClientRect();
@@ -262,6 +279,107 @@ function arcs(root: HTMLElement, cleanup: Cleanup) {
       const top = path.ownerSVGElement!.getBoundingClientRect().top;
       const t = Math.min(1, Math.max(0, (vh * 0.95 - top) / (vh * 0.45)));
       path.style.strokeDashoffset = String(length * (1 - t));
+    });
+  };
+  const kick = () => {
+    if (!request) request = requestAnimationFrame(frame);
+  };
+  cleanup.listen(window, "scroll", kick, { passive: true });
+  cleanup.listen(window, "resize", kick);
+  cleanup.add(() => cancelAnimationFrame(request));
+  frame();
+}
+
+/* Page titles rise word by word */
+function headlines(root: HTMLElement, cleanup: Cleanup) {
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => all("h1.split", root).forEach((h) => h.classList.add("go")));
+  });
+  cleanup.add(() => cancelAnimationFrame(frame));
+}
+
+/* Slow colour glows behind inner-page heroes */
+function ambience(root: HTMLElement, cleanup: Cleanup) {
+  all(".page-hero, .tp-hero", root).forEach((hero) => {
+    const glow = document.createElement("div");
+    glow.className = "amb";
+    glow.setAttribute("aria-hidden", "true");
+    glow.innerHTML = "<i></i><i></i><i></i>";
+    hero.prepend(glow);
+    cleanup.add(() => glow.remove());
+  });
+}
+
+/* Pages without hand-placed shapes get one layer of them behind the whole page */
+function pageShapes(root: HTMLElement, cleanup: Cleanup) {
+  if (root.querySelector(".shp")) return;
+  const forms = ["dia", "sq", "band", "tri", "dia", "bowl", "sq", "band"];
+  const tones = ["soft", "rose", "deep", "rose", ""];
+  const drifts = ["", "b", "c"];
+  const count = Math.max(3, Math.min(12, Math.round(root.scrollHeight / 640)));
+  const layer = document.createElement("div");
+  layer.className = "shp pg";
+  layer.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < count; i++) {
+    const form = forms[i % forms.length];
+    const size = [15, 11, 24, 9, 13, 20, 10, 26][i % 8];
+    let style = `top:${(((i + 0.35) / count) * 100).toFixed(1)}%;${i % 2 === 0 ? "left" : "right"}:${-3 - (i % 3) * 2.5}%;--t:${17 + ((i * 3) % 11)}s;--dl:-${(i * 5) % 13}s;`;
+    if (form === "band") style += `width:clamp(180px,${size}vw,420px);height:clamp(26px,${(size / 6).toFixed(1)}vw,56px);`;
+    else if (form === "bowl") style += `width:clamp(150px,${size * 0.8}vw,360px);height:clamp(60px,${(size * 0.35).toFixed(1)}vw,150px);`;
+    else style += `width:clamp(70px,${size * 0.8}vw,300px);aspect-ratio:1;`;
+    const shape = document.createElement("span");
+    shape.className = `sh ${form} ${tones[i % tones.length]} ${drifts[i % 3]}`;
+    shape.style.cssText = style;
+    shape.appendChild(document.createElement("i"));
+    layer.appendChild(shape);
+  }
+  root.prepend(layer);
+  root.classList.add("has-shapes");
+  cleanup.add(() => {
+    layer.remove();
+    root.classList.remove("has-shapes");
+  });
+}
+
+/* The doctors' group photograph rises into place and drifts toward the pointer */
+function groupPhoto(root: HTMLElement, cleanup: Cleanup, reduce: boolean, fine: boolean) {
+  const stage = root.querySelector<HTMLElement>(".group-pic");
+  const image = stage?.querySelector("img");
+  if (!stage || !image) return;
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      stage.classList.add("in");
+      observer.disconnect();
+    },
+    { threshold: 0.2 },
+  );
+  observer.observe(stage);
+  cleanup.add(() => observer.disconnect());
+  if (!fine || reduce) return;
+  cleanup.listen<PointerEvent>(stage, "pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    image.style.translate = `${(px * -22).toFixed(1)}px ${(py * -10).toFixed(1)}px`;
+  });
+  cleanup.listen(stage, "pointerleave", () => {
+    image.style.translate = "0 0";
+  });
+}
+
+/* The rail beside numbered steps fills with the scroll position */
+function stepRails(root: HTMLElement, cleanup: Cleanup) {
+  const lists = all("[data-steps]", root);
+  if (!lists.length) return;
+  let request = 0;
+  const frame = () => {
+    request = 0;
+    lists.forEach((list) => {
+      const r = list.getBoundingClientRect();
+      if (!r.height) return;
+      const t = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+      list.querySelector<HTMLElement>(".rail")!.style.transform = `scaleY(${t.toFixed(3)})`;
     });
   };
   const kick = () => {

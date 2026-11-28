@@ -18,6 +18,13 @@ const sections = {
   final: { set: "d", shapes: [["dia", "21s", "-2s"], ["tri soft b", "18s", "-6s"], ["bowl rose c", "25s", "-3s"]] },
   treatmentsHero: { set: "b", shapes: [["dia soft", "21s", "-4s"], ["sq rose b", "18s", "-2s"], ["band deep c", "26s", "-9s"]] },
   treatmentsIndex: { set: "c", shapes: [["tri rose", "20s", "-3s"], ["dia b", "17s", "-6s"], ["band soft c", "25s", "-1s"]] },
+  aboutHero: { set: "b", shapes: [["dia soft", "21s", "-4s"], ["sq rose b", "18s", "-2s"], ["band deep c", "26s", "-9s"]] },
+  aboutStory: { set: "d", shapes: [["dia rose", "21s", "-3s"], ["sq soft b", "18s", "-6s"], ["bowl c", "25s", "-1s"]] },
+  aboutPhilosophy: { set: "c", shapes: [["tri rose", "20s", "-3s"], ["dia b", "17s", "-6s"], ["band soft c", "25s", "-1s"]] },
+  aboutFounder: { set: "d", shapes: [["dia rose", "22s", "-5s"], ["sq deep b", "19s", "-2s"], ["bowl soft c", "24s", "-8s"]] },
+  aboutApproach: { set: "a", shapes: [["sq soft", "20s", "-2s"], ["band rose b", "23s", "-7s"], ["dia deep c", "16s", "-4s"]] },
+  aboutGallery: { set: "b", shapes: [["tri soft", "21s", "-6s"], ["dia rose b", "18s", "-1s"], ["band c", "27s", "-5s"]] },
+  aboutTeam: { set: "c", shapes: [["dia soft", "19s", "-3s"], ["sq rose b", "22s", "-8s"], ["tri deep c", "17s", "-2s"]] },
 } satisfies Record<string, Section>;
 
 export function Shapes({ name }: { name: keyof typeof sections }) {

@@ -2,14 +2,16 @@ import Link from "next/link";
 import { clinics, site } from "@/lib/site";
 import { Photo } from "./Photo";
 
-export function ClinicCards() {
+/** `listing` is the clinics page, where each name is a second-level heading. */
+export function ClinicCards({ listing }: { listing?: boolean }) {
+  const Heading = listing ? "h2" : "h3";
   return (
     <div className="locs">
       {clinics.map((c, i) => (
         <article className="card loc" data-reveal="" key={c.id}>
           <Photo name={`clinic-${c.id}`} alt={c.label} uncover delay={`${i * 140}ms`} />
           <div className="body">
-            <h3>{c.name}</h3>
+            <Heading className={listing ? "loc-name" : undefined}>{c.name}</Heading>
             <address>{c.address}</address>
             <ul className="chips" style={{ listStyle: "none", padding: 0, margin: 0 }}>
               {c.tech.map((name) => <li className="chip" key={name}>{name}</li>)}

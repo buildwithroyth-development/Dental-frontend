@@ -1,16 +1,39 @@
 import type { StaticImageData } from "next/image";
 import about1 from "@/public/images/about-1.jpg";
 import about2 from "@/public/images/about-2.jpg";
+import ba1 from "@/public/images/ba-1.jpg";
+import ba2 from "@/public/images/ba-2.jpg";
+import ba3 from "@/public/images/ba-3.jpg";
 import clinicEgl from "@/public/images/clinic-egl.jpg";
 import clinicMagrath from "@/public/images/clinic-magrath.jpg";
+import clinicDentistAtWork1 from "@/public/images/clinic/dentist-at-work-1.jpg";
+import clinicDentistAtWork2 from "@/public/images/clinic/dentist-at-work-2.jpg";
+import clinicDrBobbyAward from "@/public/images/clinic/dr-bobby-award.jpg";
+import clinicLounge from "@/public/images/clinic/lounge.jpg";
+import clinicReception from "@/public/images/clinic/reception.jpg";
+import clinicTreatmentRoom from "@/public/images/clinic/treatment-room.jpg";
+import clinicWaitingChairs from "@/public/images/clinic/waiting-chairs.jpg";
+import clinicWaitingHall from "@/public/images/clinic/waiting-hall.jpg";
+import clinicWaitingScano from "@/public/images/clinic/waiting-scano.jpg";
 import doctorAmitAsudani from "@/public/images/doctor-amit-asudani.png";
 import doctorBobbyThomas from "@/public/images/doctor-bobby-thomas.png";
 import doctorPranav from "@/public/images/doctor-pranav.png";
 import doctorSaadAhmed from "@/public/images/doctor-saad-ahmed.png";
+import doctorsGroup from "@/public/images/doctors-group.png";
 import galleryCosmetic01 from "@/public/images/gallery/cosmetic-01.jpg";
+import galleryOrtho01 from "@/public/images/gallery/ortho-01.jpg";
 import galleryOrtho02 from "@/public/images/gallery/ortho-02.jpg";
+import galleryOrtho03 from "@/public/images/gallery/ortho-03.jpg";
+import galleryOrtho04 from "@/public/images/gallery/ortho-04.jpg";
+import galleryOrtho05 from "@/public/images/gallery/ortho-05.jpg";
+import galleryOrtho06 from "@/public/images/gallery/ortho-06.jpg";
+import galleryOrtho07 from "@/public/images/gallery/ortho-07.jpg";
 import galleryOrtho08 from "@/public/images/gallery/ortho-08.jpg";
+import galleryOrtho09 from "@/public/images/gallery/ortho-09.jpg";
+import galleryOrtho10 from "@/public/images/gallery/ortho-10.jpg";
+import galleryOrtho11 from "@/public/images/gallery/ortho-11.jpg";
 import preWedding from "@/public/images/pre-wedding.jpg";
+import tourism from "@/public/images/tourism.jpg";
 import treatCosmeticDentistry from "@/public/images/treat-cosmetic-dentistry.jpg";
 import treatCrownsBridges from "@/public/images/treat-crowns-bridges.jpg";
 import treatDentalImplants from "@/public/images/treat-dental-implants.jpg";
@@ -27,16 +50,39 @@ import treatTmjFacialPain from "@/public/images/treat-tmj-facial-pain.jpg";
 export const images: Record<string, StaticImageData> = {
   "about-1": about1,
   "about-2": about2,
+  "ba-1": ba1,
+  "ba-2": ba2,
+  "ba-3": ba3,
   "clinic-egl": clinicEgl,
   "clinic-magrath": clinicMagrath,
+  "clinic/dentist-at-work-1": clinicDentistAtWork1,
+  "clinic/dentist-at-work-2": clinicDentistAtWork2,
+  "clinic/dr-bobby-award": clinicDrBobbyAward,
+  "clinic/lounge": clinicLounge,
+  "clinic/reception": clinicReception,
+  "clinic/treatment-room": clinicTreatmentRoom,
+  "clinic/waiting-chairs": clinicWaitingChairs,
+  "clinic/waiting-hall": clinicWaitingHall,
+  "clinic/waiting-scano": clinicWaitingScano,
   "doctor-amit-asudani": doctorAmitAsudani,
   "doctor-bobby-thomas": doctorBobbyThomas,
   "doctor-pranav": doctorPranav,
   "doctor-saad-ahmed": doctorSaadAhmed,
+  "doctors-group": doctorsGroup,
   "gallery/cosmetic-01": galleryCosmetic01,
+  "gallery/ortho-01": galleryOrtho01,
   "gallery/ortho-02": galleryOrtho02,
+  "gallery/ortho-03": galleryOrtho03,
+  "gallery/ortho-04": galleryOrtho04,
+  "gallery/ortho-05": galleryOrtho05,
+  "gallery/ortho-06": galleryOrtho06,
+  "gallery/ortho-07": galleryOrtho07,
   "gallery/ortho-08": galleryOrtho08,
+  "gallery/ortho-09": galleryOrtho09,
+  "gallery/ortho-10": galleryOrtho10,
+  "gallery/ortho-11": galleryOrtho11,
   "pre-wedding": preWedding,
+  "tourism": tourism,
   "treat-cosmetic-dentistry": treatCosmeticDentistry,
   "treat-crowns-bridges": treatCrownsBridges,
   "treat-dental-implants": treatDentalImplants,

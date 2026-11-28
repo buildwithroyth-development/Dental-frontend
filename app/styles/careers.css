@@ -1,0 +1,6 @@
+  .jobs { border-top: 1px solid var(--line); }
+  .job { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .job h3 { font-size: var(--step-1); }
+  .job .go { color: var(--accent); font-weight: 600; font-size: .92rem; white-space: nowrap; }
+  .job .go span { display: inline-block; transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .job:hover .go span { transform: translateX(4px); } }

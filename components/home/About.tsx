@@ -1,4 +1,4 @@
-import { Photo } from "./Photo";
+import { Photo } from "@/components/shared/Photo";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { Shapes } from "@/components/shared/Shapes";
 
