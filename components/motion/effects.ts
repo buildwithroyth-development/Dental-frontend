@@ -15,7 +15,7 @@ export function startEffects(root: HTMLElement) {
   icons(root);
   reveals(root, cleanup, reduce);
   countUp(root, cleanup, reduce);
-  groupPhoto(root, cleanup, reduce, fine);
+  groupPhoto(root, cleanup);
   shapes(root, cleanup, reduce, fine);
   if (!reduce) {
     layers(root, cleanup);
@@ -341,11 +341,10 @@ function pageShapes(root: HTMLElement, cleanup: Cleanup) {
   });
 }
 
-/* The doctors' group photograph rises into place and drifts toward the pointer */
-function groupPhoto(root: HTMLElement, cleanup: Cleanup, reduce: boolean, fine: boolean) {
-  const stage = root.querySelector<HTMLElement>(".group-pic");
-  const image = stage?.querySelector("img");
-  if (!stage || !image) return;
+/* The doctors' group photograph rises into place */
+function groupPhoto(root: HTMLElement, cleanup: Cleanup) {
+  const stage = root.querySelector(".group-pic");
+  if (!stage) return;
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return;
@@ -356,16 +355,6 @@ function groupPhoto(root: HTMLElement, cleanup: Cleanup, reduce: boolean, fine: 
   );
   observer.observe(stage);
   cleanup.add(() => observer.disconnect());
-  if (!fine || reduce) return;
-  cleanup.listen<PointerEvent>(stage, "pointermove", (e) => {
-    const r = stage.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    image.style.translate = `${(px * -22).toFixed(1)}px ${(py * -10).toFixed(1)}px`;
-  });
-  cleanup.listen(stage, "pointerleave", () => {
-    image.style.translate = "0 0";
-  });
 }
 
 /* The rail beside numbered steps fills with the scroll position */

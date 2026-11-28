@@ -9,6 +9,7 @@ import clinicMagrath from "@/public/images/clinic-magrath.jpg";
 import clinicDentistAtWork1 from "@/public/images/clinic/dentist-at-work-1.jpg";
 import clinicDentistAtWork2 from "@/public/images/clinic/dentist-at-work-2.jpg";
 import clinicDrBobbyAward from "@/public/images/clinic/dr-bobby-award.jpg";
+import clinicFounderReception from "@/public/images/clinic/founder-reception.jpg";
 import clinicLounge from "@/public/images/clinic/lounge.jpg";
 import clinicReception from "@/public/images/clinic/reception.jpg";
 import clinicTreatmentRoom from "@/public/images/clinic/treatment-room.jpg";
@@ -16,10 +17,13 @@ import clinicWaitingChairs from "@/public/images/clinic/waiting-chairs.jpg";
 import clinicWaitingHall from "@/public/images/clinic/waiting-hall.jpg";
 import clinicWaitingScano from "@/public/images/clinic/waiting-scano.jpg";
 import doctorAmitAsudani from "@/public/images/doctor-amit-asudani.png";
+import doctorAswathy from "@/public/images/doctor-aswathy.png";
+import doctorRajaram from "@/public/images/doctor-rajaram.png";
 import doctorBobbyThomas from "@/public/images/doctor-bobby-thomas.png";
 import doctorPranav from "@/public/images/doctor-pranav.png";
+import doctorRomirNavaneetham from "@/public/images/doctor-romir-navaneetham.png";
 import doctorSaadAhmed from "@/public/images/doctor-saad-ahmed.png";
-import doctorsGroup from "@/public/images/doctors-group.png";
+import doctorsGroup from "@/public/images/doctors-group.jpg";
 import galleryCosmetic01 from "@/public/images/gallery/cosmetic-01.jpg";
 import galleryOrtho01 from "@/public/images/gallery/ortho-01.jpg";
 import galleryOrtho02 from "@/public/images/gallery/ortho-02.jpg";
@@ -33,6 +37,8 @@ import galleryOrtho09 from "@/public/images/gallery/ortho-09.jpg";
 import galleryOrtho10 from "@/public/images/gallery/ortho-10.jpg";
 import galleryOrtho11 from "@/public/images/gallery/ortho-11.jpg";
 import preWedding from "@/public/images/pre-wedding.jpg";
+import techDentalMicroscope from "@/public/images/tech/dental-microscope.jpg";
+import techOralScanner from "@/public/images/tech/oral-scanner.jpg";
 import tourism from "@/public/images/tourism.jpg";
 import treatCosmeticDentistry from "@/public/images/treat-cosmetic-dentistry.jpg";
 import treatCrownsBridges from "@/public/images/treat-crowns-bridges.jpg";
@@ -58,6 +64,7 @@ export const images: Record<string, StaticImageData> = {
   "clinic/dentist-at-work-1": clinicDentistAtWork1,
   "clinic/dentist-at-work-2": clinicDentistAtWork2,
   "clinic/dr-bobby-award": clinicDrBobbyAward,
+  "clinic/founder-reception": clinicFounderReception,
   "clinic/lounge": clinicLounge,
   "clinic/reception": clinicReception,
   "clinic/treatment-room": clinicTreatmentRoom,
@@ -65,8 +72,11 @@ export const images: Record<string, StaticImageData> = {
   "clinic/waiting-hall": clinicWaitingHall,
   "clinic/waiting-scano": clinicWaitingScano,
   "doctor-amit-asudani": doctorAmitAsudani,
+  "doctor-aswathy": doctorAswathy,
+  "doctor-rajaram": doctorRajaram,
   "doctor-bobby-thomas": doctorBobbyThomas,
   "doctor-pranav": doctorPranav,
+  "doctor-romir-navaneetham": doctorRomirNavaneetham,
   "doctor-saad-ahmed": doctorSaadAhmed,
   "doctors-group": doctorsGroup,
   "gallery/cosmetic-01": galleryCosmetic01,
@@ -82,6 +92,8 @@ export const images: Record<string, StaticImageData> = {
   "gallery/ortho-10": galleryOrtho10,
   "gallery/ortho-11": galleryOrtho11,
   "pre-wedding": preWedding,
+  "tech/dental-microscope": techDentalMicroscope,
+  "tech/oral-scanner": techOralScanner,
   "tourism": tourism,
   "treat-cosmetic-dentistry": treatCosmeticDentistry,
   "treat-crowns-bridges": treatCrownsBridges,

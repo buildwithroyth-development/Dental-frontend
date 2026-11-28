@@ -6,7 +6,6 @@ import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { TeamGrid } from "@/components/shared/TeamGrid";
 import { images } from "@/lib/images";
-import { doctors } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Meet Our Doctors | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru",
@@ -35,8 +34,8 @@ export default function DoctorsPage() {
         <div className="group-pic">
           <Image
             src={images["doctors-group"]}
-            alt={`Group photograph of our doctors: ${doctors.map((d) => d.name).join(", ")}`}
-            sizes="(max-width: 1200px) 80vw, 920px"
+            alt="Members of our dental team standing together at the clinic"
+            sizes="(max-width: 960px) 100vw, 920px"
           />
         </div>
         <h2 className="split h3 group-sub" data-reveal=""><SplitWords>Our Doctors</SplitWords></h2>

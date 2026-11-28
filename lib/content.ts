@@ -1138,11 +1138,12 @@ export const doctorDetails: Record<string, DoctorDetail> = {
       "Laser Dentistry"
     ]
   },
-  "heena": {
+  "pranav": {
     "featured": false,
-    "bio": [
-      "Dr. Heena is listed as a Prosthodontist in the existing clinic website. Her professional area of dentistry focuses on the restoration and replacement of damaged or missing teeth.",
-      "Her profile can highlight her clinical interests in restorative dentistry, crowns, bridges, prosthetic rehabilitation and smile restoration, subject to confirmation by the clinic."
+    "bio": [],
+    "quals": [
+      "MDS (Orthodontics and Dentofacial Orthopedics)",
+      "Invisalign Provider"
     ]
   },
   "saad-ahmed": {
@@ -1150,22 +1151,42 @@ export const doctorDetails: Record<string, DoctorDetail> = {
     "bio": [
       "Dr. Saad Ahmed is listed as a Resident Dentist with fellowship training in Endodontics, with a professional interest in the diagnosis and treatment of dental conditions affecting the inner structures of teeth.",
       "The profile can highlight involvement in root canal treatment, management of tooth pain and procedures focused on preserving natural teeth."
+    ],
+    "quals": [
+      "BDS",
+      "Fellowship in Endodontics"
     ]
   },
-  "vandana-ramesh": {
+  "aswathy": {
     "featured": false,
-    "bio": [
-      "Dr. Vandana Ramesh is listed as a General Dentist in the existing clinic website. Her role can be presented around routine dental examinations, preventive oral care and general dental treatment.",
-      "She helps patients understand their oral health needs and explore appropriate treatment options."
+    "bio": [],
+    "quals": [
+      "MDS Periodontology",
+      "Certificate Course in Oral Implantology",
+      "MBA Healthcare Management"
     ]
   },
-  "pranav": {
+  "rajaram": {
     "featured": false,
     "bio": []
   },
   "amit-asudani": {
     "featured": false,
-    "bio": []
+    "bio": [],
+    "quals": [
+      "BDS",
+      "MSc Orthodontics",
+      "Advanced Fellowship in Orofacial & Jaw Pain, TMD, Sleep & Airway Management"
+    ]
+  },
+  "romir-navaneetham": {
+    "featured": false,
+    "bio": [],
+    "quals": [
+      "MDS",
+      "Implantologist, FICIO (USA)",
+      "TMJ Specialist, FTMJF"
+    ]
   }
 };
 

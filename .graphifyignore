@@ -1,0 +1,5 @@
+# graph the source code only: no photographs, video or generated files
+public/
+.next/
+node_modules/
+*.md

@@ -1,4 +1,5 @@
 /* Site content, taken from the clinic's content document. */
+/* the numbers here are the main line (Magrath Road); each clinic also has its own below */
 export const site = {
   "name": "Dr. Bobby Thomas Dental & Implant Centre",
   "phone": "+91 90360 31742",
@@ -65,7 +66,8 @@ export const treatments: Treatment[] = [
   }
 ];
 
-export type Doctor = { id: string; name: string; role: string; photo?: string };
+/* `role` and `photo` are left out until the clinic supplies them. */
+export type Doctor = { id: string; name: string; role?: string; photo?: string };
 export const doctors: Doctor[] = [
   {
     "id": "bobby-thomas",
@@ -74,9 +76,9 @@ export const doctors: Doctor[] = [
     "photo": "doctor-bobby-thomas"
   },
   {
-    "id": "heena",
-    "name": "Dr. Heena",
-    "role": "Prosthodontist"
+    "id": "pranav",
+    "name": "Dr. Pranav Pradeep",
+    "photo": "doctor-pranav"
   },
   {
     "id": "saad-ahmed",
@@ -85,25 +87,30 @@ export const doctors: Doctor[] = [
     "photo": "doctor-saad-ahmed"
   },
   {
-    "id": "vandana-ramesh",
-    "name": "Dr. Vandana Ramesh",
-    "role": "General Dentist"
+    "id": "aswathy",
+    "name": "Dr. Aswathy Prabhu",
+    "photo": "doctor-aswathy"
   },
   {
-    "id": "pranav",
-    "name": "Dr. Pranav",
-    "role": "Clinic Dentist",
-    "photo": "doctor-pranav"
+    "id": "rajaram",
+    "name": "Dr. Rajaram S",
+    "role": "Conservative Dentist and Endodontist",
+    "photo": "doctor-rajaram"
   },
   {
     "id": "amit-asudani",
     "name": "Dr. Amit Asudani",
     "role": "Orthodontics, Clear Aligners & Smile Design",
     "photo": "doctor-amit-asudani"
+  },
+  {
+    "id": "romir-navaneetham",
+    "name": "Dr. Romir Navaneetham",
+    "photo": "doctor-romir-navaneetham"
   }
 ];
 
-export type Clinic = { id: string; name: string; label: string; address: string; areas: string[]; map: string; tech: string[] };
+export type Clinic = { id: string; name: string; label: string; address: string; areas: string[]; map: string; tech: string[]; phone: string; phoneHref: string; whatsapp: string };
 export const clinics: Clinic[] = [
   {
     "id": "egl",
@@ -120,7 +127,10 @@ export const clinics: Clinic[] = [
       "Laser Dentistry",
       "Digital Dental Scanning",
       "Scano Air"
-    ]
+    ],
+    "phone": "+91 89714 02494",
+    "phoneHref": "tel:+918971402494",
+    "whatsapp": "https://wa.me/918971402494"
   },
   {
     "id": "magrath",
@@ -138,7 +148,10 @@ export const clinics: Clinic[] = [
       "Laser Dentistry",
       "Digital Dental Scanning",
       "Dental Microscope"
-    ]
+    ],
+    "phone": "+91 90360 31742",
+    "phoneHref": "tel:+919036031742",
+    "whatsapp": "https://wa.me/919036031742"
   }
 ];
 

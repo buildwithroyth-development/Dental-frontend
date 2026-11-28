@@ -1,0 +1,9 @@
+/* Technology We Use: photo cards (built on the .rc cards) and the technology pages */
+.tech-cards.two { grid-template-columns: 1fr; }
+@media (min-width: 760px) { .tech-cards.two { grid-template-columns: repeat(2, 1fr); } }
+
+/* equipment photographs are landscape, so keep them that way at every width */
+.tech-page .tp-hero .ph { aspect-ratio: 4 / 3; }
+.tech-figure { margin: 0; }
+.tech-figure figcaption { margin-top: .7rem; font-size: .75rem; color: var(--muted); }
+.tech-where { margin-top: 1.5rem; font-weight: 500; }

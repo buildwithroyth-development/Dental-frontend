@@ -5,6 +5,7 @@ import { PreWedding } from "@/components/home/PreWedding";
 import { Treatments } from "@/components/home/Treatments";
 import { Doctors } from "@/components/home/Doctors";
 import { WhyUs } from "@/components/home/WhyUs";
+import { Technology } from "@/components/home/Technology";
 import { Safety } from "@/components/home/Safety";
 import { Gallery } from "@/components/home/Gallery";
 import { Reviews } from "@/components/home/Reviews";
@@ -24,6 +25,7 @@ export default function Home() {
       <Treatments />
       <Doctors />
       <WhyUs />
+      <Technology />
       <Safety />
       <Gallery />
       <Reviews />

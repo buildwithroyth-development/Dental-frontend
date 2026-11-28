@@ -15,6 +15,7 @@ import "./styles/doctor.css";
 import "./styles/contact.css";
 import "./styles/careers.css";
 import "./styles/about.css";
+import "./styles/technology.css";
 import "./styles/fx.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });

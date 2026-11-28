@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/doctors/[id]">): 
   const doctor = doctors.find((d) => d.id === id);
   if (!doctor) return {};
   return {
-    title: `${doctor.name} – ${doctor.role} | Dr. Bobby Thomas Dental & Implant Centre`,
+    title: `${[doctor.name, doctor.role].filter(Boolean).join(" – ")} | Dr. Bobby Thomas Dental & Implant Centre`,
     description: "Meet the dental team at Dr. Bobby Thomas Dental & Implant Centre, Bengaluru.",
   };
 }
@@ -52,7 +52,7 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
             <Crumbs trail={[["Our doctors", "/doctors"]]} current={doctor.name} />
             <span className="eyebrow rise" style={delay(60)}>{featured ? "Featured doctor" : "Our dental team"}</span>
             <h1 className="split"><SplitWords>{doctor.name}</SplitWords></h1>
-            <p className="role rise" style={delay(130)}>{doctor.role}</p>
+            {doctor.role && <p className="role rise" style={delay(130)}>{doctor.role}</p>}
             {bio[0] && <p className="dp-lead rise" style={delay(180)}>{bio[0]}</p>}
             {bio.length > 1 && (
               <div className="dp-more">

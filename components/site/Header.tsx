@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site, treatments } from "@/lib/site";
+import { clinics, site, treatments } from "@/lib/site";
 import { images } from "@/lib/images";
 import { Photo } from "@/components/shared/Photo";
 import { Brand } from "./Brand";
@@ -246,7 +246,9 @@ export function Header() {
         </div>
         <div className="drawer-cta">
           <Link className="btn" href="/contact">Book a consultation <Arrow /></Link>
-          <a className="btn btn-ghost" href={site.phoneHref}><PhoneIcon /> {site.phone}</a>
+          {clinics.map((c) => (
+            <a className="btn btn-ghost" href={c.phoneHref} key={c.id}><PhoneIcon /> {c.name.split(",")[0]}: {c.phone}</a>
+          ))}
         </div>
       </div>
 

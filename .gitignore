@@ -42,3 +42,6 @@ next-env.d.ts
 
 # static HTML mock assets (not part of this repo)
 /public/mock/
+
+# code knowledge graph (local)
+/graphify-out/

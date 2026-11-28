@@ -10,6 +10,8 @@ const treatmentChoices: [value: string, label: string][] = [
   ["tourism", "Visiting from another city / country"],
 ];
 
+type Contact = { phone: string; phoneHref: string; whatsapp: string };
+
 type Defaults = { treatment?: string; clinic?: string; message?: string };
 
 /** The appointment form, pre-filled from the link that led here (?treatment, ?clinic or ?role). */
@@ -25,8 +27,9 @@ export function AppointmentFormFromLink() {
 }
 
 /* There is no booking server yet, so the details are handed to the clinic's WhatsApp
-   as a ready-written message. Nothing is sent until the patient presses send there. */
-function whatsappLink(data: FormData) {
+   as a ready-written message. Nothing is sent until the patient presses send there.
+   The chosen clinic receives it; with no preference it goes to the main number. */
+function whatsappLink(data: FormData, base: string) {
   const value = (name: string) => String(data.get(name) ?? "").trim();
   const chosen = (list: [string, string][], name: string) => list.find(([v]) => v === value(name))?.[1] ?? "";
   const lines: [string, string][] = [
@@ -39,11 +42,12 @@ function whatsappLink(data: FormData) {
     ["Message", value("message")],
   ];
   const text = ["Appointment request", ...lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
-  return `${site.whatsapp}?text=${encodeURIComponent(text)}`;
+  return `${base}?text=${encodeURIComponent(text)}`;
 }
 
 export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
-  const [link, setLink] = useState<string | null>(null);
+  const [sent, setSent] = useState<{ link: string; to: Contact } | null>(null);
+  const to = sent?.to ?? site;
   const success = useRef<HTMLDivElement>(null);
   const date = useRef<HTMLInputElement>(null);
 
@@ -54,8 +58,8 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   }, []);
 
   useEffect(() => {
-    if (link) success.current?.focus();
-  }, [link]);
+    if (sent) success.current?.focus();
+  }, [sent]);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -68,13 +72,15 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
       missing.focus();
       return;
     }
-    const url = whatsappLink(new FormData(form));
-    window.open(url, "_blank", "noopener,noreferrer");
-    setLink(url);
+    const data = new FormData(form);
+    const to: Contact = clinics.find((c) => c.id === data.get("clinic")) ?? site;
+    const link = whatsappLink(data, to.whatsapp);
+    window.open(link, "_blank", "noopener,noreferrer");
+    setSent({ link, to });
   }
 
   return (
-    <form className={link ? "card form sent" : "card form"} noValidate onSubmit={submit}>
+    <form className={sent ? "card form sent" : "card form"} noValidate onSubmit={submit}>
       <div className="form-fields form">
         <h2>Request an appointment</h2>
         <p className="sub">Tell us a little about what you need and we will call you to confirm.</p>
@@ -109,8 +115,8 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
         <h2>One last step.</h2>
         <p className="muted">
           Press send in WhatsApp and our team will call you to confirm your appointment. If WhatsApp did not open,{" "}
-          <a className="link" href={link ?? site.whatsapp} target="_blank" rel="noopener noreferrer">open it here</a> or call{" "}
-          <a className="link" href={site.phoneHref}>{site.phone}</a>.
+          <a className="link" href={sent?.link ?? to.whatsapp} target="_blank" rel="noopener noreferrer">open it here</a> or call{" "}
+          <a className="link" href={to.phoneHref}>{to.phone}</a>.
         </p>
       </div>
     </form>

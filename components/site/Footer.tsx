@@ -46,9 +46,10 @@ export function Footer() {
                 <Link href={`/clinics/${c.id}`}><b>{c.name}</b></Link>
                 <br />
                 {c.address}
+                <br />
+                <a href={c.phoneHref}><b>{c.phone}</b></a>
               </address>
             ))}
-            <a href={site.phoneHref}><b>{site.phone}</b></a>
           </div>
         </div>
         <div className="foot-legal"><Copyright /></div>

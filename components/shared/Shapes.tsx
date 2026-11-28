@@ -25,6 +25,7 @@ const sections = {
   aboutApproach: { set: "a", shapes: [["sq soft", "20s", "-2s"], ["band rose b", "23s", "-7s"], ["dia deep c", "16s", "-4s"]] },
   aboutGallery: { set: "b", shapes: [["tri soft", "21s", "-6s"], ["dia rose b", "18s", "-1s"], ["band c", "27s", "-5s"]] },
   aboutTeam: { set: "c", shapes: [["dia soft", "19s", "-3s"], ["sq rose b", "22s", "-8s"], ["tri deep c", "17s", "-2s"]] },
+  technology: { set: "c", shapes: [["dia soft", "19s", "-4s"], ["sq rose b", "23s", "-7s"], ["band c", "25s", "-1s"]] },
 } satisfies Record<string, Section>;
 
 export function Shapes({ name }: { name: keyof typeof sections }) {

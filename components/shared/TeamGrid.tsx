@@ -7,7 +7,7 @@ import { DoctorPortrait } from "./DoctorPortrait";
 export function TeamGrid({ exclude }: { exclude?: string }) {
   const team = doctors.filter((d) => d.id !== exclude);
   return (
-    <div className="team-grid fig-grid" style={exclude ? ({ "--n": team.length } as CSSProperties) : undefined}>
+    <div className="team-grid fig-grid" style={{ "--n": team.length } as CSSProperties}>
       {team.map((d) => (
         <Link className="dcard fig" data-reveal="" href={`/doctors/${d.id}`} key={d.id}>
           <DoctorPortrait doctor={d} sizes="(max-width: 699px) 50vw, (max-width: 999px) 33vw, 220px" />

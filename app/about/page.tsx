@@ -113,11 +113,11 @@ export default function AboutPage() {
           <h2 id="fo-h" className="split ab-kicker" data-reveal=""><SplitWords>Meet Our Founder</SplitWords></h2>
           <p className="ab-name">
             <span className="ln"><span>Dr. Bobby</span></span>{" "}
-            <span className="ln"><span className="em">Thomas.</span></span>
+            <span className="ln"><span>Thomas.</span></span>
           </p>
           <div className="ab-founder-grid">
             <figure className="ab-award" data-reveal="">
-              <Photo name="clinic/dr-bobby-award" alt="Dr. Bobby Thomas and a colleague holding an award at the clinic reception" uncover sizes="(max-width: 899px) 100vw, 420px" />
+              <Photo name="clinic/founder-reception" alt="Two people standing at the reception below the Dr. Bobby Thomas clinic sign" uncover sizes="(max-width: 899px) 100vw, 420px" />
               <figcaption className="ab-role">Dentist &amp; Implantologist</figcaption>
             </figure>
             <div className="ab-founder-text">
@@ -206,7 +206,7 @@ export default function AboutPage() {
                 <Link href={`/doctors/${d.id}`}>
                   <span className="n">{String(i + 1).padStart(2, "0")}</span>
                   <b>{d.name}</b>
-                  <span className="r">{d.role}</span>
+                  {d.role && <span className="r">{d.role}</span>}
                   <span className="go" aria-hidden="true">→</span>
                 </Link>
               </li>

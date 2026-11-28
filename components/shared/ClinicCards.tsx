@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { clinics, site } from "@/lib/site";
+import { clinics } from "@/lib/site";
 import { Photo } from "./Photo";
 
 /** `listing` is the clinics page, where each name is a second-level heading. */
@@ -20,7 +20,7 @@ export function ClinicCards({ listing }: { listing?: boolean }) {
             <div className="actions">
               <Link className="btn btn-sm" href={`/clinics/${c.id}`}>View clinic</Link>
               <a className="btn btn-ghost btn-sm" href={c.map} target="_blank" rel="noopener noreferrer">Directions</a>
-              <a className="btn btn-ghost btn-sm" href={site.phoneHref}>{site.phone}</a>
+              <a className="btn btn-ghost btn-sm" href={c.phoneHref}>{c.phone}</a>
             </div>
           </div>
         </article>

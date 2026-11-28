@@ -104,7 +104,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
             <div className="info">
               <div><b>{site.name}</b><address style={{ fontStyle: "normal", marginTop: ".3rem" }}>{clinic.address}</address></div>
               <div><b>Nearby areas</b><p>{clinic.areas.join(" · ")}</p></div>
-              <div><b>Contact</b><p><a href={site.phoneHref} style={{ color: "inherit" }}>{site.phone}</a></p></div>
+              <div><b>Contact</b><p><a href={clinic.phoneHref} style={{ color: "inherit" }}>{clinic.phone}</a></p></div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: ".6rem" }}>
                 <Link className="btn" href={book}>Book a consultation</Link>
                 <a className="btn btn-ghost" href={clinic.map} target="_blank" rel="noopener noreferrer">Directions</a>

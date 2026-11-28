@@ -7,7 +7,7 @@ const initials = (name: string) =>
 
 /** Free-standing doctor cut-out, or initials until a photograph is supplied. */
 export function DoctorPortrait({ doctor, sizes, priority }: { doctor: Doctor; sizes: string; priority?: boolean }) {
-  const label = `${doctor.name}, ${doctor.role}`;
+  const label = [doctor.name, doctor.role].filter(Boolean).join(", ");
   return (
     <span className="fig-img">
       {doctor.photo ? (

@@ -1,11 +1,12 @@
 import { Suspense, type CSSProperties } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { AppointmentForm, AppointmentFormFromLink } from "@/components/contact/AppointmentForm";
 import { Crumbs } from "@/components/shared/Crumbs";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
-import { clinics, site } from "@/lib/site";
+import { clinics } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Dr. Bobby Thomas Dental Clinic | Bengaluru",
@@ -30,15 +31,25 @@ export default function ContactPage() {
             <h1 className="split"><SplitWords>Let&apos;s Plan <span className="em">Your Visit.</span></SplitWords></h1>
             <p className="lead rise" style={delay(120)}>Have questions about your dental health or want to explore available treatment options? Get in touch with Dr. Bobby Thomas Dental &amp; Implant Centre. Our team can help you with appointment enquiries, clinic information and treatment consultations.</p>
             {/* Email card to be added once the clinic confirms an address. */}
-            <div className="quick">
-              <a className="qc" href={site.phoneHref} data-reveal="">
-                <span className="ic" aria-hidden="true"><svg {...lineIcon}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></span>
-                <span><small>Phone</small><b>{site.phone}</b></span>
-              </a>
-              <a className="qc" href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-reveal="">
-                <span className="ic" aria-hidden="true"><svg {...lineIcon}><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 9.5c.3 2 2.2 4.1 4.5 4.6l1.2-1.2 2 .9c-.3 1.3-1.3 1.9-2.4 1.8C10.6 15.2 8 12.4 7.8 9.8 7.7 8.6 8.4 7.6 9.6 7.4l.8 2z" /></svg></span>
-                <span><small>WhatsApp</small><b>Message the clinic</b></span>
-              </a>
+            <div className="quick two-up">
+              {clinics.map((c) => (
+                <a className="qc" href={c.phoneHref} data-reveal="" key={c.id}>
+                  <span className="ic" aria-hidden="true"><svg {...lineIcon}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></span>
+                  <span><small>{c.name.split(",")[0]}</small><b>{c.phone}</b></span>
+                </a>
+              ))}
+            </div>
+            <div className="ct-qr" data-reveal="">
+              <h2>Scan to chat on WhatsApp</h2>
+              <div className="qr-list">
+                {clinics.map((c) => (
+                  <a className="qr" href={c.whatsapp} target="_blank" rel="noopener noreferrer" key={c.id}>
+                    <Image src={`/qr/whatsapp-${c.id}.svg`} alt={`WhatsApp QR code for the ${c.name} clinic, ${c.phone}`} width={160} height={160} unoptimized />
+                    <b>{c.name.split(",")[0]}</b>
+                    <small>{c.phone}</small>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -58,6 +69,7 @@ export default function ContactPage() {
                   <div>
                     <h3><Link href={`/clinics/${c.id}`}>{c.name}</Link></h3>
                     <address>{c.address}</address>
+                    <a className="cl-phone" href={c.phoneHref}>{c.phone}</a>
                   </div>
                   <a className="go" href={c.map} target="_blank" rel="noopener noreferrer">Directions <span aria-hidden="true">↗</span></a>
                 </div>
