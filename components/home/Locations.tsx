@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { SplitWords } from "./SplitWords";
+import { SplitWords } from "@/components/shared/SplitWords";
 import { ClinicCards } from "./ClinicCards";
-import { Shapes } from "./Shapes";
+import { Shapes } from "@/components/shared/Shapes";
 
 export function Locations() {
   return (

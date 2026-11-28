@@ -123,9 +123,18 @@ export function Header() {
     setMenuOpen(false);
   };
 
+  /* a page left behind can stay in the document, hidden, so go to the <main> that is on screen */
+  function skipToContent(e: MouseEvent) {
+    const main = Array.from(document.querySelectorAll("main")).find((el) => el.getClientRects().length);
+    if (!main) return;
+    e.preventDefault();
+    main.tabIndex = -1;
+    main.focus();
+  }
+
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
+      <a className="skip" href="#main" onClick={skipToContent}>Skip to content</a>
 
       <header className={scrolled ? "site-header scrolled" : "site-header"}>
         <div className="wrap">
@@ -205,7 +214,7 @@ export function Header() {
         </div>
       </header>
 
-      <div className="progress" aria-hidden="true" ref={progressRef} />
+      <div className={pathname === "/" ? "progress home" : "progress"} aria-hidden="true" ref={progressRef} />
 
       <div className="drawer-scrim" onClick={closeMenu} />
       <div className="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" onClick={closeOnLink}>

@@ -16,7 +16,7 @@ import { HomeMotion } from "@/components/home/HomeMotion";
 /* Sections follow the content document, in order. */
 export default function Home() {
   return (
-    <main id="main">
+    <main id="main" data-page="home">
       <Hero />
       <Marquee />
       <About />

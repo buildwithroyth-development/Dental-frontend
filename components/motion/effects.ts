@@ -2,20 +2,24 @@
    the sections are complete and readable without it. */
 import { all, createCleanup, hasFinePointer, prefersReducedMotion, type Cleanup } from "./dom";
 
-export function startEffects() {
+/** `root` is the page's own <main>: a page left behind can stay in the document, hidden. */
+export function startEffects(root: HTMLElement) {
   const cleanup = createCleanup();
   const reduce = prefersReducedMotion();
   const fine = hasFinePointer();
 
-  stagger();
-  icons();
-  reveals(cleanup, reduce);
-  countUp(cleanup, reduce);
-  shapes(cleanup, reduce, fine);
-  if (!reduce) layers(cleanup);
-  if (fine) spotlight(cleanup);
+  stagger(root);
+  icons(root);
+  reveals(root, cleanup, reduce);
+  countUp(root, cleanup, reduce);
+  shapes(root, cleanup, reduce, fine);
+  if (!reduce) {
+    layers(root, cleanup);
+    arcs(root, cleanup);
+  }
+  if (fine) spotlight(root, cleanup);
   if (fine && !reduce) {
-    magnetic(cleanup);
+    magnetic(root, cleanup);
     tilt(cleanup);
   }
 
@@ -23,22 +27,22 @@ export function startEffects() {
 }
 
 /* Per-item delays used by the stylesheet's staggered entrances */
-function stagger() {
-  all(".wed .chip").forEach((chip, i) => chip.style.setProperty("--i", String(i)));
-  all(".team-grid .dcard").forEach((card, i) => card.style.setProperty("--d", `${(i % 3) * 90}ms`));
+function stagger(root: HTMLElement) {
+  all(".wed .chip", root).forEach((chip, i) => chip.style.setProperty("--i", String(i)));
+  all(".team-grid .dcard", root).forEach((card, i) => card.style.setProperty("--d", `${(i % 3) * 90}ms`));
 }
 
 /* Line icons draw themselves in */
-function icons() {
-  all<SVGSVGElement>(".key-ic svg, .wcard .badge svg, .safety-line svg").forEach((svg) => {
+function icons(root: HTMLElement) {
+  all<SVGSVGElement>(".key-ic svg, .wcard .badge svg, .safety-line svg", root).forEach((svg) => {
     svg.classList.add("draw-ic");
     all("path, rect, circle, line, polyline, ellipse", svg).forEach((shape) => shape.setAttribute("pathLength", "1"));
   });
 }
 
-function reveals(cleanup: Cleanup, reduce: boolean) {
-  const items = all("[data-reveal]:not(.in)");
-  const photos = all("[data-uncover]:not(.in)");
+function reveals(root: HTMLElement, cleanup: Cleanup, reduce: boolean) {
+  const items = all("[data-reveal]:not(.in)", root);
+  const photos = all("[data-uncover]:not(.in)", root);
   if (reduce) {
     [...items, ...photos].forEach((el) => el.classList.add("in"));
     return;
@@ -81,8 +85,8 @@ function reveals(cleanup: Cleanup, reduce: boolean) {
 }
 
 /* "30+" counts up once when it comes into view (the final value is already in the HTML) */
-function countUp(cleanup: Cleanup, reduce: boolean) {
-  const el = document.getElementById("yrs");
+function countUp(root: HTMLElement, cleanup: Cleanup, reduce: boolean) {
+  const el = root.querySelector<HTMLElement>("#yrs");
   if (!el || reduce) return;
   let frame = 0;
   el.textContent = "0";
@@ -109,9 +113,9 @@ function countUp(cleanup: Cleanup, reduce: boolean) {
 }
 
 /* Background shapes drift with the scroll and toward the pointer */
-function shapes(cleanup: Cleanup, reduce: boolean, fine: boolean) {
+function shapes(root: HTMLElement, cleanup: Cleanup, reduce: boolean, fine: boolean) {
   const scale = reduce ? 0.4 : 1;
-  const items = all(".shp .sh").map((el, i) => ({
+  const items = all(".shp .sh", root).map((el, i) => ({
     el,
     section: el.closest("section")!,
     speed: [0.08, -0.1, 0.14, -0.06][i % 4] * scale,
@@ -152,8 +156,8 @@ function shapes(cleanup: Cleanup, reduce: boolean, fine: boolean) {
 /* Layered parallax: each [data-depth] layer is offset as its [data-layers] container passes the screen.
    Positive depths run ahead of the scroll, negative ones lag. Only `translate` is used, so it never
    fights a layer's own transform or clip-path entrance. */
-function layers(cleanup: Cleanup) {
-  const groups = all("[data-layers]").map((el) => ({
+function layers(root: HTMLElement, cleanup: Cleanup) {
+  const groups = all("[data-layers]", root).map((el) => ({
     el,
     range: parseFloat(el.dataset.range ?? "") || 60,
     items: all("[data-depth]", el).map((layer) => {
@@ -192,8 +196,8 @@ function layers(cleanup: Cleanup) {
 }
 
 /* A soft light follows the pointer across cards */
-function spotlight(cleanup: Cleanup) {
-  all(".t, .wcard, .key, .loc, .result").forEach((card) => {
+function spotlight(root: HTMLElement, cleanup: Cleanup) {
+  all(".t, .wcard, .key, .loc, .result", root).forEach((card) => {
     card.classList.add("spot");
     cleanup.listen<PointerEvent>(card, "pointermove", (e) => {
       const r = card.getBoundingClientRect();
@@ -203,8 +207,8 @@ function spotlight(cleanup: Cleanup) {
   });
 }
 
-function magnetic(cleanup: Cleanup) {
-  all("main .btn:not(.btn-sm)").forEach((button) => {
+function magnetic(root: HTMLElement, cleanup: Cleanup) {
+  all(".btn:not(.btn-sm)", root).forEach((button) => {
     button.classList.add("mag");
     cleanup.listen<PointerEvent>(button, "pointermove", (e) => {
       const r = button.getBoundingClientRect();
@@ -240,4 +244,31 @@ function tilt(cleanup: Cleanup) {
     el.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) translateY(-3px)`;
   }, { passive: true });
   cleanup.add(reset);
+}
+
+/* Smile arcs draw with the scroll position */
+function arcs(root: HTMLElement, cleanup: Cleanup) {
+  const paths = all<SVGPathElement>(".smile.draw path", root).map((path) => {
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = String(length);
+    return { path, length };
+  });
+  if (!paths.length) return;
+  let request = 0;
+  const frame = () => {
+    request = 0;
+    const vh = innerHeight;
+    paths.forEach(({ path, length }) => {
+      const top = path.ownerSVGElement!.getBoundingClientRect().top;
+      const t = Math.min(1, Math.max(0, (vh * 0.95 - top) / (vh * 0.45)));
+      path.style.strokeDashoffset = String(length * (1 - t));
+    });
+  };
+  const kick = () => {
+    if (!request) request = requestAnimationFrame(frame);
+  };
+  cleanup.listen(window, "scroll", kick, { passive: true });
+  cleanup.listen(window, "resize", kick);
+  cleanup.add(() => cancelAnimationFrame(request));
+  frame();
 }

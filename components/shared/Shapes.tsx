@@ -16,6 +16,8 @@ const sections = {
   locations: { set: "a", shapes: [["tri soft", "19s", "-2s"], ["band rose b", "23s", "-6s"], ["dia deep c", "17s", "-8s"]] },
   faq: { set: "b", shapes: [["sq rose", "22s", "-5s"], ["dia soft b", "18s", "-1s"], ["band c", "24s", "-7s"]] },
   final: { set: "d", shapes: [["dia", "21s", "-2s"], ["tri soft b", "18s", "-6s"], ["bowl rose c", "25s", "-3s"]] },
+  treatmentsHero: { set: "b", shapes: [["dia soft", "21s", "-4s"], ["sq rose b", "18s", "-2s"], ["band deep c", "26s", "-9s"]] },
+  treatmentsIndex: { set: "c", shapes: [["tri rose", "20s", "-3s"], ["dia b", "17s", "-6s"], ["band soft c", "25s", "-1s"]] },
 } satisfies Record<string, Section>;
 
 export function Shapes({ name }: { name: keyof typeof sections }) {

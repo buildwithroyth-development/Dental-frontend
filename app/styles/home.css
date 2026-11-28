@@ -4,7 +4,7 @@
   .head-c { text-align: center; display: grid; justify-items: center; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
   .head-c .h2 { max-width: 22ch; }
   .head-c .lead { max-width: 60ch; }
-  .eyebrow { letter-spacing: .06em; }
+  :where(main[data-page="home"]) .eyebrow { letter-spacing: .06em; }
 
   /* ---------- 1 · Hero: a full-bleed photograph and a three-beat scroll story ----------
      Without JS, on phones and under reduced motion it is a normal stacked section;

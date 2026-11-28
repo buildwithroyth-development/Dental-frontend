@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import teeth from "@/public/images/teeth-3d.png";
-import { SplitWords } from "./SplitWords";
-import { Shapes } from "./Shapes";
+import { SplitWords } from "@/components/shared/SplitWords";
+import { Shapes } from "@/components/shared/Shapes";
 
 export function FinalCta() {
   return (

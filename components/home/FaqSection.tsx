@@ -1,6 +1,6 @@
-import { SplitWords } from "./SplitWords";
+import { SplitWords } from "@/components/shared/SplitWords";
 import { Faq } from "./Faq";
-import { Shapes } from "./Shapes";
+import { Shapes } from "@/components/shared/Shapes";
 
 export function FaqSection() {
   return (

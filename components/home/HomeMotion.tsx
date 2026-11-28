@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
-import { startEffects } from "./motion/effects";
+import { useEffect, useRef } from "react";
+import { startEffects } from "@/components/motion/effects";
 import { startStory } from "./motion/story";
 
-/** Attaches the homepage's motion to the server-rendered sections. Renders nothing. */
+/** Attaches the homepage's motion to the server-rendered sections. */
 export function HomeMotion() {
+  const anchor = useRef<HTMLSpanElement>(null);
+
   useEffect(() => {
-    const stopEffects = startEffects();
+    const stopEffects = startEffects(anchor.current!.closest("main")!);
     const stopStory = startStory();
     return () => {
       stopStory();
@@ -15,5 +17,5 @@ export function HomeMotion() {
     };
   }, []);
 
-  return null;
+  return <span ref={anchor} hidden />;
 }

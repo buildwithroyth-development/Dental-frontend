@@ -8,6 +8,7 @@ import "./styles/sections.css";
 import "./styles/home.css";
 import "./styles/motion.css";
 import "./styles/story.css";
+import "./styles/treatments.css";
 import "./styles/fx.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -30,12 +31,18 @@ export const viewport: Viewport = { themeColor: "#FFFDFB", viewportFit: "cover" 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     /* the script below adds a class before React loads, hence suppressHydrationWarning */
-    <html lang="en" className={`${geist.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geist.variable} ${instrumentSerif.variable}`}
+      /* lets Next.js jump, rather than glide, to the top when changing pages */
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         {/* entrance animations only hide content when scripts run */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body data-page="home">
+      <body>
         <Header />
         {children}
         <Footer />

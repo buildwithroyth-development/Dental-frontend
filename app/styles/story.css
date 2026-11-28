@@ -5,8 +5,8 @@
    ========================================================== */
 
 /* ---------- Scroll progress: a thin line across the top ---------- */
-.progress { display: block; height: 2px; background: var(--caramel); z-index: 61; }
-@media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+.progress.home { display: block; height: 2px; background: var(--caramel); z-index: 61; }
+@media (prefers-reduced-motion: reduce) { .progress.home { display: none; } }
 
 /* ---------- Intro curtain (first visit in a session) ---------- */
 .curtain { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-items: center; pointer-events: none;
@@ -114,9 +114,9 @@ html.has-intro .hero h1.split .w > span { transition-delay: calc(760ms + var(--d
    Everything else: it lifts, un-blurs and settles, a touch later each time.
    ========================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  .js body[data-page="home"] [data-reveal]:not(.in) { transform: translateY(34px); }
-  .js body[data-page="home"] :is(.eyebrow, .lead, p, h3, ul.chips, .actions)[data-reveal]:not(.in) { filter: blur(6px); }
-  .js body[data-page="home"] :is(.eyebrow, .lead, p, h3, ul.chips, .actions)[data-reveal].in {
+  .js main[data-page="home"] [data-reveal]:not(.in) { transform: translateY(34px); }
+  .js main[data-page="home"] :is(.eyebrow, .lead, p, h3, ul.chips, .actions)[data-reveal]:not(.in) { filter: blur(6px); }
+  .js main[data-page="home"] :is(.eyebrow, .lead, p, h3, ul.chips, .actions)[data-reveal].in {
     filter: none; transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), filter 1s var(--ease-out); transition-delay: var(--d, 0ms); }
   /* Hero words: same lift and un-blur, after the headline lines */
   .js .hero .rise { opacity: 0; transform: translateY(28px); filter: blur(6px); animation: hero-rise 1s var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
