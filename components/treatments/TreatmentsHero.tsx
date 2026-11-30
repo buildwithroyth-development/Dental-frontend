@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
+import { Crumbs } from "@/components/shared/Crumbs";
 import { Shapes } from "@/components/shared/Shapes";
 
 const delay = (value: string) => ({ "--d": value }) as CSSProperties;
@@ -9,11 +9,7 @@ export function TreatmentsHero() {
     <section className="tr-hero" aria-labelledby="tr-h1">
       <Shapes name="treatmentsHero" />
       <div className="wrap tr-hero-in">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Treatments</span>
-        </nav>
+        <Crumbs current="Treatments" />
         <span className="eyebrow tr-in" style={delay("100ms")}>WHAT WE OFFER</span>
         <h1 id="tr-h1" className="tr-title">
           <span className="ln"><span>Comprehensive Dental Care</span></span>{" "}

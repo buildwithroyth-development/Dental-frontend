@@ -287,6 +287,9 @@ body.menu-open { overflow: hidden; }
 .crumbs { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .85rem; color: var(--muted); margin-bottom: 1.5rem; }
 .crumbs a { text-decoration: none; }
 .crumbs a:hover { color: var(--text); }
+.crumbs { align-items: center; }
+.crumbs .back { display: inline-flex; padding-block: 0; margin-right: .6rem; }
+.crumbs .back:hover .arrow { transform: translateX(-3px); }
 .hero-glow { position: absolute; z-index: -1; width: 70vw; max-width: 900px; aspect-ratio: 1; right: -20vw; top: -25vw; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--sand) 35%, transparent), transparent 70%); pointer-events: none; }
 
 /* ---------- Cards and grids ---------- */

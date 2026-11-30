@@ -1,13 +1,15 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import { absolute, siteUrl } from "@/lib/seo";
+import { BackLink } from "./BackLink";
 import { JsonLd } from "./JsonLd";
 
-/** Breadcrumb trail. Home is added at the start; the last entry is the current page. */
+/** Back link and breadcrumb trail. Home is added at the start; the last entry is the current page. */
 export function Crumbs({ trail = [], current }: { trail?: [label: string, href: string][]; current: string }) {
   const links: (readonly [string, string])[] = [["Home", "/"], ...trail];
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
+      <BackLink href={links[links.length - 1][1]} />
       {links.map(([label, href]) => (
         <Fragment key={href}>
           <Link href={href}>{label}</Link>
