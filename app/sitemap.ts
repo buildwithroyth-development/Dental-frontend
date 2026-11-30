@@ -1,0 +1,24 @@
+import type { MetadataRoute } from "next";
+import { absolute, siteUrl } from "@/lib/seo";
+import { clinics, doctors, treatments } from "@/lib/site";
+import { featuredTechnologies } from "@/lib/technology";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  if (!siteUrl) return [];
+  const paths = [
+    "/",
+    "/treatments",
+    ...treatments.map((t) => `/treatments/${t.id}`),
+    "/about",
+    "/doctors",
+    ...doctors.map((d) => `/doctors/${d.id}`),
+    "/clinics",
+    ...clinics.map((c) => `/clinics/${c.id}`),
+    ...featuredTechnologies.map((t) => `/technology/${t.id}`),
+    "/gallery",
+    "/tourism",
+    "/careers",
+    "/contact",
+  ];
+  return paths.map((path) => ({ url: absolute(path)! }));
+}

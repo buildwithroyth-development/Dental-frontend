@@ -1149,8 +1149,8 @@ export const doctorDetails: Record<string, DoctorDetail> = {
   "saad-ahmed": {
     "featured": false,
     "bio": [
-      "Dr. Saad Ahmed is listed as a Resident Dentist with fellowship training in Endodontics, with a professional interest in the diagnosis and treatment of dental conditions affecting the inner structures of teeth.",
-      "The profile can highlight involvement in root canal treatment, management of tooth pain and procedures focused on preserving natural teeth."
+      "Dr. Saad Ahmed is a Resident Dentist with fellowship training in Endodontics, with a professional interest in the diagnosis and treatment of dental conditions affecting the inner structures of teeth.",
+      "This area of dentistry covers root canal treatment, management of tooth pain and procedures focused on preserving natural teeth."
     ],
     "quals": [
       "BDS",

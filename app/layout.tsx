@@ -17,6 +17,8 @@ import "./styles/careers.css";
 import "./styles/about.css";
 import "./styles/technology.css";
 import "./styles/fx.css";
+import { siteUrl } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
@@ -28,6 +30,11 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  /* "./" makes each page its own canonical address */
+  alternates: siteUrl ? { canonical: "./" } : undefined,
+  openGraph: { type: "website", locale: "en_IN", siteName: site.name, url: siteUrl ? "./" : undefined },
+  twitter: { card: "summary_large_image" },
   title: "Dr. Bobby Thomas Dental & Implant Centre | Dentist in Bengaluru",
   description:
     "Thoughtful, personalised dental care in Bengaluru. 30+ years of advanced dentistry: implants, root canal treatment, smile design and comprehensive dental care at EGL Domlur and Magrath Road.",

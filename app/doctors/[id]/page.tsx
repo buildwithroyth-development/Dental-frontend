@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/shared/Crumbs";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { DoctorPortrait } from "@/components/shared/DoctorPortrait";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { TeamGrid } from "@/components/shared/TeamGrid";
 import { doctorDetails } from "@/lib/content";
+import { doctorDescription, doctorSchema, doctorTitle } from "@/lib/seo";
 import { doctors } from "@/lib/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -25,8 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/doctors/[id]">): 
   const doctor = doctors.find((d) => d.id === id);
   if (!doctor) return {};
   return {
-    title: `${[doctor.name, doctor.role].filter(Boolean).join(" – ")} | Dr. Bobby Thomas Dental & Implant Centre`,
-    description: "Meet the dental team at Dr. Bobby Thomas Dental & Implant Centre, Bengaluru.",
+    title: doctorTitle(doctor),
+    description: doctorDescription(doctor),
   };
 }
 
@@ -82,6 +84,7 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
       </section>
       <CtaBand />
       <PageMotion />
+      <JsonLd data={doctorSchema(doctor)} />
     </main>
   );
 }

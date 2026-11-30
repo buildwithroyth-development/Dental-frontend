@@ -12,6 +12,8 @@ import { SectionBody, sectionHeading, sectionLabel } from "@/components/treatmen
 import { Toc } from "@/components/treatment/Toc";
 import { treatmentDetails } from "@/lib/content";
 import { site, treatments } from "@/lib/site";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { faqSchema } from "@/lib/seo";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -115,6 +117,7 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
 
       <CtaBand />
       <PageMotion />
+      <JsonLd data={faqSchema(detail.faqs)} />
     </main>
   );
 }

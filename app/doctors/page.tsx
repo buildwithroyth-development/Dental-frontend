@@ -8,7 +8,7 @@ import { TeamGrid } from "@/components/shared/TeamGrid";
 import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "Meet Our Doctors | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru",
+  title: "Our Dentists in Bengaluru | Dr. Bobby Thomas Dental",
   description:
     "A great dental experience begins with the right guidance. Our dental team brings together clinical experience and different areas of dental expertise.",
 };

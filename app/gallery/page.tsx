@@ -5,7 +5,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { PageMotion } from "@/components/shared/PageMotion";
 
 export const metadata: Metadata = {
-  title: "Smile Gallery | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru",
+  title: "Smile Gallery | Dr. Bobby Thomas Dental, Bengaluru",
   description:
     "Every smile is unique, and every dental treatment journey is different. Explore selected dental cases and smile transformations from our clinic.",
 };

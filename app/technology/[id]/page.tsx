@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/technology/[id]">
   const technology = featuredTechnologies.find((t) => t.id === id);
   if (!technology) return {};
   return {
-    title: `${technology.name} | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru`,
+    title: `${technology.name} | Dr. Bobby Thomas Dental, Bengaluru`,
     description: technology.summary,
   };
 }

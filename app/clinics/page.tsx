@@ -5,7 +5,7 @@ import { PageHero } from "@/components/shared/PageHero";
 import { PageMotion } from "@/components/shared/PageMotion";
 
 export const metadata: Metadata = {
-  title: "Our Clinic Locations | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru",
+  title: "Clinic Locations in Bengaluru | Dr. Bobby Thomas Dental",
   description:
     "Visit Dr. Bobby Thomas Dental & Implant Centre for personalised consultations and comprehensive dental care in Bengaluru, at EGL Domlur and Magrath Road.",
 };

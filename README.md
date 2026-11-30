@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Search engines
+
+Set `NEXT_PUBLIC_SITE_URL` to the live address (for example `https://www.example.com`, no trailing path) before running `npm run build`. Canonical links, `sitemap.xml`, breadcrumb and website data and absolute share-image addresses depend on it.
+
+- Page titles and descriptions live with each page; treatment ones are in `lib/content.ts`.
+- Structured data is built in `lib/seo.ts`.
+- The share image is `app/opengraph-image.jpg`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

@@ -7,6 +7,8 @@ import { Crumbs } from "@/components/shared/Crumbs";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { clinics } from "@/lib/site";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { clinicSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact Dr. Bobby Thomas Dental Clinic | Bengaluru",
@@ -79,6 +81,7 @@ export default function ContactPage() {
         </div>
       </section>
       <PageMotion />
+      {clinics.map((c) => <JsonLd data={clinicSchema(c.id)} key={c.id} />)}
     </main>
   );
 }

@@ -5,7 +5,7 @@ import { TreatmentsHero } from "@/components/treatments/TreatmentsHero";
 import { TreatmentsMotion } from "@/components/treatments/TreatmentsMotion";
 
 export const metadata: Metadata = {
-  title: "Our Dental Treatments | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru",
+  title: "Dental Treatments in Bengaluru | Dr. Bobby Thomas Dental",
   description:
     "From preventive dental check-ups to advanced restorative and cosmetic procedures, we offer a range of dental treatments designed to support your oral health and smile goals.",
 };

@@ -13,6 +13,9 @@ import { Locations } from "@/components/home/Locations";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { HomeMotion } from "@/components/home/HomeMotion";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { clinicSchema, faqSchema, siteUrl, websiteSchema } from "@/lib/seo";
+import { clinics, faqs } from "@/lib/site";
 
 /* Sections follow the content document, in order. */
 export default function Home() {
@@ -33,6 +36,9 @@ export default function Home() {
       <FaqSection />
       <FinalCta />
       <HomeMotion />
+      {siteUrl && <JsonLd data={websiteSchema()} />}
+      {clinics.map((c) => <JsonLd data={clinicSchema(c.id)} key={c.id} />)}
+      <JsonLd data={faqSchema(faqs)} />
     </main>
   );
 }

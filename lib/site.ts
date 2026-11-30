@@ -182,6 +182,6 @@ export const faqs: [question: string, answer: string][] = [
   ],
   [
     "Where is the dental clinic located?",
-    "The clinic website lists locations at Magrath Road, Ashok Nagar and Domlur, Bengaluru. Please confirm the current operating locations before visiting."
+    "We have two clinics in Bengaluru: one on Magrath Road, Ashok Nagar, opposite Garuda Mall, and one at EGL Embassy Golf Links, Domlur."
   ]
 ];

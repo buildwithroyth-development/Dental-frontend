@@ -9,6 +9,8 @@ import { SmileArc } from "@/components/shared/SmileArc";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { clinicDetails, technologies } from "@/lib/content";
 import { clinics, site } from "@/lib/site";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { clinicSchema } from "@/lib/seo";
 
 /* every id is prerendered from the list below, so navigation need not be validated as instant */
 export const instant = false;
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/clinics/[id]">): 
   const clinic = clinics.find((c) => c.id === id);
   if (!clinic) return {};
   return {
-    title: `Dental Clinic in ${clinic.name}, Bengaluru | Dr. Bobby Thomas Dental & Implant Centre`,
+    title: `Dental Clinic in ${clinic.name} | Dr. Bobby Thomas`,
     description: clinicDetails[id].intro[0],
   };
 }
@@ -117,6 +119,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
         </section>
       </div>
       <PageMotion />
+      <JsonLd data={clinicSchema(id)} />
     </main>
   );
 }
