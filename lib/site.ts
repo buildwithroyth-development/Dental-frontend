@@ -66,8 +66,9 @@ export const treatments: Treatment[] = [
   }
 ];
 
-/* `role` and `photo` are left out until the clinic supplies them. */
-export type Doctor = { id: string; name: string; role?: string; photo?: string };
+/* `role` and `photo` are left out until the clinic supplies them.
+   `listQuals` shows the qualifications in the About page list, for a doctor without a role. */
+export type Doctor = { id: string; name: string; role?: string; photo?: string; listQuals?: boolean };
 export const doctors: Doctor[] = [
   {
     "id": "bobby-thomas",
@@ -78,7 +79,8 @@ export const doctors: Doctor[] = [
   {
     "id": "pranav",
     "name": "Dr. Pranav Pradeep",
-    "photo": "doctor-pranav"
+    "photo": "doctor-pranav",
+    "listQuals": true
   },
   {
     "id": "saad-ahmed",
@@ -89,7 +91,8 @@ export const doctors: Doctor[] = [
   {
     "id": "aswathy",
     "name": "Dr. Aswathy Prabhu",
-    "photo": "doctor-aswathy"
+    "photo": "doctor-aswathy",
+    "listQuals": true
   },
   {
     "id": "rajaram",
@@ -106,7 +109,8 @@ export const doctors: Doctor[] = [
   {
     "id": "romir-navaneetham",
     "name": "Dr. Romir Navaneetham",
-    "photo": "doctor-romir-navaneetham"
+    "photo": "doctor-romir-navaneetham",
+    "listQuals": true
   }
 ];
 

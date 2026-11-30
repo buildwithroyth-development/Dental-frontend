@@ -45,6 +45,8 @@ export function Header() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const [callOpen, setCallOpen] = useState(false);
+  const callRef = useRef<HTMLDivElement>(null);
 
   /* scroll-linked chrome, one frame per scroll */
   useEffect(() => {
@@ -82,10 +84,15 @@ export function Header() {
         setTreatmentsOpen(false);
         dropdownRef.current?.querySelector("button")?.focus();
       }
+      if (callOpen) {
+        setCallOpen(false);
+        callRef.current?.querySelector("button")?.focus();
+      }
       if (menuOpen) closeMenu();
     };
     const onClick = (e: globalThis.MouseEvent) => {
       if (!dropdownRef.current?.contains(e.target as Node)) setTreatmentsOpen(false);
+      if (!callRef.current?.contains(e.target as Node)) setCallOpen(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -191,13 +198,39 @@ export function Header() {
                   </Link>
                 </div>
               </div>
-              <Link href="/about" aria-current={current("/about", "/doctors")} onMouseEnter={highlight}>About Us</Link>
+              <Link href="/about" aria-current={current("/about")} onMouseEnter={highlight}>About Us</Link>
+              <Link href="/doctors" aria-current={current("/doctors")} onMouseEnter={highlight}>Meet the Doctors</Link>
               <Link href="/careers" aria-current={current("/careers")} onMouseEnter={highlight}>Careers</Link>
               <Link href="/contact" aria-current={current("/contact", "/clinics")} onMouseEnter={highlight}>Contact</Link>
             </nav>
             <div className="header-actions">
-              <a className="icon-btn call" href={site.phoneHref} aria-label={`Call ${site.phone}`} data-tip={site.phone}><PhoneIcon /></a>
-              <Link className="btn btn-sm book" href="/contact">Book appointment</Link>
+              <div
+                className="calls"
+                data-open={callOpen ? "" : undefined}
+                ref={callRef}
+                onClick={(e) => { if ((e.target as Element).closest("a")) setCallOpen(false); }}
+                onMouseEnter={() => { if (isFinePointer()) setCallOpen(true); }}
+                onMouseLeave={() => { if (isFinePointer()) setCallOpen(false); }}
+                onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setCallOpen(false); }}
+              >
+                <button
+                  className="icon-btn"
+                  type="button"
+                  aria-label="Call a clinic"
+                  aria-expanded={callOpen}
+                  aria-controls="call-panel"
+                  /* a mouse has already opened it by hovering, so a click must not close it again */
+                  onClick={() => setCallOpen((open) => isFinePointer() || !open)}
+                >
+                  <PhoneIcon />
+                </button>
+                <div className="call-panel" id="call-panel">
+                  {clinics.map((c) => (
+                    <a href={c.phoneHref} key={c.id}><small>{c.name}</small><b>{c.phone}</b></a>
+                  ))}
+                </div>
+              </div>
+              <Link className="btn btn-sm book" href="/contact"><span>Book<span className="long"> appointment</span></span></Link>
               <button
                 className="menu-btn"
                 type="button"
@@ -233,12 +266,12 @@ export function Header() {
             </div>
           </details>
           <Link href="/about">About Us</Link>
+          <Link href="/doctors">Meet the Doctors</Link>
           <Link href="/careers">Careers</Link>
           <Link href="/contact">Contact</Link>
         </nav>
         <div className="m-more">
           <Link href="/treatments">All treatments</Link>
-          <Link href="/doctors">Our doctors</Link>
           <Link href="/clinics">Clinics</Link>
           <Link href="/gallery">Smile gallery</Link>
           <Link href="/tourism">Visiting Bengaluru</Link>

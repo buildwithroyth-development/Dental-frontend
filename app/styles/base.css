@@ -136,16 +136,16 @@ button { font: inherit; color: inherit; }
   transition: box-shadow 250ms ease;
 }
 .site-header.scrolled .bar { box-shadow: 0 1px 2px rgba(72,42,65,.05), 0 14px 34px -14px rgba(72,42,65,.26); }
-.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; line-height: 1.15; }
+.brand { display: flex; flex: none; align-items: center; gap: .6rem; text-decoration: none; line-height: 1.15; }
 .brand-mark { width: 34px; height: 34px; flex: none; }
 .brand b { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1.2rem; letter-spacing: 0; line-height: 1.05; }
 .brand small { display: block; font-size: .75rem; color: var(--muted); }
 
-.nav { display: none; position: absolute; left: 50%; translate: -50% 0; align-items: center; gap: 2px; }
+.nav { display: none; flex: none; position: relative; align-items: center; gap: 2px; }
 .nav > a, .nav > .dd > button {
   position: relative; z-index: 1; background: none; border: 0; cursor: pointer; text-decoration: none;
   font-size: .95rem; font-weight: 500; color: var(--muted);
-  padding: .5rem 1rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .3rem;
+  padding: .5rem .75rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap;
   transition: color 150ms ease;
 }
 .nav > a:hover, .nav > .dd > button:hover, .dd[data-open] > button { color: var(--text); }
@@ -160,24 +160,33 @@ button { font: inherit; color: inherit; }
 .nav-ind.instant { transition: opacity 150ms ease; }
 
 .header-actions { display: flex; align-items: center; gap: .4rem; }
+.calls { display: none; position: relative; }
 .icon-btn {
-  position: relative; width: 40px; height: 40px; border-radius: 50%; display: none; place-items: center;
-  color: var(--text); border: 1px solid var(--line-strong); background: var(--surface); text-decoration: none;
+  width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; cursor: pointer;
+  color: var(--text); border: 1px solid var(--line-strong); background: var(--surface);
   transition: background-color 150ms ease, transform 160ms var(--ease-out);
 }
 .icon-btn:active { transform: scale(.95); }
-.icon-btn[data-tip]::after {
-  content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%; white-space: nowrap;
-  font-size: .8rem; padding: .35rem .6rem; border-radius: 8px; background: var(--espresso); color: #FFFDFB;
-  opacity: 0; transform: translateX(-50%) scale(.97) translateY(-2px); transform-origin: top center; pointer-events: none;
-  transition: opacity 125ms ease, transform 125ms var(--ease-out);
+/* both clinic numbers, under the phone button */
+.call-panel {
+  position: absolute; top: calc(100% + 12px); right: 0; display: grid; gap: 2px; padding: .4rem; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(72,42,65,.35);
+  opacity: 0; visibility: hidden; transform: translateY(-4px) scale(.98); transform-origin: top right;
+  transition: opacity 150ms ease, transform 150ms var(--ease-out), visibility 0s 150ms;
 }
-@media (hover: hover) and (pointer: fine) {
-  .icon-btn:hover { background: var(--bg-2); }
-  .icon-btn:hover::after { opacity: 1; transform: translateX(-50%); transition-delay: 300ms; }
-}
+/* bridges the gap so the pointer can travel down to the panel */
+.call-panel::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; }
+.calls[data-open] .call-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.call-panel a { display: grid; padding: .5rem .8rem; border-radius: 10px; white-space: nowrap; text-decoration: none; color: var(--text); line-height: 1.4; }
+.call-panel small { font-size: .74rem; color: var(--muted); }
+.call-panel b { font-size: .95rem; font-weight: 600; }
+.call-panel a:focus-visible { background: var(--bg-2); }
+@media (hover: hover) and (pointer: fine) { .icon-btn:hover, .call-panel a:hover { background: var(--bg-2); } }
 .header-actions .book { min-height: 42px; padding: 0 1.15rem; }
-@media (min-width: 960px) { .nav { display: flex; } .icon-btn { display: inline-grid; } .menu-btn { display: none !important; } }
+@media (min-width: 700px) { .calls { display: block; } }
+@media (min-width: 1200px) { .nav { display: flex; } .menu-btn { display: none !important; } }
+/* a shorter booking label where the full menu is tight */
+@media (min-width: 1200px) and (max-width: 1359px) { .header-actions .book .long { display: none; } }
 
 /* Treatments mega-menu: anchored under the bar, scales from the top, 150ms */
 .dd { position: static; }

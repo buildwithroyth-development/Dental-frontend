@@ -8,6 +8,7 @@ import { CtaBand } from "@/components/shared/CtaBand";
 import { Photo } from "@/components/shared/Photo";
 import { Shapes } from "@/components/shared/Shapes";
 import { SplitWords } from "@/components/shared/SplitWords";
+import { doctorDetails } from "@/lib/content";
 import { doctors } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -201,16 +202,19 @@ export default function AboutPage() {
             <p className="lead" data-reveal="">Our dental team brings together clinical experience and different areas of dental expertise to help patients receive appropriate care for their individual needs.</p>
           </div>
           <ol className="ab-people">
-            {doctors.map((d, i) => (
-              <li style={delay(i * 70)} key={d.id}>
-                <Link href={`/doctors/${d.id}`}>
-                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                  <b>{d.name}</b>
-                  {d.role && <span className="r">{d.role}</span>}
-                  <span className="go" aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
+            {doctors.map((d, i) => {
+              const line = d.role ?? (d.listQuals ? doctorDetails[d.id].quals?.join(" · ") : undefined);
+              return (
+                <li style={delay(i * 70)} key={d.id}>
+                  <Link href={`/doctors/${d.id}`}>
+                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                    <b>{d.name}</b>
+                    {line && <span className="r">{line}</span>}
+                    <span className="go" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ol>
           <p className="ab-people-more" data-reveal=""><Link className="link" href="/doctors">Meet our doctors →</Link></p>
         </div>
