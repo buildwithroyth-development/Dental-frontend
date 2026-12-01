@@ -419,7 +419,8 @@ dialog.sheet[open]::backdrop { background: rgba(58,30,52,.5); }
 
 /* Forms */
 .form { display: grid; gap: 1rem; }
-@media (min-width: 700px) { .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } }
+.form .two { display: grid; gap: 1rem; }
+@media (min-width: 700px) { .form .two { grid-template-columns: 1fr 1fr; } }
 .field { display: grid; gap: .4rem; }
 .field label { font-size: .88rem; font-weight: 600; }
 .field input, .field select, .field textarea {
@@ -428,6 +429,20 @@ dialog.sheet[open]::backdrop { background: rgba(58,30,52,.5); }
 }
 .field textarea { min-height: 120px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--caramel); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sand) 35%, transparent); }
+.field { align-content: start; }
+.field [aria-invalid="true"], .field [aria-invalid="true"]:focus { border-color: #B3261E; }
+.field [aria-invalid="true"]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, #B3261E 18%, transparent); }
+.field .error { margin: 0; font-size: .8rem; line-height: 1.4; color: #B3261E; }
+/* country code and number share one box */
+.phone-box { display: flex; align-items: stretch; min-height: 52px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.phone-box:focus-within { border-color: var(--caramel); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sand) 35%, transparent); }
+.phone-box:has([aria-invalid="true"]) { border-color: #B3261E; }
+.phone-box:has([aria-invalid="true"]):focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, #B3261E 18%, transparent); }
+.phone-box .dial { position: relative; flex: none; display: flex; align-items: center; gap: .3rem; margin-block: 10px; padding: 0 .6rem 0 1rem; border-right: 1px solid var(--line-strong); font-size: 16px; color: var(--text); }
+.phone-box .dial svg { color: var(--muted); }
+.phone-box .dial:focus-within { text-decoration: underline; text-underline-offset: 4px; }
+.field .phone-box select { position: absolute; inset: -10px 0; width: 100%; min-height: 0; padding: 0; opacity: 0; cursor: pointer; }
+.field .phone-box input, .field .phone-box input:focus { flex: 1; min-width: 0; min-height: 0; padding: .85rem .8rem; background: transparent; border: 0; border-radius: 0 13px 13px 0; box-shadow: none; }
 .form-success { display: none; }
 .form.sent .form-fields { display: none; }
 .form.sent .form-success { display: block; animation: faq-in 400ms var(--ease-out); }

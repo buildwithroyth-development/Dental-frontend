@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent, type SyntheticEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { clinics, site, treatments } from "@/lib/site";
+import { check, checkedFields, dateRange, limits, type CheckedField, type Errors } from "./validation";
+import { byId, countries, detectCountry, fullNumber, india, readPhone } from "./countries";
 
 const treatmentChoices: [value: string, label: string][] = [
   ...treatments.map((t): [string, string] => [t.id, t.name]),
@@ -11,6 +13,10 @@ const treatmentChoices: [value: string, label: string][] = [
 ];
 
 type Contact = { phone: string; phoneHref: string; whatsapp: string };
+
+/* Local testing only: set NEXT_PUBLIC_TEST_WHATSAPP (country code and number, digits only)
+   in .env.local to receive every request yourself. Production builds ignore it. */
+const testNumber = process.env.NODE_ENV === "development" ? process.env.NEXT_PUBLIC_TEST_WHATSAPP : undefined;
 
 type Defaults = { treatment?: string; clinic?: string; message?: string };
 
@@ -34,7 +40,7 @@ function whatsappLink(data: FormData, base: string) {
   const chosen = (list: [string, string][], name: string) => list.find(([v]) => v === value(name))?.[1] ?? "";
   const lines: [string, string][] = [
     ["Name", value("name")],
-    ["Phone", value("phone")],
+    ["Phone", fullNumber(value("phone"), byId(value("country")))],
     ["Email", value("email")],
     ["Treatment", chosen(treatmentChoices, "treatment")],
     ["Clinic", chosen(clinics.map((c) => [c.id, c.name]), "clinic")],
@@ -42,53 +48,133 @@ function whatsappLink(data: FormData, base: string) {
     ["Message", value("message")],
   ];
   const text = ["Appointment request", ...lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
-  return `${base}?text=${encodeURIComponent(text)}`;
+  const message = encodeURIComponent(text);
+  /* Phones go to the app. Computers go straight to WhatsApp Web, skipping the wa.me
+     "Continue to chat" page; a visitor who is not signed in there is asked to link their phone. */
+  if (isHandheld()) return `${base}?text=${message}`;
+  return `https://web.whatsapp.com/send?phone=${base.split("/").pop()}&text=${message}`;
 }
+
+/* the time zone is read once; there is nothing to listen for */
+const subscribeNever = () => () => {};
+
+/* iPads describe themselves as Macs, so touch support tells them apart */
+const isHandheld = () =>
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   const [sent, setSent] = useState<{ link: string; to: Contact } | null>(null);
   const to = sent?.to ?? site;
   const success = useRef<HTMLDivElement>(null);
   const date = useRef<HTMLInputElement>(null);
+  const [errors, setErrors] = useState<Errors>({});
+  /* the prerendered page shows India; the browser then reads the visitor's own country */
+  const detected = useSyncExternalStore(subscribeNever, detectCountry, () => india.id);
+  const [picked, setPicked] = useState<string>();
+  const country = byId(picked ?? detected);
 
   useEffect(() => {
     /* set in the browser, so the prerendered page does not fix a date */
-    const now = new Date();
-    date.current!.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    Object.assign(date.current!, dateRange());
   }, []);
 
   useEffect(() => {
     if (sent) success.current?.focus();
   }, [sent]);
 
+  const field = (form: HTMLFormElement, name: CheckedField) =>
+    form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+
+  /* a field is checked when the visitor leaves it, then on every change while it shows an error */
+  function recheck(e: SyntheticEvent<HTMLFormElement>) {
+    const input = e.target as HTMLInputElement;
+    const name = input.name as CheckedField;
+    if (!checkedFields.includes(name)) return;
+    /* tabbing past an empty field is not a mistake yet */
+    const untouched = !input.value && !input.validity.badInput;
+    if (!errors[name] && (e.type !== "blur" || untouched)) return;
+    const error = check(input, country);
+    setErrors((all) => ({ ...all, [name]: error }));
+  }
+
+  /* letters and symbols never appear in the phone box; the cursor stays where the visitor was typing */
+  function keepDigits({ currentTarget: input }: ChangeEvent<HTMLInputElement>) {
+    const { value, selectionStart } = input;
+    const next = readPhone(value, country);
+    if (next.country !== country) setPicked(next.country.id);
+    if (next.digits === value) return;
+    /* counted from the end, because a country code may leave the front of the box */
+    const after = value.slice(selectionStart ?? value.length).replace(/\D/g, "").length;
+    const cursor = Math.max(0, next.digits.length - after);
+    input.value = next.digits;
+    input.setSelectionRange(cursor, cursor);
+  }
+
+  /* a new country has its own length, so trim the number and check it again */
+  function changeCountry({ currentTarget: select }: ChangeEvent<HTMLSelectElement>) {
+    const next = byId(select.value);
+    setPicked(next.id);
+    const input = field(select.form!, "phone");
+    input.value = readPhone(input.value, next).digits;
+    if (errors.phone) setErrors((all) => ({ ...all, phone: check(input, next) }));
+  }
+
+  /* what a checked field needs to announce its error */
+  const invalid = (name: CheckedField) =>
+    errors[name] ? { "aria-invalid": true, "aria-describedby": `f-${name}-error` } : {};
+
+  const errorFor = (name: CheckedField) =>
+    errors[name] ? <p className="error" id={`f-${name}-error`} role="alert">{errors[name]}</p> : null;
+
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
-    const required = Array.from(form.querySelectorAll<HTMLInputElement>("[required]"));
-    required.forEach((field) => field.removeAttribute("aria-invalid"));
-    const missing = required.find((field) => !field.value.trim());
-    if (missing) {
-      missing.setAttribute("aria-invalid", "true");
-      missing.focus();
+    const found: Errors = Object.fromEntries(checkedFields.map((name) => [name, check(field(form, name), country)]));
+    setErrors(found);
+    const wrong = checkedFields.find((name) => found[name]);
+    if (wrong) {
+      field(form, wrong).focus();
       return;
     }
     const data = new FormData(form);
     const to: Contact = clinics.find((c) => c.id === data.get("clinic")) ?? site;
-    const link = whatsappLink(data, to.whatsapp);
+    const link = whatsappLink(data, testNumber ? `https://wa.me/${testNumber}` : to.whatsapp);
     window.open(link, "_blank", "noopener,noreferrer");
     setSent({ link, to });
   }
 
   return (
-    <form className={sent ? "card form sent" : "card form"} noValidate onSubmit={submit}>
+    <form className={sent ? "card form sent" : "card form"} noValidate onSubmit={submit} onBlur={recheck} onChange={recheck}>
       <div className="form-fields form">
         <h2>Request an appointment</h2>
         <p className="sub">Tell us a little about what you need and we will call you to confirm.</p>
         <div className="two">
-          <div className="field"><label htmlFor="f-name">Full name</label><input id="f-name" name="name" autoComplete="name" required /></div>
-          <div className="field"><label htmlFor="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required /></div>
+          <div className="field">
+            <label htmlFor="f-name">Full name <span aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" maxLength={limits.name} autoComplete="name" required {...invalid("name")} />
+            {errorFor("name")}
+          </div>
+          <div className="field">
+            <label htmlFor="f-phone">Phone number <span aria-hidden="true">*</span></label>
+            <div className="phone-box">
+              {/* the box shows the code alone; the list over it names each country */}
+              <span className="dial">
+                <span aria-hidden="true">{country.dial ? `+${country.dial}` : "Other"}</span>
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <select name="country" aria-label="Country code" autoComplete="off" value={country.id} onChange={changeCountry}>
+                  {countries.map((c) => <option value={c.id} key={c.id}>{c.dial ? `${c.name} (+${c.dial})` : c.name}</option>)}
+                </select>
+              </span>
+              <input id="f-phone" name="phone" type="tel" autoComplete="tel-national" inputMode="tel" placeholder={country === india ? "10 digits" : country.dial ? "Mobile number" : "Code and number"} onChange={keepDigits} required {...invalid("phone")} />
+            </div>
+            {errorFor("phone")}
+          </div>
         </div>
-        <div className="field"><label htmlFor="f-email">Email</label><input id="f-email" name="email" type="email" autoComplete="email" /></div>
+        <div className="field">
+          <label htmlFor="f-email">Email</label>
+          <input id="f-email" name="email" maxLength={limits.email} type="email" autoComplete="email" {...invalid("email")} />
+          {errorFor("email")}
+        </div>
         <div className="two">
           <div className="field">
             <label htmlFor="f-treat">Interested treatment</label>
@@ -105,8 +191,16 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
             </select>
           </div>
         </div>
-        <div className="field"><label htmlFor="f-date">Preferred appointment date</label><input id="f-date" name="date" type="date" ref={date} /></div>
-        <div className="field"><label htmlFor="f-msg">Message</label><textarea id="f-msg" name="message" defaultValue={defaults.message} /></div>
+        <div className="field">
+          <label htmlFor="f-date">Preferred appointment date</label>
+          <input id="f-date" name="date" type="date" ref={date} {...invalid("date")} />
+          {errorFor("date")}
+        </div>
+        <div className="field">
+          <label htmlFor="f-msg">Message</label>
+          <textarea id="f-msg" name="message" maxLength={limits.message} defaultValue={defaults.message} {...invalid("message")} />
+          {errorFor("message")}
+        </div>
         <button className="btn" type="submit">Book a consultation <span className="arrow" aria-hidden="true">→</span></button>
         <p className="mock">Your request opens in WhatsApp, ready to send.</p>
       </div>
