@@ -6,7 +6,7 @@ import { PageMotion } from "@/components/shared/PageMotion";
 import { Photo } from "@/components/shared/Photo";
 import { SmileArc } from "@/components/shared/SmileArc";
 import { SplitWords } from "@/components/shared/SplitWords";
-import { site } from "@/lib/site";
+import { emailHref, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Dental Tourism in Bengaluru | Dr. Bobby Thomas Dental Centre",
@@ -40,7 +40,9 @@ export default function TourismPage() {
               <div className="actions" data-reveal="">
                 <Link className="btn" href="/contact?treatment=tourism">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
                 <a className="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Share records on WhatsApp</a>
+                <a className="btn btn-ghost" href={emailHref}>Email us</a>
               </div>
+              <p className="abroad" data-reveal="">Contacting us from abroad? Write to <a className="link" href={emailHref}>{site.email}</a></p>
             </div>
             <Photo name="tourism" alt="Bengaluru" mask priority />
           </div>

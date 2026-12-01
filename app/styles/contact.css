@@ -69,6 +69,10 @@
 
 /* two clinic numbers side by side, then their WhatsApp codes */
 @media (min-width: 560px) { .quick.two-up { grid-template-columns: 1fr 1fr; } }
+/* the email card takes a full row, so the address stays on one line where it can */
+.quick .qc-mail { grid-column: 1 / -1; }
+.qc-mail > span:last-child { min-width: 0; }
+.qc-mail b { overflow-wrap: anywhere; }
 .cl-phone { display: inline-block; margin-top: .3rem; font-size: .88rem; font-weight: 500; text-decoration: none; }
 .ct-qr { margin-top: 1.5rem; }
 .ct-qr h2 { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .8rem; }

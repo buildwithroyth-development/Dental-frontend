@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { clinics, site, treatments } from "@/lib/site";
+import { clinics, emailHref, site, treatments } from "@/lib/site";
 import { Brand } from "./Brand";
 
 async function Copyright() {
@@ -17,6 +17,7 @@ export function Footer() {
             <p style={{ marginTop: ".7rem", color: "var(--muted)", maxWidth: "32ch", fontSize: ".88rem" }}>
               30+ years of advanced dentistry in Bengaluru.
             </p>
+            <p className="foot-mail">Patients abroad: <a href={emailHref}>{site.email}</a></p>
           </div>
           <div>
             <h4>Treatments</h4>

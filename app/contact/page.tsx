@@ -6,7 +6,7 @@ import { AppointmentForm, AppointmentFormFromLink } from "@/components/contact/A
 import { Crumbs } from "@/components/shared/Crumbs";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
-import { clinics } from "@/lib/site";
+import { clinics, emailHref, site } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { clinicSchema } from "@/lib/seo";
 
@@ -32,7 +32,6 @@ export default function ContactPage() {
             <span className="eyebrow rise">Contact us</span>
             <h1 className="split"><SplitWords>Let&apos;s Plan <span className="em">Your Visit.</span></SplitWords></h1>
             <p className="lead rise" style={delay(120)}>Have questions about your dental health or want to explore available treatment options? Get in touch with Dr. Bobby Thomas Dental &amp; Implant Centre. Our team can help you with appointment enquiries, clinic information and treatment consultations.</p>
-            {/* Email card to be added once the clinic confirms an address. */}
             <div className="quick two-up">
               {clinics.map((c) => (
                 <a className="qc" href={c.phoneHref} data-reveal="" key={c.id}>
@@ -40,6 +39,10 @@ export default function ContactPage() {
                   <span><small>{c.name.split(",")[0]}</small><b>{c.phone}</b></span>
                 </a>
               ))}
+              <a className="qc qc-mail" href={emailHref} data-reveal="">
+                <span className="ic" aria-hidden="true"><svg {...lineIcon}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg></span>
+                <span><small>Outside India? Email us</small><b>{site.email}</b></span>
+              </a>
             </div>
             <div className="ct-qr" data-reveal="">
               <h2>Scan to chat on WhatsApp</h2>

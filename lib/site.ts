@@ -1,11 +1,16 @@
 /* Site content, taken from the clinic's content document. */
-/* the numbers here are the main line (Magrath Road); each clinic also has its own below */
+/* the numbers here are the main line (Magrath Road); each clinic also has its own below.
+   The email address is for patients abroad. */
 export const site = {
   "name": "Dr. Bobby Thomas Dental & Implant Centre",
   "phone": "+91 90360 31742",
   "phoneHref": "tel:+919036031742",
-  "whatsapp": "https://wa.me/919036031742"
+  "whatsapp": "https://wa.me/919036031742",
+  "email": "thomasbobby228@gmail.com"
 };
+
+/** Opens the visitor's mail app with the subject filled in. */
+export const emailHref = `mailto:${site.email}?subject=${encodeURIComponent("Dental enquiry from abroad")}`;
 
 export type Treatment = { id: string; name: string; short: string };
 export const treatments: Treatment[] = [

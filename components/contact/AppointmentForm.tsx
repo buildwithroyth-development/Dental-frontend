@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent, type SyntheticEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { clinics, site, treatments } from "@/lib/site";
+import { clinics, emailHref, site, treatments } from "@/lib/site";
 import { check, checkedFields, dateRange, limits, type CheckedField, type Errors } from "./validation";
 import { byId, countries, detectCountry, fullNumber, india, readPhone } from "./countries";
 
@@ -58,9 +58,10 @@ function whatsappLink(data: FormData, base: string) {
 /* the time zone is read once; there is nothing to listen for */
 const subscribeNever = () => () => {};
 
-/* iPads describe themselves as Macs, so touch support tells them apart */
+/* iPads, and phones asking for the desktop site, describe themselves as computers,
+   so a touch screen as the main pointer counts too */
 const isHandheld = () =>
-  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia("(pointer: coarse)").matches;
 
 export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   const [sent, setSent] = useState<{ link: string; to: Contact } | null>(null);
@@ -139,8 +140,11 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
     const data = new FormData(form);
     const to: Contact = clinics.find((c) => c.id === data.get("clinic")) ?? site;
     const link = whatsappLink(data, testNumber ? `https://wa.me/${testNumber}` : to.whatsapp);
-    window.open(link, "_blank", "noopener,noreferrer");
     setSent({ link, to });
+    /* A phone hands the link to the WhatsApp app when it opens in this tab; in a new tab it often
+       stays in the browser or is blocked. Computers keep the site open and use a new tab. */
+    if (isHandheld()) window.location.assign(link);
+    else window.open(link, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -168,6 +172,7 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
               <input id="f-phone" name="phone" type="tel" autoComplete="tel-national" inputMode="tel" placeholder={country === india ? "10 digits" : country.dial ? "Mobile number" : "Code and number"} onChange={keepDigits} required {...invalid("phone")} />
             </div>
             {errorFor("phone")}
+            {country !== india && <p className="hint">Outside India? You can also email <a className="link" href={emailHref}>{site.email}</a></p>}
           </div>
         </div>
         <div className="field">
