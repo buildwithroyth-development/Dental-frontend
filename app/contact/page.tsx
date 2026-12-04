@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AppointmentForm, AppointmentFormFromLink } from "@/components/contact/AppointmentForm";
+import { ClinicMaps } from "@/components/shared/ClinicMap";
 import { Crumbs } from "@/components/shared/Crumbs";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
@@ -81,6 +82,10 @@ export default function ContactPage() {
               ))}
             </div>
           </div>
+        </div>
+        <div className="wrap ct-maps">
+          <h2 className="split" data-reveal=""><SplitWords>Find us on the map</SplitWords></h2>
+          <ClinicMaps />
         </div>
       </section>
       <PageMotion />

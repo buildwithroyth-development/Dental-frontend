@@ -1,19 +1,23 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { doctors } from "@/lib/site";
 import { DoctorPortrait } from "./DoctorPortrait";
 
-/** The doctors standing in a row. `exclude` leaves one out on their own profile page. */
+/** Every doctor on the same card, Dr. Bobby Thomas first. `exclude` leaves one out on their own profile page. */
 export function TeamGrid({ exclude }: { exclude?: string }) {
-  const team = doctors.filter((d) => d.id !== exclude);
   return (
-    <div className="team-grid fig-grid" style={{ "--n": team.length } as CSSProperties}>
-      {team.map((d) => (
-        <Link className="dcard fig" data-reveal="" href={`/doctors/${d.id}`} key={d.id}>
-          <DoctorPortrait doctor={d} sizes="(max-width: 699px) 50vw, (max-width: 999px) 33vw, 220px" />
-          <span className="fig-info"><b>{d.name}</b></span>
-        </Link>
+    <ul className="docs">
+      {doctors.filter((d) => d.id !== exclude).map((d) => (
+        <li data-reveal="" key={d.id}>
+          <Link className="doc-card" href={`/doctors/${d.id}`}>
+            <span className="doc-photo">
+              <DoctorPortrait doctor={d} sizes="(max-width: 799px) 50vw, (max-width: 1023px) 33vw, 290px" />
+            </span>
+            <h3 className="dn">{d.name}</h3>
+            <span className="dr">{d.role ?? d.profession ?? "Dentist"}</span>
+            {d.degree && <span className="dq">{d.degree}</span>}
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

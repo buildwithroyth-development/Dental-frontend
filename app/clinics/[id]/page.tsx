@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TechCards } from "@/components/clinic/TechCards";
+import { ClinicMap } from "@/components/shared/ClinicMap";
 import { Crumbs } from "@/components/shared/Crumbs";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { Photo } from "@/components/shared/Photo";
@@ -97,6 +98,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
         </section>
 
         <section style={{ padding: "clamp(2rem,5vw,4rem) 0 var(--section)" }}>
+          <div className="visit-map"><ClinicMap clinic={clinic} /></div>
           <div className="visit-card" data-reveal="scale">
             <div>
               <span className="eyebrow" style={{ color: "inherit" }}>We look forward to welcoming you</span>

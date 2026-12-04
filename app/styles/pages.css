@@ -52,7 +52,7 @@
 .visit-card h2 { font-size: var(--step-3); max-width: 16ch; }
 .visit-card p { color: var(--muted); }
 .visit-card .info { background: var(--surface); border-radius: 22px; padding: 1.5rem; display: grid; gap: 1rem; }
-.visit-card .btn { background: var(--cocoa); color: #FFFDFB; }
+.visit-card .btn { background: var(--cocoa); color: #FFFBF2; }
 .visit-card .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line-strong); }
 
 /* Contact */

@@ -72,29 +72,37 @@ export const treatments: Treatment[] = [
 ];
 
 /* `role` and `photo` are left out until the clinic supplies them.
-   `listQuals` shows the qualifications in the About page list, for a doctor without a role. */
-export type Doctor = { id: string; name: string; role?: string; photo?: string; listQuals?: boolean };
+   `listQuals` shows the qualifications in the About page list, for a doctor without a role.
+   `profession` and `degree` are the two short lines on a doctor card. `profession` stands in where no role
+   was supplied and was read from that doctor's degrees: to be confirmed by the clinic. */
+export type Doctor = { id: string; name: string; role?: string; photo?: string; listQuals?: boolean; profession?: string; degree?: string };
 export const doctors: Doctor[] = [
   {
     "id": "bobby-thomas",
+    "degree": "BDS, FICOI · 30+ years",
     "name": "Dr. Bobby Thomas",
     "role": "Dentist & Implantologist",
     "photo": "doctor-bobby-thomas"
   },
   {
     "id": "pranav",
+    "profession": "Orthodontist",
+    "degree": "MDS, Orthodontics and Dentofacial Orthopedics · Invisalign Provider",
     "name": "Dr. Pranav Pradeep",
     "photo": "doctor-pranav",
     "listQuals": true
   },
   {
     "id": "saad-ahmed",
+    "degree": "BDS, Fellowship in Endodontics",
     "name": "Dr. Saad Ahmed",
     "role": "Resident Dentist – Fellowship in Endodontics",
     "photo": "doctor-saad-ahmed"
   },
   {
     "id": "aswathy",
+    "profession": "Periodontist",
+    "degree": "MDS Periodontology · Certificate Course in Oral Implantology",
     "name": "Dr. Aswathy Prabhu",
     "photo": "doctor-aswathy",
     "listQuals": true
@@ -107,12 +115,15 @@ export const doctors: Doctor[] = [
   },
   {
     "id": "amit-asudani",
+    "degree": "BDS, MSc Orthodontics",
     "name": "Dr. Amit Asudani",
     "role": "Orthodontics, Clear Aligners & Smile Design",
     "photo": "doctor-amit-asudani"
   },
   {
     "id": "romir-navaneetham",
+    "profession": "Implantologist & TMJ Specialist",
+    "degree": "MDS · FICIO (USA), FTMJF",
     "name": "Dr. Romir Navaneetham",
     "photo": "doctor-romir-navaneetham",
     "listQuals": true

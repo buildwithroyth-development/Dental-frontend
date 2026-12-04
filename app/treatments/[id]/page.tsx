@@ -8,8 +8,7 @@ import { Faq } from "@/components/shared/Faq";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { Photo } from "@/components/shared/Photo";
 import { SplitWords } from "@/components/shared/SplitWords";
-import { SectionBody, sectionHeading, sectionLabel } from "@/components/treatment/SectionBody";
-import { Toc } from "@/components/treatment/Toc";
+import { SectionBody, sectionHeading } from "@/components/treatment/SectionBody";
 import { treatmentDetails } from "@/lib/content";
 import { site, treatments } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -48,11 +47,6 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
   const related = [1, 2, 3].map((k) => treatments[(index + k) % treatments.length]);
   /* ids carry the treatment, because a page left behind can stay in the document */
   const sections = detail.sections.map((section, i) => ({ id: `${id}-${i}`, section }));
-  const entries = [
-    ...sections.map(({ id, section }) => ({ id, label: sectionLabel(section) })),
-    { id: `${id}-why`, label: "Why our clinic" },
-    { id: `${id}-faq`, label: "FAQs" },
-  ];
 
   return (
     <main id="main">
@@ -75,7 +69,6 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
       </section>
 
       <div className="wrap tp-body">
-        <Toc entries={entries} />
         <div className="tp-main">
           {sections.map(({ id, section }) => (
             <section className="tp-sec" id={id} key={id}>

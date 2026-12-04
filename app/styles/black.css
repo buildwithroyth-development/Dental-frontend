@@ -1,0 +1,108 @@
+/* ==========================================================
+   Dark theme: neutral black with ivory and about a tenth gold. Everything for it lives in this file;
+   remove its import in layout.tsx to return to navy and gold.
+   ========================================================== */
+:root {
+  --bg: #0A0A0A; --bg-2: #111111; --linen: #111111; --surface: #181818; --text: #F4F1EA; --muted: #ADA9A1;
+  --accent: #C9A45C; --accent-ink: #100E0A; --accent-soft: #111111; --blush: #111111;
+  --cocoa: #C9A45C; --cocoa-hover: #DCC084; --sand: #C9A45C; --sand-hover: #D8B976; --caramel: #D6D1C7; --espresso: #050505;
+  --line: rgba(244,241,234,.11); --line-strong: rgba(244,241,234,.22);
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 18px 40px -18px rgba(0,0,0,.8);
+  color-scheme: dark;
+}
+.sh { --ink: rgba(203,174,116,.42) !important; }
+
+/* buttons and chips that sit on gold need dark lettering */
+.btn, .topbar, .visit-card .btn, .tabs button[aria-pressed="true"], .gallery-cats .chip[aria-pressed="true"], .tp-sec .steps-list li::before, .cursor b { color: var(--accent-ink); }
+.btn-ghost { color: var(--text); }
+.btn-sand, .explorer .pass .btn { color: var(--accent-ink); }
+.foot-grid h4, .rv-av, .faq details[open]:not(.closing) .pm { color: var(--accent-ink); }
+::selection { color: var(--accent-ink); }
+
+/* dark bands keep ivory lettering */
+.figures, .wall, .explorer .viewer, .explorer .model, .explorer .pass { --accent-ink: #F4F1EA; }
+.explorer .viewer, .explorer .model { border: 1px solid var(--line); }
+.explorer .pass .btn, .explorer.is-live .is-sel h3 button::before { color: #100E0A; }
+.explorer .pass-where button[aria-pressed="true"] { background: var(--sand); border-color: var(--sand); color: #100E0A; }
+.figures, .wall { border-block: 1px solid rgba(203,174,116,.55); }
+
+/* former solid colour panels become black panels edged in gold */
+.ab3-band, .why-years { background: linear-gradient(160deg, #202020, #111111); color: var(--text); border: 1px solid rgba(203,174,116,.55); }
+.ab3-band p, .why-years p { color: var(--muted); }
+.why-years .big { color: var(--sand); }
+.ab3-band li + li { border-color: rgba(203,174,116,.28); }
+.rooms-name { background: #0A0A0A; color: var(--text); border: 1px solid var(--sand); }
+
+/* warm gradients become a low gold light on black */
+.cta-band, .final { background: radial-gradient(120% 90% at 50% 100%, rgba(203,174,116,.2), rgba(203,174,116,0) 65%), #0C0C0C; border-top: 1px solid rgba(203,174,116,.4); }
+.cta-band .lead, .final .lead { color: var(--text); }
+.cta-band .eyebrow, .final .eyebrow { background: rgba(203,174,116,.12); }
+.wed { background: linear-gradient(135deg, #1B1B1B, #111111); border: 1px solid rgba(203,174,116,.3); }
+.site-footer { background: #070707; border-top: 1px solid var(--line); }
+.rv blockquote p, .rv figcaption span.m { color: var(--text); }
+.about { --tone: var(--bg) !important; background: var(--bg) !important; }
+
+/* logo mark and QR codes */
+.brand-mark rect { fill: var(--sand); }
+.brand-mark path:first-of-type { fill: #0A0A0A; }
+.brand-mark path:last-of-type { fill: #FFF8E8; }
+.curtain svg rect { fill: #C9A45C; }
+.curtain svg path:first-of-type { fill: #0A0A0A; }
+.qr img { background: #fff; padding: .4rem; }
+.rv-src { color: var(--muted); }
+.visit-card .btn-ghost { background: var(--surface); color: var(--text); }
+/* light details that sit on photographs or the black curtain */
+.twinkle { fill: #FFF8E8; }
+.curtain { --accent-ink: #F4F1EA; }
+.doc-card::after { color: #F4F1EA; background: linear-gradient(to top, rgba(4,4,4,.92), rgba(4,4,4,0) 55%); }
+
+/* ---------- The balance: about 60% black, 30% charcoal and ivory, 10% gold.
+   Gold is kept for the main buttons, the logo and a few fine accents. ---------- */
+:root { --blend-1: #D8D4CC; --blend-2: #6E6A63; --blend-3: #F2EFE8; --pearl: #F4F1EA;
+  --mist: #D6D1C7; --veil: rgba(255,255,255,.1); --edge: rgba(255,255,255,.24);
+  --caramel: #D6D1C7; --line: rgba(255,255,255,.12); --line-strong: rgba(255,255,255,.24); }
+body { background: linear-gradient(180deg, #0A0A0A, #100E0A 50%, #0A0A0A); }
+.sh { opacity: .8; }
+
+#main .section.alt { background: linear-gradient(135deg, #1C1C1C 0%, #151515 55%, #101010 100%); }
+.figures { background: linear-gradient(115deg, #1C1C1C 0%, #181818 52%, #0C0C0C 100%); border-color: var(--edge); }
+.figures svg { stroke: var(--mist); }
+.figures .n { color: var(--pearl); }
+.figures .n sup { color: var(--sand); }
+.figures li + li { border-color: var(--edge); }
+.wall { background: linear-gradient(115deg, #0C0C0C, #181818 48%, #1C1C1C); border-color: var(--edge); }
+.wall-row li { border: 1px solid var(--edge); }
+.explorer .viewer, .explorer .model { background: linear-gradient(165deg, #1E1E1E 0%, #171717 55%, #080808 100%); border-color: var(--edge); }
+.explorer .viewer .model { background: transparent; border: 0; }
+.explorer .pass { background: transparent; }
+
+.ab3-band, .why-years { background: linear-gradient(150deg, #202020 0%, #181818 55%, #121212 100%); border-color: var(--edge); }
+.ab3-band li + li { border-color: var(--edge); }
+.ab3-band .n, .why-years .big, .why-rows .n { color: var(--mist); }
+.why-years .big sup { color: var(--sand); }
+.rooms-name { border-color: var(--edge); background: linear-gradient(135deg, rgba(18,18,18,.96), rgba(14,14,14,.96)); }
+.rooms-name span { color: var(--mist); }
+.wed { background: linear-gradient(135deg, #1C1C1C, #141414); border-color: var(--edge); }
+.cta-band, .final { background: radial-gradient(70% 90% at 18% 100%, rgba(120,116,108,.3), transparent 70%), radial-gradient(70% 90% at 84% 100%, rgba(90,88,84,.26), transparent 70%), #0C0C0C; border-top-color: var(--edge); }
+.cta-band .eyebrow, .final .eyebrow { background: var(--veil); }
+
+.em, .hero h1 .em { color: #D6D1C7; }
+.eyebrow { background: var(--veil); border-color: var(--edge); color: var(--mist); }
+.eyebrow::before { background: var(--sand); }
+.foot-grid h4 { background: var(--veil); color: var(--mist); }
+.rv-av { background: linear-gradient(135deg, #D8D4CC, #F2EFE8); }
+.marquee a svg { color: var(--blend-3); }
+/* keep the objects out of the reading, and the gold sparks small */
+.sh.spark { width: clamp(24px, 2.6vw, 40px) !important; }
+#main .shp .s1 { translate: 0 -1.5rem; }
+#main .section.hero .shp .s1 { left: -4%; }
+#main .shp[data-set="a"] .s1 { right: -3.5%; }
+@media (max-width: 959px) { .sh { opacity: .4; } }
+#main .shp[data-set="a"] .s1 { right: -5%; width: clamp(100px, 10vw, 160px); }
+@media (max-width: 959px) { #main .shp .s1 { display: none; } }
+
+:root { --veil: rgba(255,255,255,.18); --edge: rgba(255,255,255,.2); --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.26); }
+
+/* neutral veils and rules: white on black reads brighter than the tinted ones, so they stay faint */
+:root { --veil: rgba(255,255,255,.06); --edge: rgba(255,255,255,.13); --line: rgba(255,255,255,.1); --line-strong: rgba(255,255,255,.2); }
+.em, .hero h1 .em { color: #D9C08C; }

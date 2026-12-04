@@ -1,5 +1,4 @@
-/* Gradient shapes in the page margins, plus interactive bits (tilt, treatment picker).
-   Shapes are not circles: diamonds, bands, triangles, bowls. Float = transform only. */
+/* Blended objects in the page margins over faint flowing lines, plus interactive bits. Float = transform only. */
 .section, .final { overflow: clip; }
 .section > .wrap, .final > .wrap { position: relative; z-index: 1; }
 .shp { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -7,35 +6,33 @@
 .sh i { display: block; position: relative; width: 100%; height: 100%; animation: sh-a var(--t, 18s) ease-in-out var(--dl, 0s) infinite alternate; }
 .sh.b i { animation-name: sh-b; }
 .sh.c i { animation-name: sh-c; }
-.sh i::before { content: ""; position: absolute; inset: 0; background: var(--g, linear-gradient(135deg, rgba(206,178,189,.85), rgba(142,118,146,.35))); }
+.shp::before { content: ""; position: absolute; inset: 0; background: url("/pattern.svg") repeat; }
+.sh svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink, rgba(143,111,50,.55)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sh svg path { vector-effect: non-scaling-stroke; }
 @keyframes sh-a { from { transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)); } to { transform: translate3d(calc(18px * var(--amp, 1)), calc(-26px * var(--amp, 1)), 0) rotate(calc(var(--r0, 0deg) + 7deg * var(--amp, 1))); } }
 @keyframes sh-b { from { transform: translate3d(0, 0, 0) rotate(var(--r0, 0deg)); } to { transform: translate3d(calc(-24px * var(--amp, 1)), calc(20px * var(--amp, 1)), 0) rotate(calc(var(--r0, 0deg) - 9deg * var(--amp, 1))); } }
 @keyframes sh-c { from { transform: translate3d(0, 0, 0) scale(1) rotate(var(--r0, 0deg)); } to { transform: translate3d(calc(14px * var(--amp, 1)), calc(14px * var(--amp, 1)), 0) scale(1.06) rotate(calc(var(--r0, 0deg) + 4deg)); } }
-/* forms */
-.sh.dia i::before { border-radius: 22%; }
-.sh.dia i { --r0: 45deg; }
-.sh.band i::before { border-radius: 14px; }
-.sh.band i { --r0: -18deg; }
-.sh.tri i::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.sh.sq i::before { border-radius: 26px; }
-.sh.sq i { --r0: 14deg; }
-.sh.bowl i::before { border-radius: 0 0 999px 999px / 0 0 100% 100%; }
-.sh.soft { --g: linear-gradient(135deg, rgba(255,255,255,.95), rgba(206,178,189,.5)); }
-.sh.deep { --g: linear-gradient(135deg, rgba(87,46,84,.26), rgba(142,118,146,.1)); }
-.sh.rose { --g: linear-gradient(160deg, rgba(206,178,189,.9), rgba(226,210,200,.2)); }
+/* tones */
+.sh.soft { --ink: rgba(201,164,92,.75); }
+.sh.deep { --ink: rgba(20,38,74,.38); }
+.sh.rose { --ink: rgba(143,111,50,.5); }
+.sh i { --r0: -8deg; }
+.sh.b i { --r0: 10deg; }
+.sh.c i { --r0: -14deg; }
 /* four placements, each leaves the reading column clear */
-.shp[data-set="a"] .s1 { width: clamp(130px, 15vw, 240px); aspect-ratio: 1; right: -8%; top: 6%; }
-.shp[data-set="a"] .s2 { width: clamp(260px, 34vw, 520px); height: clamp(34px, 4vw, 60px); left: -6%; bottom: 14%; }
-.shp[data-set="a"] .s3 { width: clamp(60px, 7vw, 110px); aspect-ratio: 1; right: 12%; bottom: 8%; }
-.shp[data-set="b"] .s1 { width: clamp(200px, 24vw, 380px); height: clamp(90px, 10vw, 160px); left: -5%; top: 6%; }
-.shp[data-set="b"] .s2 { width: clamp(90px, 11vw, 170px); aspect-ratio: 1; right: 2%; top: 38%; }
-.shp[data-set="b"] .s3 { width: clamp(180px, 26vw, 400px); height: clamp(30px, 3.4vw, 50px); right: -8%; bottom: 10%; }
-.shp[data-set="c"] .s1 { width: clamp(100px, 12vw, 190px); aspect-ratio: 1; left: -2%; top: 14%; }
-.shp[data-set="c"] .s2 { width: clamp(150px, 18vw, 290px); aspect-ratio: 1; right: -4%; bottom: 8%; }
-.shp[data-set="c"] .s3 { width: clamp(220px, 30vw, 460px); height: clamp(30px, 3.6vw, 54px); left: 8%; bottom: -2%; }
-.shp[data-set="d"] .s1 { width: clamp(120px, 14vw, 220px); aspect-ratio: 1; right: -2%; top: 10%; }
-.shp[data-set="d"] .s2 { width: clamp(80px, 9vw, 140px); aspect-ratio: 1; left: 3%; top: 40%; }
-.shp[data-set="d"] .s3 { width: clamp(240px, 32vw, 500px); height: clamp(100px, 12vw, 190px); left: -8%; bottom: -3%; }
+.shp .sh { aspect-ratio: 1; }
+.shp[data-set="a"] .s1 { width: clamp(110px, 13vw, 210px); right: 1%; top: 5%; }
+.shp[data-set="a"] .s2 { width: clamp(100px, 12vw, 190px); left: -1%; bottom: 12%; }
+.shp[data-set="a"] .s3 { width: clamp(60px, 7vw, 110px); right: 9%; bottom: 5%; }
+.shp[data-set="b"] .s1 { width: clamp(120px, 14vw, 230px); left: -2%; top: 5%; }
+.shp[data-set="b"] .s2 { width: clamp(80px, 9vw, 150px); right: 1%; top: 40%; }
+.shp[data-set="b"] .s3 { width: clamp(110px, 12vw, 200px); right: 4%; bottom: 4%; }
+.shp[data-set="c"] .s1 { width: clamp(100px, 11vw, 180px); left: 1%; top: 12%; }
+.shp[data-set="c"] .s2 { width: clamp(110px, 13vw, 220px); right: -1%; bottom: 9%; }
+.shp[data-set="c"] .s3 { width: clamp(90px, 10vw, 170px); left: 5%; bottom: 2%; }
+.shp[data-set="d"] .s1 { width: clamp(110px, 13vw, 210px); right: 1%; top: 8%; }
+.shp[data-set="d"] .s2 { width: clamp(70px, 8vw, 130px); left: 2%; top: 42%; }
+.shp[data-set="d"] .s3 { width: clamp(130px, 15vw, 250px); left: -2%; bottom: 3%; }
 @media (max-width: 700px) { .shp .sh { opacity: .55; } .shp[data-set] .s3 { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sh { --amp: .4; } .sh i { animation-duration: calc(var(--t, 18s) * 1.6); } }
 
@@ -67,9 +64,6 @@
 .pick-card .pc-tx > *:nth-child(3) { transition-delay: 80ms; }
 .pick-card .pc-tx > *:nth-child(n+4) { transition-delay: 120ms; }
 
-/* treatments page: its two sections host the shapes */
-.tr-hero, .tr-index { position: relative; overflow: clip; }
-.tr-hero > .wrap, .tr-index > .wrap { position: relative; z-index: 1; }
 
 /* About page: sections host the shapes */
 .ab-hero, .ab-philo, .ab-founder, .ab-approach, .ab-gallery, .ab-team { position: relative; overflow: clip; }

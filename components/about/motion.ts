@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { all, createCleanup, prefersReducedMotion, type Cleanup } from "@/components/motion/dom";
 
-const TONES: Record<string, string> = { cream: "#FFFDFB", linen: "#F8F3EF" };
+const TONES: Record<string, string> = { cream: "#FFFBF2", linen: "#FFFDF9" };
 
 export function startAbout(page: HTMLElement) {
   const cleanup = createCleanup();
@@ -71,12 +71,6 @@ function scenes(page: HTMLElement, cleanup: Cleanup, setCount: (i: number) => vo
   const media = gsap.matchMedia();
 
   media.add("all", () => {
-    /* the hero settles back and fades while the next section rises over it */
-    gsap.to(one(".ab-hero-in"), {
-      scale: 0.94, yPercent: -6, opacity: 0.2, ease: "none", transformOrigin: "50% 100%",
-      scrollTrigger: { trigger: one(".ab-hero"), start: "top top", end: "bottom top", scrub: true, refreshPriority: 10 },
-    });
-
     /* philosophy: each word goes from faint to full as the sentence passes */
     const statement = one(".ab-statement");
     const words = all(".sw", statement);

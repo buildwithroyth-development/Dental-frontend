@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { clinics, site, treatments } from "@/lib/site";
+import { clinics, treatments } from "@/lib/site";
 import { images } from "@/lib/images";
 import { Photo } from "@/components/shared/Photo";
 import { Brand } from "./Brand";
+import { QuickBar } from "./QuickBar";
 
 const Chevron = () => (
   <svg className="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
@@ -285,12 +286,7 @@ export function Header() {
         </div>
       </div>
 
-      {pathname !== "/contact" && (
-        <div className={showCta ? "float-cta show" : "float-cta"}>
-          <Link className="btn" href="/contact">Book a consultation</Link>
-          <a className="btn btn-ghost" href={site.phoneHref} aria-label="Call the clinic">Call</a>
-        </div>
-      )}
+      {pathname !== "/contact" && <QuickBar show={showCta} />}
     </>
   );
 }

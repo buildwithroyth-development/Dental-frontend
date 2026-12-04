@@ -1,0 +1,100 @@
+/* ==========================================================
+   3D treatment explorer: a list of treatments beside one stage that shows the chosen one.
+   Full version (treatments page): scrolling chooses. Brief version (homepage): all names on one screen.
+   ========================================================== */
+.explorer { display: flex; flex-direction: column; gap: 1.25rem; }
+.explorer ol, .explorer ul { list-style: none; margin: 0; padding: 0; }
+.explorer .picker { counter-reset: t; display: grid; gap: 1rem; }
+.explorer .picker > li { counter-increment: t; position: relative; min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.5rem clamp(1.15rem, 2.5vw, 2rem) 1.35rem; }
+.explorer .picker > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--cocoa); transform: scaleY(0); transform-origin: top; }
+.explorer .picker h3 button { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; font: 500 clamp(1.35rem, 2.2vw, 1.85rem)/1.2 var(--font-display); letter-spacing: -.025em; }
+.explorer .picker h3 button::before { content: counter(t, decimal-leading-zero) " / 10"; font: 600 .75rem/1 var(--font-text); letter-spacing: .08em; padding: .5rem .75rem; border-radius: 999px; background: var(--accent-soft); color: var(--cocoa); }
+.explorer .picker h3 button:hover { color: var(--caramel); }
+.explorer .detail { margin-top: .8rem; font-size: .95rem; }
+.explorer .detail > p:first-child { color: var(--muted); font-size: 1.02rem; }
+.explorer .detail > p:last-child { margin-top: .9rem; }
+.explorer .detail h4 { margin: 1.1rem 0 .6rem; padding-top: 1.1rem; border-top: 1px solid var(--line); font: 600 .76rem/1.4 var(--font-text); letter-spacing: .09em; text-transform: uppercase; color: var(--cocoa); }
+.explorer .signs { display: grid; gap: .45rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+.explorer .signs li { position: relative; padding-left: 1.1rem; line-height: 1.45; }
+.explorer .signs li::before { content: ""; position: absolute; left: .1rem; top: .5em; width: 6px; height: 6px; background: var(--caramel); transform: rotate(45deg); }
+.explorer.is-live .picker > li.is-sel { border-color: var(--cocoa); box-shadow: 0 24px 44px -30px rgba(14,26,51, .45); }
+.explorer.is-live .picker > li.is-sel::before { transform: scaleY(1); }
+.explorer.is-live .is-sel h3 button::before { background: var(--cocoa); color: var(--accent-ink); }
+
+/* the stage */
+.explorer .viewer { display: contents; }
+.explorer .model { display: none; order: -1; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--espresso); color: var(--accent-ink); }
+.explorer.has-model .model { display: flex; }
+.explorer .rail { display: none; gap: 4px; padding: .9rem .9rem 0; }
+.explorer.is-live .rail { display: flex; }
+.explorer .rail li { flex: 1; min-width: 0; }
+.explorer .rail button { display: block; width: 100%; padding: .55rem 0 .3rem; background: none; border: 0; border-top: 3px solid rgba(255,251,242, .16); color: var(--sand); font: 600 .7rem var(--font-text); cursor: pointer; }
+.explorer .rail button.done { border-top-color: var(--sand); }
+.explorer .rail button[aria-current] { color: var(--accent-ink); }
+.explorer .stage { position: relative; flex: 1; min-height: 0; touch-action: pan-y; }
+.explorer .stage canvas { position: absolute; left: 0; top: 0; display: block; width: 100%; height: calc(100% - 3.25rem); cursor: grab; opacity: 0; }
+.explorer .stage.is-ready canvas { opacity: 1; }
+.explorer .tip { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; visibility: hidden; white-space: nowrap; background: var(--surface); color: var(--text); font-size: .8rem; font-weight: 600; padding: .25rem .6rem; border-radius: 6px; }
+.explorer .tip.on { visibility: visible; }
+/* the treatment photograph sits in the open corner below the mouth, never over the teeth */
+.explorer .shots { display: none; position: absolute; right: .9rem; bottom: 2.4rem; width: clamp(4.25rem, 21%, 9.5rem); aspect-ratio: 4 / 3; overflow: hidden; pointer-events: none; border: 2px solid rgba(255,251,242, .85); border-radius: 14px; background: var(--cocoa); }
+.explorer.is-live .shots { display: block; }
+.explorer .shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); }
+.explorer .shots img.on { clip-path: inset(0); z-index: 1; }
+.explorer .hint { position: absolute; inset: auto 0 .6rem; margin: 0; padding-inline: .75rem; text-align: center; font-size: .78rem; color: var(--sand); }
+
+/* the consultation pass */
+.explorer .pass { order: 1; display: none; gap: .9rem; justify-items: start; border-radius: 22px; padding: 1.25rem; background: var(--espresso); color: var(--accent-ink); }
+.explorer.is-live .pass { display: grid; }
+.explorer .pass-what span { display: block; margin-bottom: .2rem; font-size: .76rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--sand); }
+.explorer .pass-what strong { font-size: 1.25rem; font-weight: 600; }
+.explorer .pass-where { display: flex; flex-wrap: wrap; gap: .5rem; }
+.explorer .pass-where button { min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(255,251,242, .3); background: transparent; color: var(--accent-ink); font: 600 .875rem var(--font-text); cursor: pointer; }
+.explorer .pass-where button[aria-pressed="true"] { background: var(--surface); border-color: var(--surface); color: var(--text); }
+.explorer .pass .btn { color: var(--espresso); }
+.explorer .pass .note { margin: 0; font-size: .8rem; line-height: 1.5; color: var(--sand); }
+.explorer :is(.rail, .pass) :focus-visible { outline-color: var(--sand); }
+
+@media (max-width: 959px) {
+  .explorer.has-model .model { position: sticky; top: 76px; z-index: 5; height: clamp(15rem, 38svh, 24rem); }
+  .explorer .rail button { font-size: 0; padding-top: .5rem; }
+}
+@media (min-width: 960px) {
+  .explorer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; align-items: start; }
+  .explorer .picker { gap: 16vh; padding-bottom: 14vh; }
+  .explorer .viewer { display: flex; flex-direction: column; position: sticky; top: 96px; height: calc(100svh - 112px); min-height: 34rem; overflow: hidden; border-radius: 28px; background: var(--espresso); }
+  .explorer .model { flex: 1; min-height: 0; border-radius: 0; }
+  .explorer .rail { padding: 1.25rem 1.5rem 0; }
+  .explorer .shots { right: 1.5rem; }
+  .explorer .pass { order: 0; margin-top: auto; border-radius: 0; border-top: 1px solid rgba(255,251,242, .14); padding: 1.25rem 1.5rem; grid-template-columns: 1fr auto; align-items: center; }
+  .explorer .pass-where { justify-self: end; }
+  .explorer .pass .btn { grid-column: 1 / -1; justify-self: stretch; justify-content: center; }
+  .explorer .pass .note { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) { .explorer .hint { font-size: .7rem; } .explorer .shots { bottom: 2.9rem; } }
+
+/* homepage: all ten names on one screen; the chosen one opens to its link */
+.explorer.brief .picker { gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; padding: 0; }
+.explorer.brief .picker > li { border: 0; border-radius: 0; padding: 0 1.15rem; box-shadow: none; }
+.explorer.brief .picker > li + li { border-top: 1px solid var(--line); }
+.explorer.brief .picker h3 button { flex-direction: row; align-items: center; gap: .85rem; min-height: 3.1rem; padding-block: .5rem; font-size: 1.02rem; letter-spacing: -.01em; }
+.explorer.brief .picker h3 button::before { content: counter(t, decimal-leading-zero); flex: none; padding: .35rem .5rem; }
+.explorer.brief.is-live .detail { display: none; }
+.explorer.brief.is-live .is-sel .detail { display: block; }
+.explorer.brief .detail { margin: -.2rem 0 .8rem 2.85rem; }
+.explorer.brief .detail > p:first-child { font-size: .93rem; color: var(--text); }
+.explorer.brief .detail > p:last-child { margin-top: 0; }
+.explorer.brief.is-live .picker > li.is-sel { background: var(--accent-soft); }
+@media (min-width: 960px) {
+  .explorer.brief { align-items: stretch; }
+  .explorer.brief .picker { display: flex; flex-direction: column; height: 43rem; }
+  .explorer.brief .picker > li { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .explorer.brief .viewer { position: static; height: 43rem; min-height: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explorer .picker > li { transition: border-color 300ms ease, box-shadow 500ms var(--ease-out); }
+  .explorer .picker > li::before { transition: transform 600ms var(--ease-out); }
+  .explorer .rail button { transition: border-color 400ms ease, color 300ms ease; }
+  .explorer .shots img.on { transition: clip-path 700ms var(--ease-out); }
+}
+.explorer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.5rem; }

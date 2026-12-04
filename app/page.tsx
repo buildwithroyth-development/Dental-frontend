@@ -1,4 +1,6 @@
 import { Hero } from "@/components/home/Hero";
+import { Figures } from "@/components/home/Figures";
+import { ClinicWall } from "@/components/home/ClinicWall";
 import { Marquee } from "@/components/home/Marquee";
 import { About } from "@/components/home/About";
 import { PreWedding } from "@/components/home/PreWedding";
@@ -23,12 +25,14 @@ export default function Home() {
     <main id="main" data-page="home">
       <Hero />
       <Marquee />
+      <Figures />
       <About />
       <PreWedding />
       <Treatments />
       <Doctors />
       <WhyUs />
       <Technology />
+      <ClinicWall />
       <Safety />
       <Gallery />
       <Reviews />

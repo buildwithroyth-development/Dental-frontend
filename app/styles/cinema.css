@@ -1,0 +1,77 @@
+/* ---------- Cinematic opening: full screen, letterbox bars, the reception between two darkened stills ---------- */
+.rooms.cinema { height: 100svh; min-height: 34rem; max-height: none; aspect-ratio: auto; margin: 0; gap: 2px; border-radius: 0; background: #000; isolation: isolate; }
+.cinema .room.side img { filter: brightness(.55) saturate(.85); }
+/* low light at the foot so the title reads */
+.cinema::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(4,4,4,.92) 0%, rgba(4,4,4,.45) 24%, transparent 50%, transparent 82%, rgba(4,4,4,.6) 100%); }
+/* letterbox */
+.cinema::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; box-shadow: inset 0 0 0 0 #000; border-block: 4.5vh solid #000; }
+.cinema .rooms-name { z-index: 2; bottom: calc(4.5vh + 2.5rem); width: max-content; max-width: calc(100% - 2rem); padding: 0; background: none; border: 0; box-shadow: none; overflow: visible; color: #F6F4EF; font-size: clamp(2.6rem, 1rem + 6vw, 6.5rem); line-height: 1; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+.cinema .rooms-name span { margin-top: .9rem; font-size: clamp(.7rem, .6rem + .35vw, .95rem); letter-spacing: .5em; color: #E4CF9C; }
+.cinema .rooms-name::after { display: none; }
+@media (max-width: 959px) {
+  .rooms.cinema { height: 92svh; }
+  .cinema .rooms-name { bottom: calc(4.5vh + 5.75rem); width: calc(100% - 2rem); }
+  .cinema .rooms-name span { letter-spacing: .24em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the bars start closed over the screen and part */
+  .cinema::after { animation: letterbox 1.8s cubic-bezier(.77,0,.18,1) .1s both; }
+  .rooms.cinema .room { animation-name: none; }
+  .cinema .rooms-name { animation: title-in 1.6s var(--ease-out) 1.2s both; }
+  @supports (animation-timeline: view()) {
+    /* scrolling away pushes the camera in */
+    .cinema .room { animation: push-in linear both !important; animation-timeline: view() !important; animation-range: exit 0% exit 100% !important; }
+  }
+}
+@keyframes letterbox { from { border-block-width: 50svh; } to { border-block-width: 4.5vh; } }
+@keyframes title-in { from { opacity: 0; transform: translate(-50%, 24px); letter-spacing: .12em; } to { opacity: 1; transform: translate(-50%, 0); letter-spacing: 0; } }
+@keyframes push-in { to { transform: scale(1.18); } }
+html.has-intro .cinema::after { animation-delay: .9s; }
+html.has-intro .cinema .rooms-name { animation-delay: 2s; }
+
+/* ---------- Cinema light: slanted shafts and one gold flare behind each section ---------- */
+.shp::after, .shp .flare { content: ""; position: absolute; pointer-events: none; }
+.shp::after { top: 0; right: -4%; width: 62%; height: min(100%, 46rem);
+  background: linear-gradient(115deg, transparent 38%, rgba(235,232,225,.11) 38.2% 45%, transparent 45.2% 49%, rgba(235,232,225,.07) 49.2% 51%, transparent 51.2% 57%, rgba(230,226,218,.08) 57.2% 68%, transparent 68.2% 73%, rgba(235,232,225,.06) 73.2% 76.5%, transparent 76.7%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 92%); mask-image: linear-gradient(to bottom, #000, transparent 92%); }
+.shp[data-set="b"]::after, .shp[data-set="d"]::after { right: auto; left: -4%; scale: -1 1; }
+.shp .flare { display: block; right: 0; top: min(72%, 30rem); width: 55%; height: 1px; background: linear-gradient(90deg, transparent, rgba(240,220,168,.75) 55%, transparent); }
+.shp[data-set="b"] .flare, .shp[data-set="d"] .flare { right: auto; left: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .shp::after { animation: shaft 14s ease-in-out infinite alternate; }
+  .shp .flare { animation: flare 9s ease-in-out infinite alternate; }
+}
+@keyframes shaft { from { transform: translateX(-2.5%); opacity: .7; } to { transform: translateX(3.5%); opacity: 1; } }
+@keyframes flare { from { opacity: .25; transform: scaleX(.7); } to { opacity: 1; transform: scaleX(1.05); } }
+@media (max-width: 959px) { .shp::after { width: 100%; opacity: .6; } }
+
+/* ---------- Homepage treatment names: larger, brighter, in the plain face ---------- */
+.explorer.brief .picker h3 button { font-family: var(--font-text); font-size: 1.1rem; font-weight: 600 !important; letter-spacing: 0 !important; color: var(--text); font-size-adjust: none; }
+.explorer.brief .picker h3 { font-size-adjust: none; }
+.explorer.brief .picker h3 button::before { font-size: .75rem; background: var(--veil, var(--accent-soft)); color: var(--mist, var(--cocoa)); }
+.explorer.brief .picker > li.is-sel h3 button::before { background: var(--sand); color: #100E0A; }
+.explorer.brief.is-live .picker > li.is-sel { background: linear-gradient(100deg, rgba(255,255,255,.2), rgba(110,106,99,.14)); }
+.explorer.brief .detail .link { font-size: .95rem; color: var(--sand); }
+.explorer.brief .picker { background: #181818; border-color: var(--line-strong); }
+#treatments .lead { color: var(--text); font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); }
+.explorer-links .link { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+
+/* ---------- Restraint: light only where a page opens and closes ---------- */
+.shp::before, .shp::after, .shp .flare { display: none; }
+.shp:is([data-name="hero"], [data-name="final"], [data-name="aboutHero"], .pg)::after { display: block; content: ""; }
+.shp:is([data-name="hero"], [data-name="final"]) .flare { display: block; }
+
+/* ---------- One ribbon of fine lines where a section would otherwise be bare ---------- */
+.shp:is([data-name="about"], [data-name="doctors"], [data-name="gallery"], [data-name="faq"], [data-name="final"], [data-name="aboutStory"], [data-name="aboutFounder"], [data-name="technology"], .pg)::before { display: block; content: ""; position: absolute; inset: auto 0 0 auto; width: min(64%, 58rem); height: auto; aspect-ratio: 1000 / 640; background: url("/silk.svg") right bottom / contain no-repeat; opacity: 1; -webkit-mask-image: none; mask-image: none; }
+.shp:is([data-name="doctors"], [data-name="faq"], [data-name="aboutFounder"])::before { inset: auto auto 0 0; scale: -1 1; }
+.shp[data-name="final"]::before { inset: auto 0 0 0; width: 100%; aspect-ratio: auto; height: 80%; background-size: 100% 100%; opacity: .6; }
+.shp.pg::before { inset: 38% 0 auto auto; width: min(52%, 46rem); opacity: .6; }
+@media (max-width: 959px) { .shp:is([data-name="about"], [data-name="doctors"], [data-name="gallery"], [data-name="faq"], [data-name="final"], [data-name="aboutStory"], [data-name="aboutFounder"], [data-name="technology"], .pg)::before { width: 100%; opacity: .45; } }
+@media (prefers-reduced-motion: no-preference) {
+  .shp:is([data-name="about"], [data-name="doctors"], [data-name="gallery"], [data-name="faq"], [data-name="final"], [data-name="aboutStory"], [data-name="aboutFounder"], [data-name="technology"], .pg)::before { animation: silk 16s ease-in-out infinite alternate; }
+}
+@keyframes silk { from { translate: 0 14px; } to { translate: 0 -14px; } }
+
+/* the cut tooth, on wider screens only */
+.shp .sh.tooth { opacity: .85; }
+@media (max-width: 959px) { .shp .sh { display: none !important; } }

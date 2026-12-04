@@ -3,15 +3,6 @@ import type { Section } from "@/lib/content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Short index label, derived from the kind of section. */
-export function sectionLabel(s: Section) {
-  if (s.type === "text" || s.type === "pair") return "Overview";
-  if (s.type === "steps") return "How it works";
-  if (s.type === "options") return "Treatment options";
-  if (s.style === "check") return /benefit/i.test(s.h) ? "Benefits" : "Services";
-  return /sign|symptom/i.test(s.h) ? "Signs to look for" : "When you might need it";
-}
-
 export const sectionHeading = (s: Section) => (s.type === "pair" ? "Understanding the Treatment" : s.h);
 
 export function SectionBody({ section: s }: { section: Section }) {

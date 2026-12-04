@@ -26,22 +26,22 @@ export default function DoctorsPage() {
         ]}
       />
       <div className="wrap" style={{ paddingBottom: "var(--section)" }}>
-        <div className="section-head" style={{ marginBottom: "1.6rem" }}>
-          <h2 className="split h2" data-reveal="">
-            <SplitWords>Meet Our Group of <span className="em">Experts</span></SplitWords>
-          </h2>
-        </div>
-        <div className="group-pic">
-          <Image
-            src={images["doctors-group"]}
-            alt="Members of our dental team standing together at the clinic"
-            sizes="(max-width: 960px) 100vw, 920px"
-          />
+        <div className="group-row">
+          <div className="section-head">
+            <h2 className="split h2" data-reveal="">
+              <SplitWords>Meet Our Group of <span className="em">Experts</span></SplitWords>
+            </h2>
+          </div>
+          <div className="group-pic">
+            <Image
+              src={images["doctors-group"]}
+              alt="Members of our dental team standing together at the clinic"
+              sizes="(max-width: 700px) 100vw, 660px"
+            />
+          </div>
         </div>
         <h2 className="split h3 group-sub" data-reveal=""><SplitWords>Our Doctors</SplitWords></h2>
-        <div aria-label="Our doctors">
-          <TeamGrid />
-        </div>
+        <TeamGrid />
       </div>
       <CtaBand />
       <PageMotion />

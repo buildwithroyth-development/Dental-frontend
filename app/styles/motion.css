@@ -39,7 +39,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero .eyebrow::before, .page-hero .eyebrow::before, .tp-hero .eyebrow::before { animation: ping 2.6s var(--ease-out) infinite; }
 }
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(87,46,84,.45); } 70%, 100% { box-shadow: 0 0 0 9px rgba(87,46,84,0); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(20,38,74,.45); } 70%, 100% { box-shadow: 0 0 0 9px rgba(20,38,74,0); } }
 
 /* Hero smile arc draws in under the headline once */
 .hero-smile { width: min(300px, 60%); margin: .6rem auto 0; }
@@ -60,7 +60,7 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     /* Large photos drift gently inside their frames */
-    .about-media .ph > img, .wed .ph > img, .hero-2 .ph > img, .loc .ph > img, .tp-hero .ph > img {
+    .wed .ph > img, .hero-2 .ph > img, .tp-hero .ph > img {
       animation: photo-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
     }
     @keyframes photo-drift { from { transform: scale(1.1) translateY(-3.5%); } to { transform: scale(1.1) translateY(3.5%); } }
@@ -93,7 +93,7 @@
 /* ---------- 5 · Cursor spotlight on cards (warm light that follows the pointer) ---------- */
 .spot { position: relative; }
 .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(206,178,189,.32), transparent 60%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(201,164,92,.32), transparent 60%);
   mix-blend-mode: multiply; transition: opacity 300ms ease; }
 @media (hover: hover) and (pointer: fine) { .spot:hover::after { opacity: 1; } }
 
@@ -101,11 +101,11 @@
 .btn { position: relative; overflow: hidden; isolation: isolate;
   transition: transform 160ms var(--ease-out), translate 300ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 250ms ease; }
 .btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(105deg, transparent 30%, rgba(253,250,247,.38) 50%, transparent 70%); transform: translateX(-120%); }
-.btn-ghost::after { background: linear-gradient(105deg, transparent 30%, rgba(206,178,189,.4) 50%, transparent 70%); }
+  background: linear-gradient(105deg, transparent 30%, rgba(255,251,242,.38) 50%, transparent 70%); transform: translateX(-120%); }
+.btn-ghost::after { background: linear-gradient(105deg, transparent 30%, rgba(201,164,92,.4) 50%, transparent 70%); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .btn:hover::after { transform: translateX(120%); transition: transform 750ms var(--ease-out); }
-  .btn:not(.btn-ghost):hover { box-shadow: 0 10px 22px -12px rgba(72,42,65,.55); }
+  .btn:not(.btn-ghost):hover { box-shadow: 0 10px 22px -12px rgba(14,26,51,.55); }
 }
 .btn.mag { translate: var(--tx, 0) var(--ty, 0); }
 
@@ -113,26 +113,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .js .draw-ic [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .js .in .draw-ic [pathLength], .js .draw-ic.in [pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--ease-in-out) calc(var(--d, 0ms) + 200ms); }
-  .key-ic, .wcard .badge { transition: transform 300ms var(--ease-out), background-color 200ms ease; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .key:hover .key-ic, .wcard:hover .badge { transform: rotate(-8deg) scale(1.08); background: color-mix(in srgb, var(--sand) 60%, var(--surface)); }
   .safety-line li svg { transition: transform 300ms var(--ease-out); }
   .safety-line li:hover svg { transform: translateY(-3px) scale(1.08); }
 }
 
-/* ---------- 8 · Doctors: cut-outs rise out of their colour tiles ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .dcard .tile, .js .ptile .tile { transform: scale(.86); opacity: 0; transform-origin: 50% 100%; }
-  .js .dcard.in .tile, .js .ptile.in .tile, .js .in .ptile .tile { transform: none; opacity: 1; transition: transform 900ms var(--ease-out) var(--d, 0ms), opacity 500ms ease var(--d, 0ms); }
-  .js .dcard.cut .ph > img, .js .ptile.cut .ph > img { bottom: -18%; opacity: 0; }
-  .js .dcard.cut.in .ph > img, .js .ptile.cut.in .ph > img, .js .in .ptile.cut .ph > img { bottom: 0; opacity: 1;
-    transition: bottom 1s var(--ease-out) calc(var(--d, 0ms) + 180ms), opacity 500ms ease calc(var(--d, 0ms) + 180ms), transform 500ms var(--ease-out); }
-}
-@media (hover: hover) and (pointer: fine) {
-  .dcard .tile { transition: transform 400ms var(--ease-out), filter 300ms ease; }
-  .dcard:hover .tile { transform: scale(1.03) !important; filter: saturate(1.15); }
-}
 
 /* ---------- 9 · Small delights ---------- */
 /* Pre-wedding chips pop in one after another */

@@ -10,19 +10,6 @@
   @media (max-width: 959px) { .tp-hero .ph { aspect-ratio: 4 / 3; } }
 
   .tp-body { display: grid; gap: 2rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
-  @media (min-width: 1000px) { .tp-body { grid-template-columns: 240px minmax(0, 1fr); gap: clamp(3rem, 6vw, 5.5rem); } }
-
-  /* "On this page" index with a sliding marker */
-  .toc { display: none; }
-  @media (min-width: 1000px) {
-    .toc { display: block; position: sticky; top: 120px; align-self: start; }
-    .toc p { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
-    .toc ol { list-style: none; margin: 0; padding: 0 0 0 1rem; position: relative; border-left: 1px solid var(--line-strong); }
-    .toc a { display: block; padding: .45rem 0; font-size: .9rem; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color 150ms ease; }
-    .toc a[aria-current="true"] { color: var(--text); font-weight: 500; }
-    @media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--text); } }
-    .toc-mark { position: absolute; left: -1.5px; top: 0; width: 2px; border-radius: 2px; background: var(--cocoa); transition: transform 260ms var(--ease-out), height 260ms var(--ease-out); }
-  }
 
   .tp-sec { padding: clamp(2.5rem, 5vw, 3.5rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 110px; }
   .tp-sec:first-child { border-top: 0; padding-top: 0; }
@@ -46,7 +33,7 @@
   .opt p { color: var(--muted); font-size: .94rem; }
 
   /* Steps: reuse the shared timeline, a touch crisper */
-  .tp-sec .steps-list li::before { background: var(--cocoa); color: #FFFDFB; border-color: var(--cocoa); }
+  .tp-sec .steps-list li::before { background: var(--cocoa); color: #FFFBF2; border-color: var(--cocoa); }
   .tp-sec .steps-list h3 { font-size: 1.15rem; }
 
   .why4 { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
@@ -71,7 +58,7 @@
   .js .rc[data-reveal], .js .rc[data-reveal].in, .rc { transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out), translate 220ms var(--ease-out), scale 160ms var(--ease-out), box-shadow 220ms ease; }
   .rc:active { scale: .985; }
   @media (hover: hover) and (pointer: fine) {
-    .rc:hover { translate: 0 -4px; box-shadow: 0 18px 34px -20px rgba(72,42,65,.35); }
+    .rc:hover { translate: 0 -4px; box-shadow: 0 18px 34px -20px rgba(14,26,51,.35); }
     .rc:hover .ph > img { scale: 1.05; }
     .rc:hover h3 span { transform: translateX(3px); color: var(--text); }
   }

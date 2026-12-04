@@ -3,30 +3,30 @@
    Motion personality: Calm (scroll) + crisp UI feedback
    ========================================================== */
 :root {
-  /* Palette: 482A41 plum, E2D2C8 blush, CEB2BD rose, 8E7692 mauve, 572E54 aubergine. Light blush is primary; white / off-white lift it. */
-  --bg: #F1E7E0;
-  --bg-2: #E2D2C8;
-  --linen: #E2D2C8;
-  --surface: #FFFFFF;
-  --text: #482A41;
-  --muted: #6B5568;
-  --accent: #572E54;
-  --accent-ink: #FFFDFB;
-  --accent-soft: #F8F3EF;
-  --cocoa: #572E54;
-  --cocoa-hover: #482A41;
-  --sand: #CEB2BD;
-  --sand-hover: #BF9FAD;
-  --caramel: #8E7692;
-  --blush: #F8F3EF;
-  --espresso: #482A41;
-  --line: rgba(72, 42, 65, .12);
-  --line-strong: rgba(72, 42, 65, .22);
-  --shadow: 0 1px 2px rgba(72,42,65,.05), 0 12px 32px -14px rgba(72,42,65,.24);
+  /* Brand palette: navy taken from the clinic's sign, with champagne gold on warm porcelain. */
+  --bg: #F8F5EF;
+  --bg-2: #EFE9DD;
+  --linen: #EFE9DD;
+  --surface: #FFFDF9;
+  --text: #0E1A33;
+  --muted: #545D70;
+  --accent: #14264A;
+  --accent-ink: #FFFBF2;
+  --accent-soft: #FFFDF9;
+  --cocoa: #14264A;
+  --cocoa-hover: #0A1730;
+  --sand: #C9A45C;
+  --sand-hover: #B58F47;
+  --caramel: #8F6F32;
+  --blush: #FFFDF9;
+  --espresso: #0C1A36;
+  --line: rgba(14,26,51, .12);
+  --line-strong: rgba(14,26,51, .22);
+  --shadow: 0 1px 2px rgba(14,26,51,.05), 0 12px 32px -14px rgba(14,26,51,.24);
 
-  --font-display: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-text: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-text: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
 
   --step--1: clamp(.83rem, .8rem + .15vw, .94rem);
   --step-0: clamp(1rem, .95rem + .25vw, 1.125rem);
@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; }
 ::selection { background: var(--sand); color: var(--espresso); }
 :focus-visible { outline: 2px solid var(--caramel); outline-offset: 3px; border-radius: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--sand); color: var(--accent-ink); padding: .6rem 1rem; border-radius: 10px; }
+.skip { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--cocoa); color: var(--accent-ink); padding: .6rem 1rem; border-radius: 10px; }
 .skip:focus { top: 1rem; }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
@@ -81,7 +81,7 @@ button { font: inherit; color: inherit; }
 .lead { color: var(--muted); max-width: 58ch; font-size: var(--step-0); }
 .lead + .lead { margin-top: 1rem; }
 .muted { color: var(--muted); }
-/* Emphasis: an italic serif voice inside the sans headlines */
+/* Emphasis: the italic voice inside headlines */
 .em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--cocoa); font-size: 1.08em; }
 .section-head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 @media (min-width: 900px) { .section-head.split { grid-template-columns: 1.1fr 1fr; align-items: end; gap: 4rem; } }
@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   min-height: 46px; padding: 0 1.3rem; border-radius: 999px; border: 1px solid transparent;
-  background: var(--cocoa); color: #FFFDFB; font-weight: 500; font-size: .95rem;
+  background: var(--cocoa); color: #FFFBF2; font-weight: 500; font-size: .95rem;
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
   -webkit-tap-highlight-color: transparent; user-select: none;
@@ -117,7 +117,7 @@ button { font: inherit; color: inherit; }
 /* Top info strip scrolls away; the bar stays. Transform only. */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; pointer-events: none; transition: transform 300ms var(--ease-out); }
 .site-header.scrolled { transform: none; }
-.topbar { pointer-events: auto; height: 38px; background: var(--cocoa); color: #F8F3EF; font-size: .82rem; }
+.topbar { pointer-events: auto; height: 38px; background: var(--cocoa); color: #FFFDF9; font-size: .82rem; }
 .topbar .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .topbar a { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; color: inherit; transition: color 150ms ease; }
 .topbar a svg { opacity: .8; }
@@ -132,10 +132,10 @@ button { font: inherit; color: inherit; }
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
   border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(72,42,65,.05), 0 8px 24px -14px rgba(72,42,65,.18);
+  box-shadow: 0 1px 2px rgba(14,26,51,.05), 0 8px 24px -14px rgba(14,26,51,.18);
   transition: box-shadow 250ms ease;
 }
-.site-header.scrolled .bar { box-shadow: 0 1px 2px rgba(72,42,65,.05), 0 14px 34px -14px rgba(72,42,65,.26); }
+.site-header.scrolled .bar { box-shadow: 0 1px 2px rgba(14,26,51,.05), 0 14px 34px -14px rgba(14,26,51,.26); }
 .brand { display: flex; flex: none; align-items: center; gap: .6rem; text-decoration: none; line-height: 1.15; }
 .brand-mark { width: 34px; height: 34px; flex: none; }
 .brand b { display: block; font-family: var(--font-serif); font-weight: 400; font-size: 1.2rem; letter-spacing: 0; line-height: 1.05; }
@@ -170,7 +170,7 @@ button { font: inherit; color: inherit; }
 /* both clinic numbers, under the phone button */
 .call-panel {
   position: absolute; top: calc(100% + 12px); right: 0; display: grid; gap: 2px; padding: .4rem; border-radius: 16px;
-  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(72,42,65,.35);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(14,26,51,.35);
   opacity: 0; visibility: hidden; transform: translateY(-4px) scale(.98); transform-origin: top right;
   transition: opacity 150ms ease, transform 150ms var(--ease-out), visibility 0s 150ms;
 }
@@ -196,7 +196,7 @@ button { font: inherit; color: inherit; }
   /* centred without `translate`: the CSS build drops it from a rule that also sets `transform` */
   position: absolute; top: calc(100% + 8px); left: calc(50% - min(440px, 50vw - 1rem));
   width: min(880px, calc(100vw - 2rem)); padding: .5rem; border-radius: 22px;
-  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(72,42,65,.04), 0 24px 60px -20px rgba(72,42,65,.28);
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(14,26,51,.04), 0 24px 60px -20px rgba(14,26,51,.28);
   display: grid; grid-template-columns: 1fr 240px; grid-template-rows: auto 1fr; gap: .25rem .5rem;
   transform-origin: top center; opacity: 0; transform: scale(.97) translateY(-4px); visibility: hidden;
   transition: opacity 120ms ease, transform 120ms var(--ease-out), visibility 0s linear 120ms;
@@ -232,7 +232,7 @@ button { font: inherit; color: inherit; }
 .menu-btn i { display: block; width: 18px; height: 1.5px; background: currentColor; position: relative; }
 .menu-btn i::before, .menu-btn i::after { content: ""; position: absolute; left: 0; width: 18px; height: 1.5px; background: currentColor; }
 .menu-btn i::before { top: -6px; } .menu-btn i::after { top: 6px; }
-.drawer-scrim { position: fixed; inset: 0; background: rgba(58,30,52,.4); z-index: 70; opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s linear 300ms; }
+.drawer-scrim { position: fixed; inset: 0; background: rgba(7,15,33,.4); z-index: 70; opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s linear 300ms; }
 .drawer {
   position: fixed; inset: 0 0 0 auto; width: min(420px, 100%); z-index: 80; background: var(--bg);
   transform: translateX(100%); visibility: hidden; transition: transform 420ms var(--ease-drawer), visibility 0s linear 420ms;
@@ -302,7 +302,7 @@ body.menu-open { overflow: hidden; }
 .hero-glow { position: absolute; z-index: -1; width: 70vw; max-width: 900px; aspect-ratio: 1; right: -20vw; top: -25vw; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--sand) 35%, transparent), transparent 70%); pointer-events: none; }
 
 /* ---------- Cards and grids ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(72,42,65,.03); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2rem); }
+.card { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(14,26,51,.03); border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2rem); }
 .grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
 @media (min-width: 700px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
@@ -407,9 +407,9 @@ dialog.sheet {
 }
 dialog.sheet[open] { opacity: 1; transform: none; }
 @starting-style { dialog.sheet[open] { opacity: 0; transform: scale(.96) translateY(10px); } }
-dialog.sheet::backdrop { background: rgba(58,30,52,0); transition: background-color 300ms ease, overlay 300ms allow-discrete, display 300ms allow-discrete; }
-dialog.sheet[open]::backdrop { background: rgba(58,30,52,.5); }
-@starting-style { dialog.sheet[open]::backdrop { background: rgba(58,30,52,0); } }
+dialog.sheet::backdrop { background: rgba(7,15,33,0); transition: background-color 300ms ease, overlay 300ms allow-discrete, display 300ms allow-discrete; }
+dialog.sheet[open]::backdrop { background: rgba(7,15,33,.5); }
+@starting-style { dialog.sheet[open]::backdrop { background: rgba(7,15,33,0); } }
 .sheet-inner { padding: clamp(1.5rem, 4vw, 2.75rem); overflow-y: auto; max-height: inherit; }
 .sheet-close { position: sticky; top: 0; float: right; margin: -0.5rem -0.5rem 0 1rem; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font-size: 1.3rem; line-height: 1; transition: transform 160ms var(--ease-out); }
 .sheet-close:active { transform: scale(.94); }
@@ -468,56 +468,16 @@ dialog.sheet[open]::backdrop { background: rgba(58,30,52,.5); }
 
 
 /* No decorative circles: glows, rings, orbs, spinning badge, floating dots */
-.hero-glow, .hero-badge, .amb, .ab-glow, .tr-glow, .ly-shape, .ly-ring, .fin-shape, .smile-3d::before, .smile-3d .ground, .ab-glide-row i { display: none !important; }
+.hero-glow, .hero-badge, .amb, .ab-glow, .tr-glow, .ly-shape, .ly-ring, .fin-shape, .ab-glide-row i { display: none !important; }
 
 
-/* Doctors: free-standing cut-outs on a soft stage; details on hover */
-.team-grid.fig-grid { --n: 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; align-items: end; margin-top: 18%; padding: 0 .6rem; border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--sand) 75%, var(--surface)), color-mix(in srgb, var(--sand) 30%, var(--surface))); }
-@media (min-width: 700px) { .team-grid.fig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 11%; } }
-@media (min-width: 1000px) { .team-grid.fig-grid { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 9%; padding: 0 1.2rem; } }
-.fig { position: relative; display: block; text-decoration: none; color: var(--text); -webkit-tap-highlight-color: transparent; margin-top: -30%; z-index: 1; }
-.fig-img { display: block; transition: transform 420ms var(--ease-out); transform-origin: 50% 100%; }
-.fig-img img { display: block; width: 100%; height: auto; max-width: none; }
-.fig-info { position: absolute; left: 6%; right: 6%; bottom: .7rem; z-index: 2; display: grid; gap: .15rem; text-align: center; padding: .75rem .6rem; border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 14px 28px -14px rgba(72,42,65,.5); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 200ms ease, transform 260ms var(--ease-out); }
-.fig-info b { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.1rem; letter-spacing: 0; line-height: 1.15; }
-.fig-info .role { font-size: .72rem; line-height: 1.35; color: var(--muted); }
-.fig-go { margin-top: .25rem; font-size: .78rem; font-weight: 600; color: var(--cocoa); }
-.fig:focus-visible { outline-offset: 4px; }
-@media (hover: hover) and (pointer: fine) {
-  .fig:hover { z-index: 3; }
-  .fig:hover .fig-img { transform: translateY(-6px) scale(1.03); }
-  .fig:hover .fig-info { opacity: 1; transform: none; }
-}
-.fig:focus-visible .fig-info { opacity: 1; transform: none; }
-@media (hover: none) { .fig { margin-top: -22%; } .fig-info { position: static; opacity: 1; transform: none; background: none; box-shadow: none; padding: .3rem .2rem .8rem; } }
-.fig:active .fig-img { transform: scale(.985); }
-/* profile: one large cut-out on the stage */
-.fig-big { margin-top: 14%; border-radius: 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--sand) 75%, var(--surface)), color-mix(in srgb, var(--sand) 30%, var(--surface))); padding: 0 8%; }
-.fig-big .fig-img { margin-top: -18%; }
-/* Doctors page: one transparent group picture standing on a soft panel. It rises in, then drifts with the pointer. */
-.group-pic { max-width: 920px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
+/* Doctors page: the group photograph. It rises into place. */
+.group-pic { max-width: 660px; margin: 0 auto; border-radius: 18px; overflow: hidden; }
 .group-pic img { display: block; width: 100%; height: auto; opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--ease-out), transform 1000ms var(--ease-out); }
 .group-pic.in img { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .group-pic img, .group-pic.in img { transform: none; transition: opacity 700ms ease; } }
-.group-sub { margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
+.group-sub { margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.6rem; }
 
-/* tablet / phone: every doctor gets their own small stage (no overlapping rows) */
-@media (max-width: 999px) {
-  .team-grid.fig-grid { background: none; padding: 0; margin-top: 0; gap: .8rem; }
-  .fig { margin-top: 0; }
-  .fig-img { border-radius: 14px; overflow: hidden; background: linear-gradient(180deg, color-mix(in srgb, var(--sand) 75%, var(--surface)), color-mix(in srgb, var(--sand) 30%, var(--surface))); padding-top: 8%; }
-  .fig-info { position: static; opacity: 1; transform: none; background: none; box-shadow: none; padding: .55rem .2rem .6rem; }
-  .fig-go { display: none; }
-}
-
-.fig-mono { display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1.15; font-family: var(--font-serif); font-style: italic; font-size: clamp(3rem, 6vw, 4.6rem); line-height: 1; color: rgba(72,42,65,.4); background: rgba(255,255,255,.32); border-radius: 14px 14px 0 0; }
-
-/* space between the doctors */
-@media (min-width: 1000px) { .team-grid.fig-grid { column-gap: 1.6rem; padding: 0 1.6rem; } }
-
-/* hover shows the name only */
-.fig-info { padding: .55rem .6rem; }
-@media (max-width: 999px) { .fig-info { padding: .55rem .2rem .6rem; } }
 
 /* Compact footer */
 .site-footer { padding: clamp(1.8rem, 3.5vw, 2.6rem) 0 1rem; }
@@ -540,9 +500,8 @@ dialog.sheet[open]::backdrop { background: rgba(58,30,52,.5); }
   details.review-note summary { padding-block: .5rem; }
 }
 @media (max-width: 799px) {
-  body .ab-hero, body .tr-hero { min-height: 0; }
+  body .ab-hero { min-height: 0; }
   body .ab-hero { padding-top: calc(76px + 1.4rem); }
-  body .tr-hero { padding-top: calc(76px + 1.4rem); }
   .tabs { display: flex; flex-wrap: wrap; width: 100%; border-radius: 22px; gap: 3px; }
   .tab-ind { display: none; }
   .tabs button { flex: 1 1 auto; justify-content: center; }
@@ -551,4 +510,3 @@ dialog.sheet[open]::backdrop { background: rgba(58,30,52,.5); }
 @media (pointer: coarse) {
   .site-footer a[href^="tel"], .ct-clinics a, .cl a, .quick a { display: inline-block; padding-block: .5rem; }
 }
-.hs-clinic small { font-size: .72rem; }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { PremiumDefs } from "@/components/shared/PremiumDefs";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 /* order matters: later sheets refine earlier ones */
@@ -9,23 +10,30 @@ import "./styles/pages.css";
 import "./styles/home.css";
 import "./styles/motion.css";
 import "./styles/story.css";
-import "./styles/treatments.css";
+import "./styles/explorer.css";
 import "./styles/treatment.css";
 import "./styles/doctor.css";
+import "./styles/doctor-cards.css";
 import "./styles/contact.css";
 import "./styles/careers.css";
 import "./styles/about.css";
 import "./styles/technology.css";
 import "./styles/fx.css";
+import "./styles/wow.css";
+import "./styles/brand.css";
+import "./styles/tight.css";
+import "./styles/black.css";
+import "./styles/cinema.css";
+import "./styles/clinics.css";
 import { siteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
@@ -40,14 +48,14 @@ export const metadata: Metadata = {
     "Thoughtful, personalised dental care in Bengaluru. 30+ years of advanced dentistry: implants, root canal treatment, smile design and comprehensive dental care at EGL Domlur and Magrath Road.",
 };
 
-export const viewport: Viewport = { themeColor: "#FFFDFB", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#0A0A0A", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     /* the script below adds a class before React loads, hence suppressHydrationWarning */
     <html
       lang="en"
-      className={`${geist.variable} ${instrumentSerif.variable}`}
+      className={`${manrope.variable} ${cormorant.variable}`}
       /* lets Next.js jump, rather than glide, to the top when changing pages */
       data-scroll-behavior="smooth"
       suppressHydrationWarning
@@ -57,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
+        <PremiumDefs />
         <Header />
         {children}
         <Footer />

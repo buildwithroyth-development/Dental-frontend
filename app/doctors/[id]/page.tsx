@@ -42,19 +42,17 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
     <main id="main">
       <section className="dp">
         <div className="wrap dp-grid">
-          <aside className="dp-side">
-            <div className="fig-big">
-              <DoctorPortrait doctor={doctor} sizes="(max-width: 919px) 380px, 440px" priority />
-            </div>
-            <div className="actions rise" style={delay(120)}>
-              <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
-            </div>
-          </aside>
+          <figure className="dp-photo rise">
+            <DoctorPortrait doctor={doctor} sizes="(max-width: 919px) 420px, 480px" priority />
+          </figure>
           <div className="dp-main">
             <Crumbs trail={[["Our doctors", "/doctors"]]} current={doctor.name} />
             <span className="eyebrow rise" style={delay(60)}>{featured ? "Featured doctor" : "Our dental team"}</span>
             <h1 className="split"><SplitWords>{doctor.name}</SplitWords></h1>
             {doctor.role && <p className="role rise" style={delay(130)}>{doctor.role}</p>}
+            <div className="actions rise" style={delay(150)}>
+              <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
+            </div>
             {bio[0] && <p className="dp-lead rise" style={delay(180)}>{bio[0]}</p>}
             {bio.length > 1 && (
               <div className="dp-more">

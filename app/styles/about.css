@@ -121,37 +121,31 @@ body:has(.about) { background: var(--bg); }
 .ab-branch .go { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; font-size: 1.2rem; color: var(--muted); transition: transform 200ms var(--ease-out), color 150ms ease; }
 .ab-branch:active { scale: .99; }
 @media (hover: hover) and (pointer: fine) {
-  .ab-branch:hover { translate: 0 -2px; border-color: var(--line-strong); box-shadow: 0 16px 30px -22px rgba(72,42,65,.4); }
+  .ab-branch:hover { translate: 0 -2px; border-color: var(--line-strong); box-shadow: 0 16px 30px -22px rgba(14,26,51,.4); }
   .ab-branch:hover .go { transform: translateX(4px); color: var(--text); }
 }
 
 /* ---------- 6 · Team: a list of names ---------- */
 .ab-team { padding: clamp(6rem, 14vh, 9rem) 0; }
-.ab-people { list-style: none; margin: 0; padding: 0; }
-.ab-people li { position: relative; }
-.ab-people li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-strong); transform-origin: 0 50%; }
-.ab-people li:first-child::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line-strong); }
-.ab-people a { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: clamp(1.1rem, 2.4vh, 1.5rem) 0; text-decoration: none; }
-.ab-people .n { font-size: .78rem; font-weight: 600; letter-spacing: .08em; color: var(--caramel); font-variant-numeric: tabular-nums; }
-.ab-people b { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); letter-spacing: -.035em; line-height: 1.1; transition: translate 300ms var(--ease-out); }
-.ab-people .r { grid-column: 2; font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.ab-people .go { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-size: 1.3rem; color: var(--muted); transition: transform 250ms var(--ease-out), color 150ms ease; }
-@media (min-width: 900px) {
-  .ab-people a { grid-template-columns: 3rem minmax(0, 1fr) minmax(0, .9fr) auto; }
-  .ab-people .r { grid-column: 3; }
-  .ab-people .go { grid-column: 4; grid-row: auto; }
-}
-@media (hover: hover) and (pointer: fine) {
-  .ab-people a:hover b { translate: 8px 0; }
-  .ab-people a:hover .go { transform: translateX(4px); color: var(--text); }
-}
-.ab-people a:active b { translate: 4px 0; }
+/* small round portraits; a short last row sits in the middle */
+.ab-people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem .75rem; }
+.ab-people li { flex: 0 0 calc(50% - .4rem); text-align: center; }
+@media (min-width: 640px) { .ab-people li { flex-basis: 11rem; } }
+@media (min-width: 1180px) { .ab-people { flex-wrap: nowrap; } .ab-people li { flex: 1 1 0; min-width: 0; } }
+.ab-people a { display: grid; justify-items: center; align-content: start; gap: .35rem; text-decoration: none; color: var(--text); }
+.ab-people .face { position: relative; display: block; width: clamp(104px, 9vw, 128px); aspect-ratio: 1; margin-bottom: .6rem; border-radius: 50%; overflow: hidden; background: var(--bg-2); border: 3px solid var(--surface); outline: 1.5px solid var(--sand); outline-offset: 2px; }
+.ab-people .face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.ab-people .face .doc-mono { aspect-ratio: 1; height: 100%; font-size: 2.4rem; }
+.ab-people b { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+.ab-people .r { font-size: .68rem; font-weight: 600; line-height: 1.55; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); max-width: 20ch; }
+.ab-people a:focus-visible .face { outline-width: 3px; outline-color: var(--cocoa); }
+@media (hover: hover) and (pointer: fine) { .ab-people a:hover .face { outline-color: var(--cocoa); transform: translateY(-5px); } }
 @media (prefers-reduced-motion: no-preference) {
-  .js .ab-people li { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); transition-delay: var(--d, 0ms); }
-  .js .ab-people li::after { transform: scaleX(0); transition: transform 1s var(--ease-in-out); transition-delay: calc(var(--d, 0ms) + 100ms); }
+  .ab-people .face { transition: transform 300ms var(--ease-out), outline-color 200ms ease; }
+  .js .ab-people li { opacity: 0; transform: scale(.85); transition: opacity .6s var(--ease-out), transform .8s var(--ease-out); transition-delay: var(--d, 0ms); }
   .js .ab-people li.in { opacity: 1; transform: none; }
-  .js .ab-people li.in::after { transform: none; }
 }
+.ab-people-more { text-align: center; }
 .ab-people-more { margin-top: 2rem; }
 
 /* Founder: award photograph beside the text */

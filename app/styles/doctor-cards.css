@@ -1,0 +1,50 @@
+/* ---------- Doctor cards: portrait flush to the top, serif name, profession in small capitals,
+   degree line, accent foot. Every row is the same height and a short last row sits in the middle. ---------- */
+.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+.docs > li { grid-column: span 2; display: flex; min-width: 0; }
+.docs > li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+@media (min-width: 800px) {
+  .docs { gap: 1.375rem; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .docs > li:last-child:nth-child(odd) { grid-column: span 2; }
+  .docs > li:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+}
+@media (min-width: 1024px) {
+  .docs { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .docs > li:last-child:nth-child(3n + 1) { grid-column: span 2; }
+  .docs > li:nth-child(5):nth-last-child(3) { grid-column: 2 / span 2; }
+  .docs > li:nth-child(5):nth-last-child(2) { grid-column: 3 / span 2; }
+}
+.js .docs > li[data-reveal] { opacity: 1; transform: none; }
+.doc-card { position: relative; display: block; width: 100%; overflow: hidden; text-align: center; text-decoration: none; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-bottom: 3px solid var(--cocoa); border-radius: 22px; padding-bottom: 1.25rem; -webkit-tap-highlight-color: transparent; }
+.doc-photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-2); margin-bottom: 1rem; }
+.doc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; }
+.doc-mono { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; font-family: var(--font-serif); font-style: italic; font-size: clamp(3rem, 6vw, 4.6rem); color: var(--caramel); }
+.doc-card .dn { display: block; margin: 0 .6rem; font: 400 1.75rem/1.12 var(--font-serif); letter-spacing: 0; color: var(--text); }
+.doc-card .dr { display: block; margin: .5rem .75rem 0; font-size: .72rem; font-weight: 700; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; color: var(--cocoa); }
+.doc-card .dq { display: block; margin: .45rem 1rem 0; font-size: .85rem; line-height: 1.5; color: var(--muted); }
+@media (max-width: 639px) {
+  .doc-card .dn { font-size: 1.4rem; }
+  .doc-card .dr { font-size: .62rem; letter-spacing: .07em; margin-inline: .5rem; }
+  .doc-card .dq { font-size: .75rem; margin-inline: .5rem; }
+}
+/* hover: the card lifts, light passes over the portrait and "View profile" rises from its foot */
+@media (hover: hover) {
+  .doc-card::before, .doc-card::after { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 4 / 5; pointer-events: none; }
+  .doc-card::before { content: ""; z-index: 2; background: linear-gradient(115deg, transparent 35%, rgba(255,251,242, .45) 50%, transparent 65%); transform: translateX(-120%); }
+  .doc-card::after { content: "View profile  \2192"; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.4rem; background: linear-gradient(to top, rgba(14,26,51, .9), rgba(14,26,51, 0) 55%); font-size: .7rem; font-weight: 700; line-height: 1; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink); opacity: 0; transform: translateY(14px); }
+  .doc-card:hover, .doc-card:focus-visible { transform: translateY(-10px); border-color: var(--cocoa); box-shadow: 0 26px 50px -22px rgba(14,26,51, .45); }
+  .doc-card:hover::before { transform: translateX(120%); }
+  .doc-card:hover::after, .doc-card:focus-visible::after { opacity: 1; transform: none; }
+  .doc-card:hover .doc-photo img { transform: scale(1.045); }
+}
+.doc-card:focus-visible { border-color: var(--cocoa); }
+@media (prefers-reduced-motion: no-preference) {
+  .doc-card { transition: transform 500ms var(--ease-out), box-shadow 500ms, border-color 500ms; }
+  .doc-card::after { transition: opacity 450ms, transform 450ms; }
+  .doc-card:hover::before { transition: transform 1100ms; }
+  .doc-photo img { transition: transform 1100ms var(--ease-out); }
+  /* arrival: each card rises and is uncovered in turn */
+  .js .docs > li:not(.in) > .doc-card { clip-path: inset(100% 0 0 0 round 22px); }
+  .js .docs > li.in > .doc-card { animation: doc-in 800ms var(--ease-out) var(--d, 0ms) backwards; }
+}
+@keyframes doc-in { from { clip-path: inset(100% 0 0 0 round 22px); transform: translateY(2.5rem); } to { clip-path: inset(0 0 0 0 round 22px); transform: none; } }

@@ -1,0 +1,11 @@
+/* ---------- Brand type: Cormorant Garamond for headings and figures, Manrope for everything else ---------- */
+/* full-height figures: the serif's default old-style "11" reads like two capital I's */
+/* every element: a `font:` shorthand elsewhere would otherwise reset it */
+*, *::before, *::after { font-feature-settings: "lnum" 1 !important; }
+h1, h2, h3, h4:not(.foot-grid h4), .faq summary, .drawer nav > a, .drawer summary { font-weight: 600 !important; letter-spacing: -.008em !important; }
+/* the serif has a small x-height; this keeps headings at the optical size the layout was drawn for */
+h1, h2, h3, .faq summary, .drawer nav > a, .drawer summary { font-size-adjust: .46; }
+.em { font-weight: 500; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .7rem; font-weight: 700; }
+/* keeps "Your Confidence." on one line beside the introduction */
+@media (min-width: 960px) { .hero h1 { font-size: clamp(2.7rem, 4.4vw, 4.2rem); } }

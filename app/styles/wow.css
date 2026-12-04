@@ -1,0 +1,65 @@
+/* ---------- Background drawings trace themselves ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .sh svg path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--ease-in-out); }
+  .js .sh.drawn svg path { stroke-dashoffset: 0; }
+}
+.section.hero { position: relative; padding-block: 0; }
+
+/* ---------- Header: the three rooms open like curtains, then keep moving slowly ---------- */
+.twinkle { position: absolute; z-index: 2; width: clamp(18px, 2.4vw, 34px); aspect-ratio: 1; fill: var(--accent-ink); stroke: none; pointer-events: none; opacity: 0; }
+.twinkle.t1 { left: 9%; top: 16%; } .twinkle.t2 { left: 31%; top: 62%; width: 18px; } .twinkle.t3 { left: 56%; top: 11%; width: 22px; }
+.twinkle.t4 { right: 8%; top: 34%; } .twinkle.t5 { right: 27%; bottom: 25%; width: 20px; }
+.rooms-name { overflow: hidden; box-shadow: 0 22px 44px -18px rgba(14,26,51,.65); }
+.rooms-name::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(105deg, transparent, rgba(255,251,242,.5), transparent); transform: translateX(-120%) skewX(-18deg); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rooms .room { animation: curtain-up 1.3s cubic-bezier(.77,0,.18,1) both; }
+  .rooms .room:first-child { animation-name: curtain-left; animation-delay: .25s; }
+  .rooms .room:nth-child(3) { animation-name: curtain-right; animation-delay: .25s; }
+  .rooms .room img { animation: ken 16s ease-in-out infinite alternate; }
+  .rooms .room:nth-child(2) img { animation-delay: -8s; animation-duration: 19s; }
+  .rooms .room:nth-child(3) img { animation-delay: -4s; }
+  .rooms-name { animation: plate 900ms var(--ease-out) 1.1s both; }
+  .rooms-name::after { animation: gleam 5.5s ease-in-out 2s infinite; }
+  .twinkle { animation: twinkle 4.2s ease-in-out infinite; }
+  .twinkle.t2 { animation-delay: 1.4s; } .twinkle.t3 { animation-delay: 2.3s; } .twinkle.t4 { animation-delay: .8s; } .twinkle.t5 { animation-delay: 3.1s; }
+}
+@keyframes curtain-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes curtain-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes curtain-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes ken { from { transform: scale(1); } to { transform: scale(1.14) translate3d(0, -2%, 0); } }
+@keyframes plate { from { opacity: 0; transform: translate(-50%, 40px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes gleam { 0% { transform: translateX(-120%) skewX(-18deg); } 35%, 100% { transform: translateX(420%) skewX(-18deg); } }
+@keyframes twinkle { 0%, 55%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); } 75% { opacity: 1; transform: scale(1) rotate(80deg); } }
+
+/* ---------- Figures: solid crimson band ---------- */
+.figures { background: var(--espresso); color: var(--accent-ink); padding-block: clamp(2.5rem, 5vw, 4.25rem); border-block: 4px solid var(--sand); }
+.figures ul { list-style: none; margin-block: 0; padding-block: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem 1rem; }
+.figures li { display: grid; justify-items: center; align-content: start; text-align: center; }
+.figures svg { width: 58px; height: 58px; fill: none; stroke: var(--sand); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.figures .n { margin: .6rem 0 0; font: 400 clamp(4rem, 2.6rem + 5vw, 7.5rem)/1 var(--font-serif); color: var(--sand); font-variant-numeric: tabular-nums; }
+.figures .n sup { font-size: .45em; vertical-align: top; position: relative; top: .25em; line-height: 1; }
+.figures .l { margin: .35rem 0 0; font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+@media (min-width: 800px) { .figures ul { grid-template-columns: repeat(4, 1fr); gap: 0; } .figures li + li { border-left: 1px solid rgba(255,251,242,.2); } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .figures svg path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease-in-out) .2s; }
+  .js .figures li.in svg path { stroke-dashoffset: 0; }
+}
+
+/* ---------- Clinic wall ---------- */
+.wall { position: relative; overflow: hidden; background: var(--espresso); padding-block: clamp(3.5rem, 7vw, 6rem); }
+.wall-slant { display: grid; gap: .9rem; transform: rotate(-3deg) scale(1.05); }
+.wall-row { display: flex; width: max-content; }
+.wall-row ul { list-style: none; margin: 0; padding: 0 .9rem 0 0; display: flex; gap: .9rem; }
+.wall-row li { position: relative; flex: none; width: clamp(210px, 25vw, 340px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; border: 2px solid var(--sand); }
+.wall-row li img { object-fit: cover; }
+.wall-pause { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--sand); background: var(--espresso); color: var(--accent-ink); cursor: pointer; }
+.wall-pause svg { width: 14px; height: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .wall-row { animation: wall 46s linear infinite; }
+  .wall-row + .wall-row { animation-direction: reverse; animation-duration: 54s; }
+  .wall.paused .wall-row { animation-play-state: paused; }
+  .wall-row li { transition: transform 450ms var(--ease-out); }
+  @media (hover: hover) { .wall-row li:hover { transform: scale(1.06); } }
+}
+@media (prefers-reduced-motion: reduce) { .wall-pause { display: none; } .wall-row { width: auto; overflow-x: auto; } .wall-row ul + ul { display: none; } }
+@keyframes wall { to { transform: translateX(-50%); } }

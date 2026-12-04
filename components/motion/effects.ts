@@ -1,6 +1,7 @@
 /* Reveals, parallax and pointer effects. Everything here is an enhancement:
    the sections are complete and readable without it. */
 import { all, createCleanup, hasFinePointer, prefersReducedMotion, type Cleanup } from "./dom";
+import { premiumTooth } from "@/lib/premium-art";
 
 /** `root` is the page's own <main>: a page left behind can stay in the document, hidden. */
 export function startEffects(root: HTMLElement) {
@@ -15,6 +16,7 @@ export function startEffects(root: HTMLElement) {
   icons(root);
   reveals(root, cleanup, reduce);
   countUp(root, cleanup, reduce);
+  drawings(root, cleanup);
   groupPhoto(root, cleanup);
   shapes(root, cleanup, reduce, fine);
   if (!reduce) {
@@ -25,7 +27,6 @@ export function startEffects(root: HTMLElement) {
   if (fine) spotlight(root, cleanup);
   if (fine && !reduce) {
     magnetic(root, cleanup);
-    tilt(cleanup);
   }
 
   return cleanup.run;
@@ -34,12 +35,11 @@ export function startEffects(root: HTMLElement) {
 /* Per-item delays used by the stylesheet's staggered entrances */
 function stagger(root: HTMLElement) {
   all(".wed .chip", root).forEach((chip, i) => chip.style.setProperty("--i", String(i)));
-  all(".team-grid .dcard", root).forEach((card, i) => card.style.setProperty("--d", `${(i % 3) * 90}ms`));
 }
 
 /* Line icons draw themselves in */
 function icons(root: HTMLElement) {
-  all<SVGSVGElement>(".key-ic svg, .wcard .badge svg, .safety-line svg, .tech-card .ico svg", root).forEach((svg) => {
+  all<SVGSVGElement>(".safety-line svg, .tech-card .ico svg", root).forEach((svg) => {
     svg.classList.add("draw-ic");
     all("path, rect, circle, line, polyline, ellipse", svg).forEach((shape) => shape.setAttribute("pathLength", "1"));
   });
@@ -213,7 +213,7 @@ function layers(root: HTMLElement, cleanup: Cleanup) {
 
 /* A soft light follows the pointer across cards */
 function spotlight(root: HTMLElement, cleanup: Cleanup) {
-  all(".t, .wcard, .key, .loc, .result, .tech-card", root).forEach((card) => {
+  all(".result, .tech-card", root).forEach((card) => {
     card.classList.add("spot");
     cleanup.listen<PointerEvent>(card, "pointermove", (e) => {
       const r = card.getBoundingClientRect();
@@ -239,28 +239,6 @@ function magnetic(root: HTMLElement, cleanup: Cleanup) {
       button.style.setProperty("--ty", "0px");
     });
   });
-}
-
-function tilt(cleanup: Cleanup) {
-  let current: HTMLElement | null = null;
-  const reset = () => {
-    if (!current) return;
-    current.style.transform = "";
-    current.removeAttribute("data-tilting");
-    current = null;
-  };
-  cleanup.listen<PointerEvent>(document, "pointermove", (e) => {
-    const el = (e.target as Element).closest?.<HTMLElement>(".t, .dcard, .key") ?? null;
-    if (current !== el) reset();
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    el.setAttribute("data-tilting", "");
-    current = el;
-    el.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 6).toFixed(2)}deg) translateY(-3px)`;
-  }, { passive: true });
-  cleanup.add(reset);
 }
 
 /* Smile arcs draw with the scroll position */
@@ -310,35 +288,37 @@ function ambience(root: HTMLElement, cleanup: Cleanup) {
   });
 }
 
-/* Pages without hand-placed shapes get one layer of them behind the whole page */
+/* Pages without a hand-placed light layer get one behind the whole page */
 function pageShapes(root: HTMLElement, cleanup: Cleanup) {
   if (root.querySelector(".shp")) return;
-  const forms = ["dia", "sq", "band", "tri", "dia", "bowl", "sq", "band"];
-  const tones = ["soft", "rose", "deep", "rose", ""];
-  const drifts = ["", "b", "c"];
-  const count = Math.max(3, Math.min(12, Math.round(root.scrollHeight / 640)));
   const layer = document.createElement("div");
   layer.className = "shp pg";
   layer.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < count; i++) {
-    const form = forms[i % forms.length];
-    const size = [15, 11, 24, 9, 13, 20, 10, 26][i % 8];
-    let style = `top:${(((i + 0.35) / count) * 100).toFixed(1)}%;${i % 2 === 0 ? "left" : "right"}:${-3 - (i % 3) * 2.5}%;--t:${17 + ((i * 3) % 11)}s;--dl:-${(i * 5) % 13}s;`;
-    if (form === "band") style += `width:clamp(180px,${size}vw,420px);height:clamp(26px,${(size / 6).toFixed(1)}vw,56px);`;
-    else if (form === "bowl") style += `width:clamp(150px,${size * 0.8}vw,360px);height:clamp(60px,${(size * 0.35).toFixed(1)}vw,150px);`;
-    else style += `width:clamp(70px,${size * 0.8}vw,300px);aspect-ratio:1;`;
-    const shape = document.createElement("span");
-    shape.className = `sh ${form} ${tones[i % tones.length]} ${drifts[i % 3]}`;
-    shape.style.cssText = style;
-    shape.appendChild(document.createElement("i"));
-    layer.appendChild(shape);
-  }
+  const tooth = layer.appendChild(document.createElement("span"));
+  tooth.className = "sh tooth soft";
+  tooth.style.cssText = "top:38%;left:-3%;width:clamp(70px,10.5vw,170px);aspect-ratio:1;--t:19s;--dl:-4s;";
+  tooth.appendChild(document.createElement("i")).innerHTML = `<svg viewBox="0 0 100 100">${premiumTooth}</svg>`;
   root.prepend(layer);
   root.classList.add("has-shapes");
   cleanup.add(() => {
     layer.remove();
     root.classList.remove("has-shapes");
   });
+}
+
+/* Each background tooth traces itself the first time it comes on screen */
+function drawings(root: HTMLElement, cleanup: Cleanup) {
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("drawn");
+        observer.unobserve(entry.target);
+      }),
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  all(".shp .sh:not(.drawn)", root).forEach((el) => observer.observe(el));
+  cleanup.add(() => observer.disconnect());
 }
 
 /* The doctors' group photograph rises into place */

@@ -1,0 +1,116 @@
+/* ---------- Spacing: one tighter rhythm for every page ---------- */
+:root { --section: clamp(2.75rem, 5vw, 4.25rem); }
+#main .section { padding-block: var(--section); }
+#main .section.hero { padding-block: 0; }
+#main .section + .section:not(.alt):not(.final):not(.alt + .section) { padding-top: 0; }
+#main .marquee { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+#main .hero-grid { padding-block: clamp(2rem, 3.5vw, 3rem); }
+.section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* inner page openings: title on the left, introduction beside it */
+.page-hero { padding: calc(76px + clamp(1.5rem, 3vw, 2.5rem)) 0 clamp(2rem, 4vw, 3rem); }
+.page-hero .crumbs { margin-bottom: 1.1rem; }
+.ph-grid { display: grid; gap: .5rem 4rem; }
+.ph-leads .lead:first-child { margin-top: 0; }
+.ph-leads .lead + .lead { margin-top: .9rem; }
+@media (min-width: 900px) { .ph-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; } }
+.page-hero .hero-2 { align-items: center; }
+.page-hero .hero-2 h1 { font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.5rem); max-width: 18ch; }
+.page-hero .hero-2 .lead { margin-top: .9rem; }
+.page-hero .hero-2 .actions { margin-top: 1.4rem; }
+.tp-hero { padding-bottom: clamp(2rem, 4vw, 3rem) !important; }
+.tp-sec { padding-block: clamp(1.75rem, 3vw, 2.5rem) !important; }
+.tp-sec:first-child { padding-top: 0 !important; }
+.tp-body { padding-bottom: clamp(1.5rem, 3vw, 2.5rem) !important; }
+.row { padding-block: clamp(2rem, 4vw, 3rem); }
+.rel, .team-strip { padding-block: clamp(2rem, 4vw, 3rem) !important; }
+.dp, .ct { padding-bottom: clamp(2.5rem, 4vw, 3.5rem) !important; }
+
+/* closing message and footer */
+.cta-band { padding-block: clamp(2.5rem, 4.5vw, 3.75rem); }
+.cta-band .smile { margin-top: .6rem; width: min(260px, 60%); }
+.cta-band .lead { margin-top: .9rem; }
+.cta-band .actions { margin-top: 1.5rem; }
+.site-footer { padding-top: clamp(2.5rem, 4vw, 3.5rem); }
+
+/* About page: no more full-screen opening or double-height breaks */
+.ab-hero { min-height: 0; padding: calc(76px + clamp(1.5rem, 3vw, 2.5rem)) 0 clamp(2rem, 4vw, 3rem); }
+.ab-philo, .ab-founder, .ab-team { padding-block: clamp(2.75rem, 5vw, 4.25rem); }
+.ab-approach, .ab-approach.ab-story { padding-block: clamp(2.75rem, 5vw, 4.25rem); }
+.ab-gallery { padding-block: clamp(2.75rem, 5vw, 4.25rem); }
+.ab-glide { margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+.ab-statement { font-size: clamp(2rem, 1rem + 3vw, 3.8rem); max-width: 26ch; }
+.ab-name { font-size: clamp(3rem, 1rem + 6vw, 6.5rem); }
+.ab-founder-grid { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* Treatments page: the cards follow one another instead of standing a sixth of a screen apart */
+@media (min-width: 960px) { .explorer:not(.brief) .picker { gap: 1.25rem; padding-bottom: 0; } }
+.explorer:not(.brief) .signs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+.explorer:not(.brief) .picker > li { padding-block: 1.25rem 1.1rem; }
+
+/* Doctors page: the heading stands beside the group photograph instead of above an empty margin */
+.group-row { display: grid; gap: 1.25rem 3rem; align-items: center; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.group-row .section-head, .group-row .group-pic { margin: 0; }
+@media (min-width: 900px) { .group-row { grid-template-columns: minmax(0, 1fr) minmax(0, 660px); } }
+.group-sub { margin-top: 0 !important; }
+
+/* Doctor profile: the other six sit in one row */
+@media (min-width: 1024px) {
+  .team-strip .docs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+  .team-strip .docs > li, .team-strip .docs > li:nth-child(n) { grid-column: auto; }
+}
+
+/* ---------- Single treatment page, compact: each heading stands beside its content ---------- */
+#main .tp-hero { padding: calc(76px + 1.25rem) 0 1.75rem !important; }
+#main .tp-hero .crumbs { margin-bottom: 1rem; }
+#main .tp-hero h1 { font-size: clamp(2.1rem, 1.3rem + 2.2vw, 3.2rem); max-width: 22ch; }
+#main .tp-hero .lead { margin-top: .75rem; font-size: 1rem; line-height: 1.55; max-width: 62ch; }
+#main .tp-hero .lead + .lead { margin-top: .55rem; }
+#main .tp-hero .actions { margin-top: 1.25rem; }
+@media (min-width: 960px) {
+  #main .tp-hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
+  #main .tp-hero .ph { aspect-ratio: auto; height: 23rem; }
+}
+@media (max-width: 959px) { #main .tp-hero .ph { aspect-ratio: 16 / 10; } }
+
+#main .tp-body { display: block; padding-bottom: 1rem !important; }
+
+#main .tp-sec { padding-block: 1.75rem !important; scroll-margin-top: 100px; }
+#main .tp-sec:first-child { padding-top: 1.25rem !important; }
+#main .tp-sec h2 { font-size: clamp(1.5rem, 1.2rem + .9vw, 2rem); margin-bottom: 1rem; }
+#main .tp-sec .p-lead { font-size: 1.1rem; max-width: 68ch; }
+#main .tp-sec .p-more { margin-top: .65rem; max-width: 72ch; }
+@media (min-width: 960px) {
+  #main .tp-sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 3rem; align-content: start; }
+  #main .tp-sec > h2 { grid-column: 1; grid-row: 1 / span 6; margin: 0; align-self: start; }
+  #main .tp-sec > :not(h2) { grid-column: 2; }
+}
+#main .sym { gap: .5rem; }
+#main .sym li { padding: .65rem .9rem; font-size: .93rem; }
+#main .tp-note { margin-top: .7rem; }
+#main .opts { gap: .6rem; }
+#main .opt { padding: .9rem 1.05rem; }
+#main .opt h3 { margin: .15rem 0 .25rem; }
+#main .why4 div { padding: .9rem 1.05rem; }
+
+/* the steps stand as small numbered cards instead of one long line */
+#main .tp-sec .steps-list { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
+#main .tp-sec .steps-list::before, #main .tp-sec .steps-list .rail { display: none; }
+#main .tp-sec .steps-list li { padding: 3.5rem 1.05rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+#main .tp-sec .steps-list li::before { left: 1.05rem; top: .9rem; width: 32px; height: 32px; font-size: .8rem; }
+#main .tp-sec .steps-list h3 { padding: 0; font-size: 1.05rem; }
+#main .tp-sec .steps-list p { font-size: .9rem; line-height: 1.5; margin-top: .25rem; }
+
+#main .tp-sec .faq summary { padding: .8rem 0; font-size: 1.02rem; }
+#main .tp-sec .faq .ans-in { padding-bottom: 1rem; }
+
+#main .tp-body ~ .rel { padding-block: 1.75rem !important; }
+#main .rel h2 { margin-bottom: 1rem; }
+#main .rel .rc { flex-direction: row; align-items: stretch; }
+#main .rel .rc .ph { flex: none; width: 34%; aspect-ratio: auto; min-height: 7.5rem; position: relative; }
+#main .rel .rc .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#main .rel .rc .txt { padding: .85rem 1rem; align-self: center; }
+#main .rel .rc p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .85rem; }
+#main .tp-body ~ .cta-band { padding-block: 2.25rem; }
+#main .tp-body ~ .cta-band .smile { display: none; }
+#main .tp-body ~ .cta-band h2 { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); }
