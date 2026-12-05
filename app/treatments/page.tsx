@@ -39,7 +39,7 @@ export default function TreatmentsPage() {
         </div>
       </section>
       <CtaBand />
-      <PageMotion />
+      <PageMotion title="Treatments" />
     </main>
   );
 }

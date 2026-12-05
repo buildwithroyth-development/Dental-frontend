@@ -6,6 +6,10 @@ import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { TeamGrid } from "@/components/shared/TeamGrid";
 import { images } from "@/lib/images";
+import { FaqSection } from "@/components/home/FaqSection";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { faqSchema } from "@/lib/seo";
+import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Our Dentists in Bengaluru | Dr. Bobby Thomas Dental",
@@ -43,8 +47,10 @@ export default function DoctorsPage() {
         <h2 className="split h3 group-sub" data-reveal=""><SplitWords>Our Doctors</SplitWords></h2>
         <TeamGrid />
       </div>
+      <FaqSection />
       <CtaBand />
-      <PageMotion />
+      <PageMotion title="Our Doctors" />
+      <JsonLd data={faqSchema(faqs)} />
     </main>
   );
 }

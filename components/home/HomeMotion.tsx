@@ -9,7 +9,8 @@ export function HomeMotion() {
   const anchor = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const stopEffects = startEffects(anchor.current!.closest("main")!);
+    const page = anchor.current!.closest("main")!;
+    const stopEffects = startEffects(page);
     const stopStory = startStory();
     return () => {
       stopStory();

@@ -28,7 +28,7 @@ export default function ClinicsPage() {
         </div>
       </div>
       <CtaBand />
-      <PageMotion />
+      <PageMotion title="Our Clinics" />
     </main>
   );
 }

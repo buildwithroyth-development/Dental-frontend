@@ -109,7 +109,7 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
       </section>
 
       <CtaBand />
-      <PageMotion />
+      <PageMotion title={treatment.name} />
       <JsonLd data={faqSchema(detail.faqs)} />
     </main>
   );

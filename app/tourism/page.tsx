@@ -62,7 +62,7 @@ export default function TourismPage() {
         </section>
       </div>
       <CtaBand />
-      <PageMotion />
+      <PageMotion title="Visiting Bengaluru" />
     </main>
   );
 }

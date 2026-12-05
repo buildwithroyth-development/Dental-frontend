@@ -25,6 +25,8 @@ import "./styles/tight.css";
 import "./styles/black.css";
 import "./styles/cinema.css";
 import "./styles/clinics.css";
+import "./styles/landing.css";
+import "./styles/scenes.css";
 import { siteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 

@@ -1,48 +1,35 @@
+import { Opener } from "@/components/shared/Opener";
 import { Hero } from "@/components/home/Hero";
-import { Figures } from "@/components/home/Figures";
-import { ClinicWall } from "@/components/home/ClinicWall";
-import { Marquee } from "@/components/home/Marquee";
-import { About } from "@/components/home/About";
-import { PreWedding } from "@/components/home/PreWedding";
 import { Treatments } from "@/components/home/Treatments";
-import { Doctors } from "@/components/home/Doctors";
-import { WhyUs } from "@/components/home/WhyUs";
-import { Technology } from "@/components/home/Technology";
+import { PreWedding } from "@/components/home/PreWedding";
 import { Safety } from "@/components/home/Safety";
+import { Doctors } from "@/components/home/Doctors";
 import { Gallery } from "@/components/home/Gallery";
 import { Reviews } from "@/components/home/Reviews";
 import { Locations } from "@/components/home/Locations";
-import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { clinicSchema, faqSchema, siteUrl, websiteSchema } from "@/lib/seo";
-import { clinics, faqs } from "@/lib/site";
+import { clinicSchema, siteUrl, websiteSchema } from "@/lib/seo";
+import { clinics } from "@/lib/site";
 
-/* Sections follow the content document, in order. */
+/* A landing page told in scenes (components/home/motion/cinema.ts). */
 export default function Home() {
   return (
     <main id="main" data-page="home">
+      <Opener />
       <Hero />
-      <Marquee />
-      <Figures />
-      <About />
-      <PreWedding />
       <Treatments />
+      <PreWedding />
       <Doctors />
-      <WhyUs />
-      <Technology />
-      <ClinicWall />
       <Safety />
       <Gallery />
       <Reviews />
       <Locations />
-      <FaqSection />
       <FinalCta />
       <HomeMotion />
       {siteUrl && <JsonLd data={websiteSchema()} />}
       {clinics.map((c) => <JsonLd data={clinicSchema(c.id)} key={c.id} />)}
-      <JsonLd data={faqSchema(faqs)} />
     </main>
   );
 }

@@ -4,7 +4,6 @@
 #main .section.hero { padding-block: 0; }
 #main .section + .section:not(.alt):not(.final):not(.alt + .section) { padding-top: 0; }
 #main .marquee { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
-#main .hero-grid { padding-block: clamp(2rem, 3.5vw, 3rem); }
 .section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 
 /* inner page openings: title on the left, introduction beside it */

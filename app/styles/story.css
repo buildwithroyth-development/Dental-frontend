@@ -8,22 +8,8 @@
 .progress.home { display: block; height: 2px; background: var(--caramel); z-index: 61; }
 @media (prefers-reduced-motion: reduce) { .progress.home { display: none; } }
 
-/* ---------- Intro curtain (first visit in a session) ---------- */
-.curtain { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-items: center; pointer-events: none;
-  animation: curtain-up 700ms var(--ease-in-out) 520ms forwards; }
-.curtain svg { width: 64px; height: 64px; animation: curtain-mark 520ms var(--ease-out) both; }
-@keyframes curtain-up { to { transform: translateY(-100%); } }
-@keyframes curtain-mark { from { opacity: 0; transform: scale(.9); } }
-/* The hero waits for the curtain */
-html.has-intro .rise { animation-delay: calc(var(--d, 0ms) + 760ms) !important; }
-html.has-intro .rooms .room { animation-delay: 1s !important; }
-html.has-intro .hero h1 .ln > span { animation-delay: 1s !important; }
-html.has-intro .highlights li { animation-delay: calc(1.2s + var(--i, 0) * 90ms) !important; }
-html.has-intro .hero-smile path { animation-delay: 1.5s !important; }
-html.has-intro .hero h1.split .w > span { transition-delay: calc(760ms + var(--d, 0ms) + var(--i, 0) * 55ms) !important; }
 
 /* ---------- Pre-wedding card grows to full width ---------- */
-.wed.grow { transform-origin: 50% 0; will-change: transform; }
 
 /* ---------- Closing section opens out from an inset panel ---------- */
 .final.open { will-change: clip-path; }
@@ -52,11 +38,6 @@ html.has-intro .hero h1.split .w > span { transition-delay: calc(760ms + var(--d
 .ly-ring { position: absolute; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--caramel) 60%, transparent); pointer-events: none; }
 
 /* Pre-wedding */
-.wed-media { aspect-ratio: 5 / 4.6; max-width: 560px; justify-self: center; }
-.wed-media .ly-shape { inset: 4% -6% 0 22%; }
-.wed-media .ly-a { inset: 6% 12% 6% 6%; }
-.wed-media .ly-a .ph { border-radius: 20px; box-shadow: 0 30px 50px -30px rgba(14,26,51,.5); }
-.wed-media .ly-ring { width: 24%; aspect-ratio: 1; right: 0; bottom: 3%; }
 
 /* Closing section: a ring behind the 3D smile and a sand dot in front of the words */
 .final .wrap { position: relative; }

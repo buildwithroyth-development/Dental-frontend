@@ -1,53 +1,52 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Shapes } from "@/components/shared/Shapes";
 import { images } from "@/lib/images";
-import { HeroClinics } from "./HeroClinics";
+import { clinics, doctors, site, treatments } from "@/lib/site";
 
-const rooms = [
-  { photo: "clinic/waiting-scano", alt: "Waiting area with the Scano Air kiosk at the EGL dental clinic", position: "27% 50%", side: true },
-  { photo: "clinic/reception", alt: "Reception desk at Dr. Bobby Thomas Dental Clinic, Bengaluru", position: "50% 60%", side: false },
-  { photo: "clinic/treatment-room", alt: "Treatment room at the dental clinic", position: "50% 50%", side: true },
+const figures = [
+  { value: 30, suffix: "+", label: "Years of advanced dentistry" },
+  { value: doctors.length, label: "Doctors" },
+  { value: treatments.length, label: "Areas of treatment" },
+  { value: clinics.length, label: "Clinics in Bengaluru" },
 ];
 
-/* The page opens on the clinic itself: three photographs full screen (phones show the reception),
-   then the promise, the introduction and the two clinics. */
+const phrases = ["Your Smile.", "Our Passion.", "Your Confidence."];
+
+const at = (n: number) => ({ "--n": n }) as CSSProperties;
+
+/* The opening shot, three panels like a film still: Dr. Bobby Thomas, the promise, the clinic. */
 export function Hero() {
   return (
-    <>
-      <div className="rooms cinema">
-        {rooms.map((r) => (
-          <div className={r.side ? "room side" : "room"} key={r.photo}>
-            <Image src={images[r.photo]} alt={r.alt} fill sizes={r.side ? "(max-width: 959px) 1px, 32vw" : "(max-width: 959px) 100vw, 37vw"} style={{ objectPosition: r.position }} loading="eager" fetchPriority={r.side ? "auto" : "high"} />
+    <section className="lp" aria-labelledby="h1">
+      <div className="lp-main">
+        <div className="lp-title">
+          <h1 id="h1" className="lp-promise" data-nosplit>
+            {phrases.map((p, i) => <span className="lp-say" style={at(i)} key={p}><span>{p}</span></span>).flatMap((el, i) => (i ? [" ", el] : [el]))}
+            <span className="sr-only"> Dental care in Bengaluru</span>
+          </h1>
+          <svg className="lp-arc" viewBox="0 0 400 60" aria-hidden="true" preserveAspectRatio="none"><path d="M4 8 C 90 62, 310 62, 396 8" pathLength="1" /></svg>
+          <p className="lp-lead">Comprehensive dental care that <em style={at(0)}>preserves natural teeth</em> and <em style={at(1)}>restores healthy smiles.</em></p>
+          <div className="lp-actions">
+            <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
+            <a className="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
           </div>
-        ))}
-        <p className="rooms-name">Dr. Bobby Thomas <span>Dental &amp; Implant Centre</span></p>
-      </div>
-      <section className="section hero" aria-labelledby="h1">
-        <Shapes name="hero" />
-        <div className="wrap hero-grid">
-          <div>
-            <span className="eyebrow rise">DR. BOBBY THOMAS DENTAL &amp; IMPLANT CENTRE | BENGALURU</span>
-            <h1 id="h1" data-nosplit><span className="ln"><span>Your Smile.</span></span>{" "}<span className="ln"><span>Our Passion.</span></span>{" "}<span className="ln"><span className="em">Your Confidence.</span></span></h1>
-            <svg className="smile hero-smile" viewBox="0 0 400 60" aria-hidden="true" preserveAspectRatio="none"><path d="M4 8 C 90 62, 310 62, 396 8" pathLength="1"/></svg>
-          </div>
-          <div className="hero-text rise" style={{ "--d": "450ms" } as CSSProperties}>
-            <p className="lead">Experience thoughtful, personalised dental care at Dr. Bobby Thomas Dental &amp; Implant Centre in Bengaluru. With 30+ years of advanced dentistry, we focus on preserving natural teeth, restoring healthy smiles and providing comprehensive dental solutions tailored to individual needs.</p>
-            <p>From routine dental check-ups and root canal treatments to dental implants and smile rehabilitation, our approach combines clinical experience, modern dental techniques and compassionate patient care.</p>
-            <ul className="hero-chips" aria-label="Highlights">
-              <li>Comprehensive Dental Care</li>
-              <li>Personalised Treatment Plans</li>
-              <li>Patient-Focused Approach</li>
-            </ul>
-            <div className="hero-actions">
-              <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
-              <a className="btn btn-ghost" href="#treatments">Explore treatments</a>
-            </div>
-          </div>
-          <HeroClinics />
         </div>
-      </section>
-    </>
+        <div className="lp-panel lp-doc">
+          <Image src={images["doctor-bobby-thomas"]} alt="Dr. Bobby Thomas, Dentist and Implantologist" fill sizes="(max-width: 959px) 50vw, 28vw" loading="eager" fetchPriority="high" />
+        </div>
+        <div className="lp-panel lp-place">
+          <Image src={images["clinic/reception"]} alt="Reception desk at the dental clinic, Bengaluru" fill sizes="(max-width: 959px) 50vw, 28vw" loading="eager" />
+        </div>
+      </div>
+      <ul className="lp-figures" aria-label="The clinic in figures">
+        {figures.map((f) => (
+          <li key={f.label}>
+            <b><span data-count={f.value}>{f.value}</span>{f.suffix && <sup>{f.suffix}</sup>}</b>
+            <span>{f.label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

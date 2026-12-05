@@ -26,7 +26,7 @@ export default function GalleryPage() {
         <GalleryGrid />
       </div>
       <CtaBand />
-      <PageMotion />
+      <PageMotion title="Smile Gallery" />
     </main>
   );
 }

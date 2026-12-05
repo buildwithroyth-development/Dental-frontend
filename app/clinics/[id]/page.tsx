@@ -120,7 +120,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
           </p>
         </section>
       </div>
-      <PageMotion />
+      <PageMotion title={clinic.name} />
       <JsonLd data={clinicSchema(id)} />
     </main>
   );

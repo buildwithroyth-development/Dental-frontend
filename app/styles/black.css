@@ -31,13 +31,11 @@
 .ab3-band p, .why-years p { color: var(--muted); }
 .why-years .big { color: var(--sand); }
 .ab3-band li + li { border-color: rgba(203,174,116,.28); }
-.rooms-name { background: #0A0A0A; color: var(--text); border: 1px solid var(--sand); }
 
 /* warm gradients become a low gold light on black */
 .cta-band, .final { background: radial-gradient(120% 90% at 50% 100%, rgba(203,174,116,.2), rgba(203,174,116,0) 65%), #0C0C0C; border-top: 1px solid rgba(203,174,116,.4); }
 .cta-band .lead, .final .lead { color: var(--text); }
 .cta-band .eyebrow, .final .eyebrow { background: rgba(203,174,116,.12); }
-.wed { background: linear-gradient(135deg, #1B1B1B, #111111); border: 1px solid rgba(203,174,116,.3); }
 .site-footer { background: #070707; border-top: 1px solid var(--line); }
 .rv blockquote p, .rv figcaption span.m { color: var(--text); }
 .about { --tone: var(--bg) !important; background: var(--bg) !important; }
@@ -46,14 +44,11 @@
 .brand-mark rect { fill: var(--sand); }
 .brand-mark path:first-of-type { fill: #0A0A0A; }
 .brand-mark path:last-of-type { fill: #FFF8E8; }
-.curtain svg rect { fill: #C9A45C; }
-.curtain svg path:first-of-type { fill: #0A0A0A; }
 .qr img { background: #fff; padding: .4rem; }
 .rv-src { color: var(--muted); }
 .visit-card .btn-ghost { background: var(--surface); color: var(--text); }
 /* light details that sit on photographs or the black curtain */
 .twinkle { fill: #FFF8E8; }
-.curtain { --accent-ink: #F4F1EA; }
 .doc-card::after { color: #F4F1EA; background: linear-gradient(to top, rgba(4,4,4,.92), rgba(4,4,4,0) 55%); }
 
 /* ---------- The balance: about 60% black, 30% charcoal and ivory, 10% gold.
@@ -80,13 +75,10 @@ body { background: linear-gradient(180deg, #0A0A0A, #100E0A 50%, #0A0A0A); }
 .ab3-band li + li { border-color: var(--edge); }
 .ab3-band .n, .why-years .big, .why-rows .n { color: var(--mist); }
 .why-years .big sup { color: var(--sand); }
-.rooms-name { border-color: var(--edge); background: linear-gradient(135deg, rgba(18,18,18,.96), rgba(14,14,14,.96)); }
-.rooms-name span { color: var(--mist); }
-.wed { background: linear-gradient(135deg, #1C1C1C, #141414); border-color: var(--edge); }
 .cta-band, .final { background: radial-gradient(70% 90% at 18% 100%, rgba(120,116,108,.3), transparent 70%), radial-gradient(70% 90% at 84% 100%, rgba(90,88,84,.26), transparent 70%), #0C0C0C; border-top-color: var(--edge); }
 .cta-band .eyebrow, .final .eyebrow { background: var(--veil); }
 
-.em, .hero h1 .em { color: #D6D1C7; }
+.em { color: #D6D1C7; }
 .eyebrow { background: var(--veil); border-color: var(--edge); color: var(--mist); }
 .eyebrow::before { background: var(--sand); }
 .foot-grid h4 { background: var(--veil); color: var(--mist); }
@@ -105,4 +97,4 @@ body { background: linear-gradient(180deg, #0A0A0A, #100E0A 50%, #0A0A0A); }
 
 /* neutral veils and rules: white on black reads brighter than the tinted ones, so they stay faint */
 :root { --veil: rgba(255,255,255,.06); --edge: rgba(255,255,255,.13); --line: rgba(255,255,255,.1); --line-strong: rgba(255,255,255,.2); }
-.em, .hero h1 .em { color: #D9C08C; }
+.em { color: #D9C08C; }

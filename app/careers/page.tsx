@@ -49,7 +49,7 @@ export default function CareersPage() {
           </div>
         </section>
       </div>
-      <PageMotion />
+      <PageMotion title="Careers" />
     </main>
   );
 }

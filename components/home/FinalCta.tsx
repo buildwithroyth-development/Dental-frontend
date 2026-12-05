@@ -9,7 +9,6 @@ export function FinalCta() {
       <div className="wrap">
         <span className="eyebrow" data-reveal="">YOUR NEXT STEP STARTS HERE</span>
         <h2 id="final-h" className="split h2" data-reveal=""><SplitWords>Let&apos;s Talk About <span className="em">Your Smile.</span></SplitWords></h2>
-        <p className="lead" data-reveal="">Whether you need a routine dental check-up, have a damaged or missing tooth, experience gum or jaw discomfort, or want to enhance your smile, our dental team is here to help.</p>
         <p className="lead" data-reveal="">Take the first step towards better oral health with a personalised dental consultation at Dr. Bobby Thomas Dental &amp; Implant Centre, Bengaluru.</p>
         <div className="actions" data-reveal="">
           <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>

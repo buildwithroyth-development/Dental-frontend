@@ -91,6 +91,10 @@
   .explorer.brief .picker > li { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
   .explorer.brief .viewer { position: static; height: 43rem; min-height: 0; }
 }
+/* on phones the short list needs no pinned mouth: pinned, it slid over the booking buttons */
+@media (max-width: 959px) {
+  .explorer.brief.has-model .model { position: relative; top: auto; z-index: auto; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .explorer .picker > li { transition: border-color 300ms ease, box-shadow 500ms var(--ease-out); }
   .explorer .picker > li::before { transition: transform 600ms var(--ease-out); }

@@ -103,7 +103,7 @@ export default async function TechnologyPage({ params }: PageProps<"/technology/
       </section>
 
       <CtaBand />
-      <PageMotion />
+      <PageMotion title={technology.name} />
     </main>
   );
 }

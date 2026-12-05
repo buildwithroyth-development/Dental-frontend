@@ -8,4 +8,3 @@ h1, h2, h3, .faq summary, .drawer nav > a, .drawer summary { font-size-adjust: .
 .em { font-weight: 500; }
 .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .7rem; font-weight: 700; }
 /* keeps "Your Confidence." on one line beside the introduction */
-@media (min-width: 960px) { .hero h1 { font-size: clamp(2.7rem, 4.4vw, 4.2rem); } }

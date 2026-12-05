@@ -12,7 +12,6 @@ export function startEffects(root: HTMLElement) {
   headlines(root, cleanup);
   ambience(root, cleanup);
   pageShapes(root, cleanup);
-  stagger(root);
   icons(root);
   reveals(root, cleanup, reduce);
   countUp(root, cleanup, reduce);
@@ -32,14 +31,9 @@ export function startEffects(root: HTMLElement) {
   return cleanup.run;
 }
 
-/* Per-item delays used by the stylesheet's staggered entrances */
-function stagger(root: HTMLElement) {
-  all(".wed .chip", root).forEach((chip, i) => chip.style.setProperty("--i", String(i)));
-}
-
 /* Line icons draw themselves in */
 function icons(root: HTMLElement) {
-  all<SVGSVGElement>(".safety-line svg, .tech-card .ico svg", root).forEach((svg) => {
+  all<SVGSVGElement>(".tech-card .ico svg", root).forEach((svg) => {
     svg.classList.add("draw-ic");
     all("path, rect, circle, line, polyline, ellipse", svg).forEach((shape) => shape.setAttribute("pathLength", "1"));
   });

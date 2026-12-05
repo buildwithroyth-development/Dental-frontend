@@ -73,4 +73,4 @@
 main.has-shapes { position: relative; overflow: clip; }
 .shp.pg { z-index: 0; }
 .shp.pg .sh { right: auto; }
-main.has-shapes > *:not(.shp) { position: relative; z-index: 1; }
+main.has-shapes > *:not(.shp, .opener) { position: relative; z-index: 1; }

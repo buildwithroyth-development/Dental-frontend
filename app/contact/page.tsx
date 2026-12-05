@@ -88,7 +88,7 @@ export default function ContactPage() {
           <ClinicMaps />
         </div>
       </section>
-      <PageMotion />
+      <PageMotion title="Contact Us" />
       {clinics.map((c) => <JsonLd data={clinicSchema(c.id)} key={c.id} />)}
     </main>
   );

@@ -81,7 +81,7 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
         </div>
       </section>
       <CtaBand />
-      <PageMotion />
+      <PageMotion title={doctor.name} />
       <JsonLd data={doctorSchema(doctor)} />
     </main>
   );

@@ -1,34 +1,3 @@
-/* ---------- Cinematic opening: full screen, letterbox bars, the reception between two darkened stills ---------- */
-.rooms.cinema { height: 100svh; min-height: 34rem; max-height: none; aspect-ratio: auto; margin: 0; gap: 2px; border-radius: 0; background: #000; isolation: isolate; }
-.cinema .room.side img { filter: brightness(.55) saturate(.85); }
-/* low light at the foot so the title reads */
-.cinema::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(4,4,4,.92) 0%, rgba(4,4,4,.45) 24%, transparent 50%, transparent 82%, rgba(4,4,4,.6) 100%); }
-/* letterbox */
-.cinema::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; box-shadow: inset 0 0 0 0 #000; border-block: 4.5vh solid #000; }
-.cinema .rooms-name { z-index: 2; bottom: calc(4.5vh + 2.5rem); width: max-content; max-width: calc(100% - 2rem); padding: 0; background: none; border: 0; box-shadow: none; overflow: visible; color: #F6F4EF; font-size: clamp(2.6rem, 1rem + 6vw, 6.5rem); line-height: 1; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
-.cinema .rooms-name span { margin-top: .9rem; font-size: clamp(.7rem, .6rem + .35vw, .95rem); letter-spacing: .5em; color: #E4CF9C; }
-.cinema .rooms-name::after { display: none; }
-@media (max-width: 959px) {
-  .rooms.cinema { height: 92svh; }
-  .cinema .rooms-name { bottom: calc(4.5vh + 5.75rem); width: calc(100% - 2rem); }
-  .cinema .rooms-name span { letter-spacing: .24em; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* the bars start closed over the screen and part */
-  .cinema::after { animation: letterbox 1.8s cubic-bezier(.77,0,.18,1) .1s both; }
-  .rooms.cinema .room { animation-name: none; }
-  .cinema .rooms-name { animation: title-in 1.6s var(--ease-out) 1.2s both; }
-  @supports (animation-timeline: view()) {
-    /* scrolling away pushes the camera in */
-    .cinema .room { animation: push-in linear both !important; animation-timeline: view() !important; animation-range: exit 0% exit 100% !important; }
-  }
-}
-@keyframes letterbox { from { border-block-width: 50svh; } to { border-block-width: 4.5vh; } }
-@keyframes title-in { from { opacity: 0; transform: translate(-50%, 24px); letter-spacing: .12em; } to { opacity: 1; transform: translate(-50%, 0); letter-spacing: 0; } }
-@keyframes push-in { to { transform: scale(1.18); } }
-html.has-intro .cinema::after { animation-delay: .9s; }
-html.has-intro .cinema .rooms-name { animation-delay: 2s; }
-
 /* ---------- Cinema light: slanted shafts and one gold flare behind each section ---------- */
 .shp::after, .shp .flare { content: ""; position: absolute; pointer-events: none; }
 .shp::after { top: 0; right: -4%; width: 62%; height: min(100%, 46rem);

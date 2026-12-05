@@ -13,10 +13,7 @@ export function Doctors() {
             <span className="eyebrow" data-reveal="">THE PEOPLE BEHIND YOUR SMILE</span>
             <h2 id="doc-h" className="split h2" data-reveal=""><SplitWords>Experienced Hands. <span className="em">Thoughtful Dental Care.</span></SplitWords></h2>
           </div>
-          <div>
-            <p className="lead" data-reveal="">A great dental experience begins with the right guidance. Our dental team brings together clinical experience and different areas of dental expertise to help patients receive appropriate care for their individual needs.</p>
-            <p className="lead" data-reveal="">Get to know our doctors, explore their areas of expertise and discover who can guide you through your dental journey.</p>
-          </div>
+          <p className="lead" data-reveal="">Seven doctors with different areas of expertise, so you see the right one for your concern.</p>
         </div>
         <TeamGrid />
         <p className="more-link" data-reveal=""><Link className="link" href="/doctors">Meet all our doctors →</Link></p>
