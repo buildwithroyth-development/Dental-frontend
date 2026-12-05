@@ -1,87 +1,92 @@
-/* ---------- Homepage opening: three panels like a film still (Dr. Bobby Thomas, the promise, the clinic), the figures along the foot ---------- */
-.lp { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 100svh; overflow: clip; background: #070707; }
-.lp-main { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "doc" "place"; gap: 4px; min-width: 0; min-height: 0; padding-top: 86px; }
-.lp-title { grid-area: title; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 2rem var(--pad) 2.25rem; text-align: center; }
-.lp-promise { margin: 0; max-width: none; font: 600 clamp(2.9rem, 13.5vw, 6rem)/1.02 var(--font-serif); letter-spacing: -.03em; color: var(--text); }
-.lp-say { display: block; overflow: hidden; padding: 0 .12em .2em; margin-bottom: -.2em; white-space: nowrap; }
-.lp-say > span { display: inline-block; }
-.lp-say:nth-of-type(3) { font-style: italic; font-weight: 500; color: var(--sand); }
-.lp-arc { display: block; width: min(20rem, 74%); height: 1.4rem; margin-top: .9rem; overflow: visible; fill: none; stroke: var(--sand); stroke-width: 3; stroke-linecap: round; }
-.lp-arc path { vector-effect: non-scaling-stroke; }
-.lp-lead { max-width: 32ch; margin: 1.1rem 0 0; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); line-height: 1.65; color: var(--text); }
-.lp-lead em { font-style: normal; font-weight: 600; background: linear-gradient(rgba(201,164,92,.38), rgba(201,164,92,.38)) 0 100% / 100% .42em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.lp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
+/* ---------- Homepage header: the site's black, gold and ivory, the promise in the site's serif, a porcelain molar, three promises ---------- */
+.lp { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 100svh; overflow: clip; color: var(--text);
+  background: radial-gradient(70% 62% at 62% 45%, #241D10 0%, rgba(36,29,16,0) 70%), linear-gradient(168deg, #141414 0%, #0A0A0A 50%, #050505 100%); }
+.nh { position: relative; isolation: isolate; display: flex; flex-direction: column; min-width: 0; padding: 100px var(--pad) 2rem; }
+/* film grain, so the flat colour reads like printed paper */
+.nh::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .1; mix-blend-mode: soft-light; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-.lp-panel { position: relative; min-width: 0; height: 46svh; overflow: hidden; }
-.lp-panel img { object-fit: cover; }
-/* a sheet of gold that uncovers the photograph, and a fine frame drawn inside it */
-.lp-panel::after { content: ""; position: absolute; z-index: 2; inset: 0; background: var(--sand); clip-path: inset(0 0 100% 0); pointer-events: none; }
-.lp-panel::before { content: ""; position: absolute; z-index: 1; inset: 16px; border: 1px solid var(--sand); pointer-events: none; }
-.lp-doc { grid-area: doc; height: auto; aspect-ratio: 4 / 5; }
-.lp-doc img { object-position: 50% 20%; }
-.lp-place { grid-area: place; height: 40svh; }
-.lp-place img { object-position: 50% 50%; }
+.nh-copy { position: relative; z-index: 4; }
+.nh-copy h1 { margin: 1.1rem 0 0; max-width: none; color: var(--text); font: 600 clamp(2.7rem, 12vw, 4.6rem)/1.06 var(--font-serif); letter-spacing: -.03em; }
+.nh-line { display: block; white-space: nowrap; padding-bottom: .04em; }
+.nh-line:nth-of-type(3) { font-style: italic; font-weight: 500; color: var(--sand); }
+.nh-lead { max-width: 34ch; margin: 1rem 0 0; font-size: 1rem; line-height: 1.65; color: var(--muted); }
+.nh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.6rem; }
+.nh-cta { display: inline-flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding: .35rem .4rem .35rem 1.6rem; border-radius: 99px; background: var(--sand); color: #100E0A; font-weight: 700; font-size: .92rem; text-decoration: none; box-shadow: 0 18px 34px -14px rgba(201,164,92,.45), inset 0 -2px 0 rgba(0,0,0,.18); transition: translate 220ms var(--ease-out), box-shadow 220ms var(--ease-out); }
+.nh-cta i { display: grid; place-items: center; width: 2.7rem; aspect-ratio: 1; border-radius: 50%; background: #100E0A; color: var(--sand); font-style: normal; }
+.nh-cta:hover { translate: 0 -2px; box-shadow: 0 24px 40px -14px rgba(201,164,92,.55), inset 0 -2px 0 rgba(0,0,0,.18); }
+.nh-call { color: var(--text); font-weight: 600; font-size: .9rem; text-underline-offset: .35em; }
 
-.lp-figures { list-style: none; display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0 var(--pad); border-block: 1px solid var(--line-strong); }
+.nh-art { position: relative; z-index: 2; width: min(100%, 34rem); height: min(105vw, 30rem); margin: 0 auto .5rem; }
+.nh-disc { position: absolute; left: 50%; top: 48%; height: 82%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #4A3B1D, #221B0E 55%, #100D08); box-shadow: 0 40px 80px -20px #000, inset 0 2px 1px rgba(240,220,168,.35); }
+.nh-disc::after { content: ""; position: absolute; inset: -9%; border: 1px solid rgba(201,164,92,.32); border-radius: 50%; }
+.nh-shadow { position: absolute; left: 50%; bottom: 0; width: 54%; height: 9%; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.85), transparent); filter: blur(6px); }
+.nh-molar { position: absolute; z-index: 2; left: 50%; top: 6%; height: 86%; aspect-ratio: 639 / 931; translate: -50% 0; rotate: 11deg; filter: drop-shadow(-26px 30px 26px rgba(0,0,0,.7)) drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
+.nh-molar img { display: block; width: 100%; height: 100%; filter: sepia(.14) brightness(.98) contrast(1.12); }
+/* warm gold light reflected onto the porcelain's edges */
+.nh-bounce { position: absolute; inset: 0; mix-blend-mode: multiply; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; background: linear-gradient(100deg, rgba(201,164,92,.55), transparent 36%, transparent 78%, rgba(226,194,122,.6)), linear-gradient(0deg, rgba(150,115,50,.5), transparent 42%); }
+.nh-floss { z-index: 3; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 80%, transparent); position: absolute; left: -12%; top: 0; width: 124%; height: 100%; overflow: visible; fill: none; pointer-events: none; filter: drop-shadow(0 12px 5px rgba(0,0,0,.6)); }
+.nh-floss path { stroke: #F0DCA8; stroke-width: 4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.nh-floss .twist { stroke: #9A7B3C; stroke-width: 1.6; stroke-dasharray: 3 6; }
+
+.nh-points { position: relative; z-index: 4; list-style: none; margin: 2rem 0 0; padding: 0; display: grid; }
+.nh-points li { display: flex; align-items: center; gap: .9rem; padding: .9rem 0; border-top: 1px solid var(--line-strong); font-size: .8rem; color: var(--muted); }
+.nh-points svg { flex: none; width: 2.6rem; height: 2.6rem; padding: .6rem; border: 1px solid rgba(201,164,92,.5); border-radius: 50%; fill: none; stroke: var(--sand); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.nh-points b { display: block; font-size: .92rem; color: var(--text); }
+
+.lp-figures { list-style: none; display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0 var(--pad); border-block: 1px solid var(--line-strong); color: var(--text); }
 .lp-figures li { display: flex; align-items: center; gap: .9rem; padding: 1.1rem 0; }
 .lp-figures li:nth-child(even) { padding-left: 1rem; }
-.lp-figures b { font: 500 clamp(2.4rem, 1.8rem + 2vw, 3.6rem)/1 var(--font-serif); color: var(--text); font-variant-numeric: tabular-nums; }
+.lp-figures b { font: 500 clamp(2.4rem, 1.8rem + 2vw, 3.6rem)/1 var(--font-serif); font-variant-numeric: tabular-nums; }
 .lp-figures sup { font-size: .5em; color: var(--sand); }
-.lp-figures li > span { max-width: 13ch; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--muted); }
+.lp-figures li > span { max-width: 13ch; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.5; color: var(--muted); }
 
 @media (min-width: 960px) {
-  /* the shorter of the two: the screen, or what the words need */
-  .lp { height: max(100svh, 44rem); }
-  /* the left column takes the photograph's own shape below the menu, so it is shown zoomed right out */
-  .lp-main { grid-template-columns: min(34vw, calc((100svh - 176px) * .8)) minmax(0, 1fr) 24vw; grid-template-areas: "doc title place"; grid-template-rows: minmax(0, 1fr); padding-top: 0; }
-  .lp-doc { aspect-ratio: auto; margin-top: 86px; }
-  .lp-place { height: auto; }
-  .lp-title { padding: 96px 1.5rem 1.25rem; }
-  .lp-promise { font-size: clamp(2.8rem, min(5.3vw, 11vh), 7.4rem); }
-  .lp-arc { margin-top: clamp(.5rem, 1.6vh, 1.1rem); }
-  .lp-lead { margin-top: clamp(.6rem, 2vh, 1.4rem); font-size: clamp(1.05rem, min(1.3vw, 2.4vh), 1.45rem); }
-  .lp-actions { margin-top: clamp(.9rem, 2.6vh, 1.8rem); }
-  .lp-panel { height: auto; min-height: 0; }
+  .lp { height: max(100svh, 42rem); }
+  .nh { display: block; padding-block: 0; }
+  .nh-copy { position: absolute; left: var(--pad); top: 50%; translate: 0 calc(-50% + 36px); }
+  .nh-copy h1 { font-size: min(5.3vw, 10.5svh, 6rem); }
+  .nh-lead { margin-top: min(1rem, 2svh); }
+  .nh-art { position: absolute; left: 62%; top: 104px; bottom: 14px; width: min(40vw, 80svh); height: auto; margin: 0; translate: -50% 0; }
+  .nh-points { position: absolute; right: var(--pad); top: 50%; width: 15.5rem; margin: 0; translate: 0 calc(-50% + 36px); }
+  .nh-points li:first-child { border-top: 0; }
   .lp-figures { grid-template-columns: repeat(4, 1fr); }
-  .lp-figures li { justify-content: center; border-left: 1px solid var(--line); padding: 1rem 1rem; }
+  .lp-figures li { justify-content: center; border-left: 1px solid var(--line); padding: .85rem 1rem; }
   .lp-figures li:first-child { border-left: 0; }
 }
-
-@media (min-width: 960px) and (max-height: 760px) {
-  .lp { height: max(100svh, 38rem); }
-  .lp-title { padding-top: 82px; padding-bottom: .75rem; }
-  .lp-arc { height: 1rem; }
-  .lp-lead { font-size: 1rem; line-height: 1.5; }
-  .lp-actions .btn { min-height: 2.6rem; padding-block: .5rem; }
-  .lp-figures li { padding-block: .55rem; }
-  .lp-figures b { font-size: 2rem; }
+@media (min-width: 960px) and (max-width: 1199px) {
+  .nh-art { left: 68%; }
+  .nh-points { display: none; }
 }
 
-/* the reveal under the lifting logo: the side panels open from opposite ends, the promise rises line by line,
-   the smile is drawn and the two things the clinic does are marked */
+/* on phones the word comes first, then the molar, then the words and buttons */
+@media (max-width: 959px) {
+  .nh-copy { display: contents; }
+  .nh-copy .eyebrow, .nh-copy h1, .nh-lead, .nh-actions { position: relative; z-index: 4; }
+  .nh-copy .eyebrow { align-self: flex-start; }
+  .nh-art { order: 1; height: min(86vw, 28rem); margin-top: .75rem; }
+  .nh-lead { order: 2; }
+  .nh-actions { order: 3; }
+  .nh-points { order: 4; }
+}
+
+/* the reveal under the lifting logo: the word rises, the floss draws through, the rest follows. Nothing floats. */
 .lp { --d: 2.45s; }
 main:has(.opened) .lp { --d: 0s; }
 @media (prefers-reduced-motion: no-preference) {
-  /* starts as the title card clears, so it is seen; the photographs themselves stay still */
-  .js .lp-panel { --t: calc(var(--d) + .5s); }
-  .js .lp-place { --t: calc(var(--d) + .8s); }
-  .js .lp-panel::after { animation: lp-sheet 1.5s cubic-bezier(.77, 0, .18, 1) var(--t) both; }
-  .js .lp-panel img { animation: lp-show 1.5s linear var(--t) both; }
-  .js .lp-panel::before { animation: lp-frame 1.6s cubic-bezier(.77, 0, .18, 1) calc(var(--t) + 1.3s) both; }
-  .js .lp-say:nth-of-type(3) > span { padding-right: .08em; background: linear-gradient(100deg, var(--sand) 42%, #FFF3D1 50%, var(--sand) 58%) 100% 0 / 280% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: lp-rise 1s cubic-bezier(.2, .9, .2, 1) calc(var(--d) + .51s) both, lp-shine 5s ease-in-out calc(var(--d) + 2.4s) infinite; }
-  .js .lp-say:not(:nth-of-type(3)) > span { animation: lp-rise 1s cubic-bezier(.2, .9, .2, 1) calc(var(--d) + .15s + var(--n) * .18s) both; }
-  .js .lp-arc path { stroke-dasharray: 1; animation: lp-draw 1s var(--ease-in-out) calc(var(--d) + .9s) both; }
-  .js .lp-lead { animation: lp-up .9s var(--ease-out) calc(var(--d) + .8s) both; }
-  .js .lp-lead em { animation: lp-mark .8s cubic-bezier(.77, 0, .18, 1) calc(var(--d) + 1.4s + var(--n) * .4s) both; }
-  .js .lp-actions { animation: lp-up .9s var(--ease-out) calc(var(--d) + 1.1s) both; }
+  .js .nh-copy .eyebrow { animation: lp-up .9s var(--ease-out) calc(var(--d) + .1s) both; }
+  .js .nh-line { animation: lp-up .9s var(--ease-out) calc(var(--d) + .25s) both; }
+  .js .nh-line:nth-of-type(2) { animation-delay: calc(var(--d) + .4s); }
+  .js .nh-line:nth-of-type(3) { animation-delay: calc(var(--d) + .55s); }
+  .js .nh-lead, .js .nh-actions { animation: lp-up .9s var(--ease-out) calc(var(--d) + .75s) both; }
+  .js .nh-points li { animation: lp-up .8s var(--ease-out) calc(var(--d) + 1s) both; }
+  .js .nh-points li:nth-child(2) { animation-delay: calc(var(--d) + 1.15s); }
+  .js .nh-points li:nth-child(3) { animation-delay: calc(var(--d) + 1.3s); }
+  .js .nh-art { animation: lp-up 1.1s var(--ease-out) calc(var(--d) + .3s) backwards; }
+  .js .nh-floss { animation: nh-run 1.4s var(--ease-in-out) calc(var(--d) + 1.1s) both; }
 }
+@keyframes nh-run { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
 @keyframes lp-sheet { 0% { clip-path: inset(100% 0 0 0); } 50% { clip-path: inset(0); } 100% { clip-path: inset(0 0 100% 0); } }
 @keyframes lp-show { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
-@keyframes lp-frame { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }
-@keyframes lp-shine { 0% { background-position: 100% 0; } 40%, 100% { background-position: 0 0; } }
-@keyframes lp-rise { from { transform: translateY(115%); } to { transform: none; } }
-@keyframes lp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes lp-mark { from { background-size: 0 .42em; } to { background-size: 100% .42em; } }
 @keyframes lp-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 /* ---------- The opening: letters slide into place, then the whole logo lifts to show the page underneath ---------- */
