@@ -13,7 +13,7 @@ export function Footer() {
       <div className="wrap">
         <div className="foot-grid">
           <div>
-            <Brand />
+            <Brand full />
             <p style={{ marginTop: ".7rem", color: "var(--muted)", maxWidth: "32ch", fontSize: ".88rem" }}>
               30+ years of advanced dentistry in Bengaluru.
             </p>

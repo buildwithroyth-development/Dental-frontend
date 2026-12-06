@@ -41,9 +41,6 @@
 .about { --tone: var(--bg) !important; background: var(--bg) !important; }
 
 /* logo mark and QR codes */
-.brand-mark rect { fill: var(--sand); }
-.brand-mark path:first-of-type { fill: #0A0A0A; }
-.brand-mark path:last-of-type { fill: #FFF8E8; }
 .qr img { background: #fff; padding: .4rem; }
 .rv-src { color: var(--muted); }
 .visit-card .btn-ghost { background: var(--surface); color: var(--text); }

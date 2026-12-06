@@ -1,0 +1,33 @@
+/* contact buttons stacked down the right edge, bottom corner, on every screen size */
+.fab { position: fixed; z-index: 46; right: max(.75rem, env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
+.fab a, .fab button { position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; color: #FFFBF2 !important; text-decoration: none; background: var(--espresso); border: 1.5px solid rgba(201,164,92,.7); box-shadow: 0 10px 24px -8px rgba(0,0,0,.65); transition: scale 150ms, background-color 200ms; }
+.fab a:active, .fab button:active { scale: .94; }
+.fab a:focus-visible, .fab button:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+.fab svg { width: 1.45rem; height: 1.45rem; }
+.fab button { cursor: pointer; padding: 0; font: inherit; }
+.fab-call svg { color: var(--sand); }
+.fab-book { background: var(--sand) !important; color: var(--espresso) !important; border-color: var(--sand) !important; }
+.fab-wa { background: #25d366 !important; border-color: #25d366 !important; }
+/* label chip: visually hidden on phones, slides out on hover / focus on larger screens */
+.fab span { position: absolute; right: calc(100% + .6rem); top: 50%; translate: 8px -50%; padding: .45rem .8rem; border-radius: 999px; background: var(--espresso); border: 1px solid rgba(201,164,92,.6); color: #FFFBF2; font: 700 .8rem var(--font-text); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 200ms, translate 250ms var(--ease-out); }
+@media (hover: hover) {
+  .fab :is(a, button):hover span, .fab :is(a, button):focus-visible span { opacity: 1; translate: 0 -50%; }
+  .fab :is(a, button):hover { scale: 1.06; }
+}
+/* on the web: icon and name together */
+@media (min-width: 1060px) {
+  .fab { right: 1.5rem; bottom: 1.5rem; }
+  .fab a, .fab button { width: auto; height: 3.25rem; padding: 0 1.4rem 0 1.1rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .65rem; }
+  .fab span { position: static; translate: none; padding: 0; background: none; border: 0; opacity: 1; font-size: .9rem; letter-spacing: .02em; }
+  .fab-book span { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+}
+/* the clinic-picker bar is replaced by these buttons */
+.float-cta, .qb-sheet { display: none !important; }
+.fab-sheet { position: fixed; inset: auto max(.75rem, env(safe-area-inset-right)) calc(1rem + 3 * 3.25rem + 1.2rem + env(safe-area-inset-bottom)) auto; margin: 0; width: min(18rem, calc(100vw - 1.5rem)); padding: .75rem; background: var(--surface); color: var(--text); border: 1px solid var(--sand); border-radius: 20px; box-shadow: var(--shadow); }
+.fab-sheet:popover-open { display: grid; gap: .4rem; }
+.fab-sheet::backdrop { background: rgba(0,0,0,.55); }
+.fab-sheet p { margin: 0 0 .2rem; padding: 0 .4rem; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.fab-sheet a { display: grid; gap: .1rem; padding: .8rem 1rem; border-radius: 14px; border: 1px solid var(--line-strong); color: var(--text); text-decoration: none; }
+.fab-sheet a:hover { border-color: var(--sand); }
+.fab-sheet small { color: var(--muted); font-size: .85rem; }
+@media (min-width: 1060px) { .fab-sheet { right: 1.5rem; bottom: calc(1.5rem + 3 * 3.25rem + 1.2rem); } }

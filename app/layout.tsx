@@ -3,6 +3,8 @@ import { PremiumDefs } from "@/components/shared/PremiumDefs";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { FloatingContact } from "@/components/site/FloatingContact";
 /* order matters: later sheets refine earlier ones */
 import "./styles/base.css";
 import "./styles/sections.css";
@@ -20,13 +22,15 @@ import "./styles/about.css";
 import "./styles/technology.css";
 import "./styles/fx.css";
 import "./styles/wow.css";
-import "./styles/brand.css";
+import "./styles/brand.css";
+
 import "./styles/tight.css";
 import "./styles/black.css";
 import "./styles/cinema.css";
 import "./styles/clinics.css";
 import "./styles/landing.css";
 import "./styles/scenes.css";
+import "./styles/fab.css";
 import { siteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -71,6 +75,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <FloatingContact />
+        <SmoothScroll />
       </body>
     </html>
   );

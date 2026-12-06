@@ -13,10 +13,11 @@ export function createMouth({ stage, names, onPick }) {
   canvas.setAttribute("aria-label", "A 3D illustration of the mouth showing the chosen treatment. The same information is in the list.");
   stage.prepend(canvas);
   var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   var scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 0.1, 60);
 
   renderer.outputEncoding = T.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.97;
   function col(hex) { return new T.Color(hex).convertSRGBToLinear(); }
   (function () {
@@ -33,6 +34,8 @@ export function createMouth({ stage, names, onPick }) {
   })();
   scene.add(new T.HemisphereLight(col(0xfff4ea), col(0x4a3430), 0.35));
   var key = new T.DirectionalLight(col(0xfff1e2), 1.15); key.position.set(3, 4, 6); scene.add(key);
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 4;
+  var sc = key.shadow.camera; sc.left = -4; sc.right = 4; sc.top = 4; sc.bottom = -4; sc.near = 1; sc.far = 16;
   var fill = new T.DirectionalLight(col(0xffe6d8), 0.35); fill.position.set(-5, -1, 3); scene.add(fill);
   var rim = new T.DirectionalLight(col(0xd8e6ee), 0.7); rim.position.set(2, 2, -5); scene.add(rim);
 
@@ -45,7 +48,8 @@ export function createMouth({ stage, names, onPick }) {
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   var ridges = grain(function (g) {
     for (var i = 0; i < 420; i++) { var v = rnd() < 0.5 ? 255 : 0; g.fillStyle = "rgba(" + v + "," + v + "," + v + "," + (0.03 + rnd() * 0.12) + ")"; g.fillRect(rnd() * 512, rnd() * 300 - 40, 1 + rnd() * 3, 120 + rnd() * 380); }
-    for (var j = 0; j < 22; j++) { g.fillStyle = "rgba(255,255,255,0.05)"; g.fillRect(0, rnd() * 512, 512, 1 + rnd() * 2); }
+    for (var j = 0; j < 90; j++) { var vv = rnd() < 0.5 ? 255 : 0; g.fillStyle = "rgba(" + vv + "," + vv + "," + vv + "," + (0.04 + rnd() * 0.07) + ")"; g.fillRect(0, rnd() * 512, 512, 1 + rnd() * 1.5); }
+    for (var m = 0; m < 160; m++) { g.fillStyle = "rgba(255,255,255,0.05)"; g.fillRect(rnd() * 512, rnd() * 512, 2 + rnd() * 6, 1); }
   });
   var stipple = grain(function (g) {
     for (var i = 0; i < 2600; i++) {
@@ -83,6 +87,7 @@ export function createMouth({ stage, names, onPick }) {
   /* the biting edge sits at the same height whatever the length of the crown */
   function toothGeometry(i, w, h) {
     var type = types[i], d = depthOf(i);
+    var rnd2 = rnd(), shade = col(rnd() < 0.5 ? 0xf1e4c8 : 0xefe6d4);
     var g = new T.SphereGeometry(1, 56, 44), p = g.attributes.position, colours = [];
     var pow = function (v, e) { return Math.sign(v) * Math.pow(Math.abs(v), e); };
     var front = type === "incisor" || type === "canine";
@@ -90,7 +95,7 @@ export function createMouth({ stage, names, onPick }) {
       var x = pow(p.getX(k), front ? 0.58 : 0.64), y = pow(p.getY(k), front ? 0.5 : 0.62), z = pow(p.getZ(k), 0.72);
       var neck = Math.max(0, -y), bite = Math.max(0, y), up = y;
       var tx = 1 - 0.36 * Math.pow(neck, 1.7), tz = 1 - 0.2 * neck * neck;
-      if (type === "incisor") { tz *= 1 - 0.74 * Math.pow(bite, 2); tx *= 1 - 0.05 * Math.pow(bite, 8); }
+      if (type === "incisor") { y -= 0.018 * Math.pow(bite, 4) * (0.5 + 0.5 * Math.cos(x * 15)); tz *= 1 - 0.74 * Math.pow(bite, 2); tx *= 1 - 0.05 * Math.pow(bite, 8); }
       if (type === "canine") { tz *= 1 - 0.52 * bite * bite; y += 0.1 * Math.pow(bite, 3) * Math.max(0, 1 - Math.abs(x) * 1.1) - 0.075 * Math.pow(bite, 3); tx *= 1 - 0.1 * bite * bite; }
       if (type === "molar" || type === "premolar") {
         var cusp = Math.cos(x * 3.4) * Math.cos(z * 3.4);
@@ -103,6 +108,12 @@ export function createMouth({ stage, names, onPick }) {
       p.setXYZ(k, x * tx * w / 2, y * h / 2 - (h / 2 - 0.38), z * tz * d / 2);
       var c = mix([[-1, 0xbd864c], [-0.55, 0xd9b27e], [-0.05, 0xe8d0a6], [0.5, 0xf0e2c6], [0.82, 0xf4eee0], [1, 0xd2cbc0]], up);
       c.lerp(col(0xdfd6c8), Math.max(0, Math.abs(p.getX(k)) - 0.72) * 1.3 * bite);
+      /* incisal edges of front teeth are thin enamel: cooler, greyer, slightly see-through */
+      if (front) c.lerp(col(0xc9d3da), Math.pow(bite, 5) * 0.55 * (1 - 0.5 * Math.abs(x)));
+      /* contact points and gum line sit in shade; the neck is warmer and more yellow */
+      c.multiplyScalar(1 - 0.3 * Math.pow(Math.abs(x), 3.2) * (0.5 + 0.5 * Math.max(0, 1 - Math.abs(y - 0.1))) - 0.18 * Math.pow(neck, 2));
+      if (type === "molar" || type === "premolar") c.multiplyScalar(1 - 0.32 * Math.pow(bite, 6) * Math.max(0, 0.15 - Math.cos(x * 3.4) * Math.cos(z * 3.4)) * 2.2);
+      c.lerp(shade, 0.5).multiplyScalar(0.97 + 0.06 * rnd2);
       var turn = Math.atan2(p.getZ(k), p.getX(k));
       c.multiplyScalar(1 + (0.028 * Math.sin(turn * 31 + i) + 0.022 * Math.sin(turn * 17 + 2 * i) + 0.015 * Math.sin(turn * 53)) * (0.4 + bite) - 0.015);
       colours.push(c.r, c.g, c.b);
@@ -117,16 +128,17 @@ export function createMouth({ stage, names, onPick }) {
     [-1, 1].forEach(function (side) {
       slots.forEach(function (at, i) {
         var type = types[i], scale = up ? 1 : 0.9;
-        var mat = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.3, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.13, bumpMap: ridges, bumpScale: 0.011, emissive: col(0x9c8466), emissiveIntensity: 0, envMapIntensity: 0.75, transparent: true });
+        var mat = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.26, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.09, bumpMap: ridges, bumpScale: 0.016, sheen: col(0xffe9d2), emissive: col(0x9c8466), emissiveIntensity: 0, envMapIntensity: 0.85, transparent: true });
         var mesh = new T.Mesh(toothGeometry(i, widths[i] * scale * 1.025, heights[i] * scale), mat);
         var ang = side * at, pos = arch(ang);
         var holder = new T.Group();
         holder.position.set(pos.x * (up ? 1 : 0.95), up ? 0.4 : -0.4, pos.z * (up ? 1 : 0.95) - (up ? 0 : 0.05));
-        holder.rotation.y = Math.atan2(pos.x / 4.2, (pos.z + 1.05) / 6);
+        holder.rotation.y = Math.atan2(pos.x / 4.2, (pos.z + 1.05) / 6) + (rnd() - 0.5) * (type === "incisor" ? 0.07 : 0.03);
+        holder.position.z += (rnd() - 0.5) * 0.025; holder.rotation.z = (rnd() - 0.5) * 0.04;
         var flip = new T.Group(); if (up) flip.rotation.x = Math.PI;
         flip.add(mesh); holder.add(flip); group.add(holder);
         var t = { mesh: mesh, mat: mat, flip: flip, holder: holder, up: up, side: side, i: i, ang: ang, front: i < 3, lift: 0, glow: 0, op: 1 };
-        mesh.userData.tooth = t; teeth.push(t);
+        mesh.userData.tooth = t; mesh.castShadow = mesh.receiveShadow = true; teeth.push(t);
       });
     });
   }
@@ -196,10 +208,21 @@ export function createMouth({ stage, names, onPick }) {
   var gums = [];
   function makeGum(group, up) {
     var mat = new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, metalness: 0, clearcoat: 0.85, clearcoatRoughness: 0.2, bumpMap: stipple, bumpScale: 0.016, emissive: col(0xd9877d), emissiveIntensity: 0, envMapIntensity: 0.55, transparent: true });
-    var mesh = new T.Mesh(gumGeometry(up), mat); mesh.userData.gum = true; group.add(mesh);
+    var mesh = new T.Mesh(gumGeometry(up), mat); mesh.userData.gum = true; mesh.castShadow = mesh.receiveShadow = true; group.add(mesh);
     gums.push({ mat: mat, up: up });
   }
   makeGum(upper, true); makeGum(lower, false);
+
+  /* inside the mouth: a palate and a dark throat, so the teeth sit in a mouth rather than in empty space */
+  var wet = stipple.clone(); wet.needsUpdate = true; wet.repeat.set(6, 6);
+  function soft(geo, hex, rough) {
+    var m = new T.MeshPhysicalMaterial({ color: col(hex), roughness: rough, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.28, bumpMap: wet, bumpScale: 0.03, emissive: col(0xd9877d), emissiveIntensity: 0, envMapIntensity: 0.5, transparent: true });
+    var mesh = new T.Mesh(geo, m); mesh.castShadow = mesh.receiveShadow = true; return { mesh: mesh, mat: m };
+  }
+  var palate = soft(new T.SphereGeometry(1, 48, 32), 0xc5686a, 0.5);
+  palate.mesh.scale.set(1.3, 0.24, 1.2); palate.mesh.position.set(0, 0.62, -0.15); upper.add(palate.mesh); gums.push({ mat: palate.mat, up: true });
+  var cavity = new T.Mesh(new T.SphereGeometry(2.0, 40, 24, Math.PI, Math.PI, 0.18 * Math.PI, 0.64 * Math.PI), new T.MeshStandardMaterial({ color: col(0x3a1216), roughness: 0.9, side: T.BackSide }));
+  cavity.position.set(0, 0, -0.35); cavity.scale.set(0.88, 0.5, 1); mouth.add(cavity);
 
   var gold = new T.MeshStandardMaterial({ color: col(0xd2b078), metalness: 0.85, roughness: 0.26 });
   var steel = new T.MeshStandardMaterial({ color: col(0xc3cbd2), metalness: 0.9, roughness: 0.22, envMapIntensity: 1.8 });
@@ -361,6 +384,7 @@ export function createMouth({ stage, names, onPick }) {
     braces.forEach(function (b) { b.visible = now.braces > 0.03; });
     if (now.braces > 0.03) braces.forEach(function (b) { if (b.geometry.type === "BoxGeometry") b.scale.setScalar(now.braces); });
     bridge.visible = now.bridge > 0.05; bridge.position.y = 0.2 * (1 - now.bridge) - 0.04;
+    cavity.visible = now.bone < 0.05;
     bone.opacity = now.bone; joint.opacity = now.joint; bones.forEach(function (b) { b.visible = now.bone > 0.02; }); joints.forEach(function (j) { j.visible = now.joint > 0.02; j.scale.setScalar(1 + (reduce ? 0 : 0.12 * Math.sin(clock * 3.2))); });
 
     var breathe = reduce ? 0 : id === "dentofacial-care" || id === "tmj-facial-pain" ? 0.09 * (0.5 + 0.5 * Math.sin(clock * 1.6)) : 0.012 * Math.sin(clock * 1.1);
@@ -388,6 +412,7 @@ export function createMouth({ stage, names, onPick }) {
   function dispose() {
     cancelAnimationFrame(raf); raf = -1;
     seen.disconnect(); sized.disconnect();
+    wet.dispose();
     scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
     ridges.dispose(); stipple.dispose(); scene.environment.dispose();
     renderer.dispose(); renderer.forceContextLoss(); canvas.remove();

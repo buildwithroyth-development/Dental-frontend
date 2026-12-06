@@ -47,8 +47,8 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
       if (!li) return;
       const rect = li.getBoundingClientRect();
       const clear = wide() ? 110 : readingLine() - 60;
-      /* the one-screen list only moves when the chosen name is out of sight */
-      if (!full && rect.top >= clear - 40 && rect.bottom <= innerHeight - 80) return;
+      /* the one-screen list only moves when the chosen name is out of sight; a name you can see (or just clicked) never makes the page jump */
+      if (!full && rect.bottom > 0 && rect.top < innerHeight) return;
       const by = full ? rect.top - readingLine() + 60 : rect.top - clear;
       if (Math.abs(by) < 4) return;
       clearTimeout(travelling.current);
