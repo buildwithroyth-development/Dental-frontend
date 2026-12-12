@@ -44,6 +44,11 @@ const slotLabel = (time: string) => {
   return `${h % 12 || 12}:${time.slice(3, 5)} ${h < 12 ? "AM" : "PM"}`;
 };
 
+const whenLabel = (date: string, time: string) =>
+  date && time
+    ? `${new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}, ${slotLabel(time)}`
+    : "";
+
 function whatsappLink(data: FormData, base: string) {
   const value = (name: string) => String(data.get(name) ?? "").trim();
   const chosen = (list: [string, string][], name: string) => list.find(([v]) => v === value(name))?.[1] ?? "";
@@ -75,7 +80,12 @@ const isHandheld = () =>
 
 export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   const [sent, setSent] = useState<{ link: string; to: Contact } | null>(null);
+  /* whether the chosen time was held in the clinic's calendar */
+  const [held, setHeld] = useState<"" | "yes" | "taken">("");
   const to = sent?.to ?? site;
+  /* what the popup says. It stays after the form resets, until the patient closes it. */
+  const [notice, setNotice] = useState<{ link: string; to: Contact; when: string } | null>(null);
+  const popup = useRef<HTMLDialogElement>(null);
   const success = useRef<HTMLDivElement>(null);
   const date = useRef<HTMLInputElement>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -87,17 +97,36 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   const [clinicId, setClinicId] = useState(defaults.clinic ?? "");
   const [times, setTimes] = useState<SlotState>({ status: "idle", slots: [] });
 
+  /* raised to read the calendar again: others book while this page stays open */
+  const [fresh, setFresh] = useState(0);
+  const listed = useRef("");
+
+  useEffect(() => {
+    const again = () => { if (document.visibilityState === "visible") setFresh((n) => n + 1); };
+    window.addEventListener("focus", again);
+    document.addEventListener("visibilitychange", again);
+    return () => {
+      window.removeEventListener("focus", again);
+      document.removeEventListener("visibilitychange", again);
+    };
+  }, []);
+
   /* the free times for the chosen day, read from the clinic's calendar */
   useEffect(() => {
-    if (!day) return;
+    if (!day) {
+      listed.current = "";
+      return;
+    }
     const ctl = new AbortController();
-    setTimes({ status: "loading", slots: [] });
+    /* a refresh of the same day swaps the list quietly, so a time already picked stays picked */
+    if (listed.current !== `${day}|${clinicId}`) setTimes({ status: "loading", slots: [] });
+    listed.current = `${day}|${clinicId}`;
     fetch(`/api/slots?date=${day}&clinic=${encodeURIComponent(clinicId || "egl")}`, { signal: ctl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d: { slots: Slot[]; closed?: boolean }) => setTimes({ status: "ready", slots: d.slots, closed: d.closed }))
       .catch((e) => { if (e?.name !== "AbortError") setTimes({ status: "error", slots: [] }); });
     return () => ctl.abort();
-  }, [day, clinicId]);
+  }, [day, clinicId, fresh]);
 
   /* the date and clinic drive the list of times */
   function track(e: SyntheticEvent<HTMLFormElement>) {
@@ -114,6 +143,33 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   useEffect(() => {
     if (sent) success.current?.focus();
   }, [sent]);
+
+  /* declared after the focus above, so the popup takes it and hands it back on closing */
+  useEffect(() => {
+    if (notice) popup.current?.showModal();
+  }, [notice]);
+
+  /* coming back from WhatsApp (another tab or the app) finds a fresh form. If WhatsApp never
+     opened, the page never left view, so the message with the manual link stays. */
+  useEffect(() => {
+    if (!sent) return;
+    let left = false;
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") left = true;
+      else if (left) setSent(null);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [sent]);
+
+  /* every field back to how the page first showed it */
+  function clear(form: HTMLFormElement) {
+    form.reset();
+    setErrors({});
+    setDay("");
+    setClinicId(defaults.clinic ?? "");
+    setPicked(undefined);
+  }
 
   const field = (form: HTMLFormElement, name: CheckedField) =>
     form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
@@ -159,6 +215,33 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   const errorFor = (name: CheckedField) =>
     errors[name] ? <p className="error" id={`f-${name}-error`} role="alert">{errors[name]}</p> : null;
 
+  /* Not awaited: WhatsApp has to open straight from the press, and keepalive lets the request
+     finish even if the page is left. */
+  function hold(data: FormData) {
+    setHeld("");
+    if (!data.get("date") || !data.get("time")) return;
+    const value = (name: string) => String(data.get(name) ?? "").trim();
+    fetch("/api/book", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        date: value("date"),
+        time: value("time"),
+        clinic: value("clinic"),
+        name: value("name"),
+        phone: fullNumber(value("phone"), byId(value("country"))),
+        treatment: treatmentChoices.find(([v]) => v === value("treatment"))?.[1] ?? "",
+        message: value("message"),
+      }),
+    })
+      .then((r) => {
+        setHeld(r.ok ? "yes" : r.status === 409 ? "taken" : "");
+        setFresh((n) => n + 1);
+      })
+      .catch(() => {});
+  }
+
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -173,6 +256,9 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
     const to: Contact = clinics.find((c) => c.id === data.get("clinic")) ?? site;
     const link = whatsappLink(data, testNumber ? `https://wa.me/${testNumber}` : to.whatsapp);
     setSent({ link, to });
+    setNotice({ link, to, when: whenLabel(String(data.get("date") ?? ""), String(data.get("time") ?? "")) });
+    hold(data);
+    clear(form);
     /* A phone hands the link to the WhatsApp app when it opens in this tab; in a new tab it often
        stays in the browser or is blocked. Computers keep the site open and use a new tab. */
     if (isHandheld()) window.location.assign(link);
@@ -263,7 +349,28 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
           <a className="link" href={sent?.link ?? to.whatsapp} target="_blank" rel="noopener noreferrer">open it here</a> or call{" "}
           <a className="link" href={to.phoneHref}>{to.phone}</a>.
         </p>
+        {held === "yes" && <p className="muted">Your time is held until we confirm it by phone.</p>}
+        {held === "taken" && <p className="muted">That time has just been taken. We will call you to agree another one.</p>}
+        <button type="button" className="btn btn-ghost" onClick={() => setSent(null)}>Book another appointment</button>
       </div>
+      <dialog className="sheet notice" ref={popup} aria-labelledby="notice-title">
+        {notice && (
+          <div className="sheet-inner">
+            <h2 id="notice-title">{held === "taken" ? "That time was just taken" : "Your appointment is pending"}</h2>
+            <p>
+              {held === "yes" ? <><b>{notice.when}</b> is held for you. It is confirmed once our team calls you.</>
+                : held === "taken" ? "Our team will call you to agree another time."
+                : "It is confirmed once our team calls you."}
+            </p>
+            <p>
+              Please press send in WhatsApp. If it did not open,{" "}
+              <a className="link" href={notice.link} target="_blank" rel="noopener noreferrer">open it here</a> or call{" "}
+              <a className="link" href={notice.to.phoneHref}>{notice.to.phone}</a>.
+            </p>
+            <button type="button" className="btn" onClick={() => popup.current?.close()}>Okay</button>
+          </div>
+        )}
+      </dialog>
     </form>
   );
 }

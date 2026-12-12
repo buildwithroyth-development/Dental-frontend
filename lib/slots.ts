@@ -1,11 +1,11 @@
-/* Appointment slots for one day. Server only.
+/* Appointment slots for one day, and pending bookings. Server only.
    Free/busy is read from the clinic's Google Calendar with a service account, so only
    "busy or free" ever leaves Google: no patient names or event details are fetched.
    With no credentials set, every slot inside opening hours is offered. */
 import { createSign } from "node:crypto";
 
 /* PLACEHOLDER hours (Monday to Saturday): confirm with the clinic. */
-export const hours = { open: "09:30", close: "19:00", slotMinutes: 30, closedDays: [0] as number[] };
+export const hours = { open: "09:30", close: "19:00", lunch: ["13:00", "14:00"], slotMinutes: 30, closedDays: [0] as number[] };
 
 /* India has no daylight saving, so the offset is fixed */
 const OFFSET = "+05:30";
@@ -39,7 +39,7 @@ async function accessToken(): Promise<string | null> {
   const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
     iss: email,
-    scope: "https://www.googleapis.com/auth/calendar.freebusy",
+    scope: "https://www.googleapis.com/auth/calendar.freebusy https://www.googleapis.com/auth/calendar.events",
     aud: "https://oauth2.googleapis.com/token",
     iat: now,
     exp: now + 3600,
@@ -71,8 +71,13 @@ async function busyPeriods(date: string, id: string): Promise<[number, number][]
     cache: "no-store",
   });
   if (!res.ok) throw new Error(`Google free/busy request failed (${res.status})`);
-  const json = (await res.json()) as { calendars?: Record<string, { busy?: { start: string; end: string }[] }> };
-  return (json.calendars?.[id]?.busy ?? []).map((b) => [Date.parse(b.start), Date.parse(b.end)]);
+  const json = (await res.json()) as { calendars?: Record<string, { busy?: { start: string; end: string }[]; errors?: { reason: string }[] }> };
+  const calendar = json.calendars?.[id];
+  /* a wrong ID or an unshared calendar still answers 200, with the problem listed here */
+  if (!calendar || calendar.errors?.length) {
+    throw new Error(`Google could not read the calendar ${id}: ${calendar?.errors?.map((e) => e.reason).join(", ") ?? "no answer"}`);
+  }
+  return (calendar.busy ?? []).map((b) => [Date.parse(b.start), Date.parse(b.end)]);
 }
 
 export async function slotsFor(date: string, clinic: string): Promise<SlotsResult> {
@@ -90,10 +95,51 @@ export async function slotsFor(date: string, clinic: string): Promise<SlotsResul
   const earliest = Date.now() + NOTICE_MINUTES * 60_000;
   const slots: Slot[] = [];
   for (let m = toMinutes(hours.open); m + hours.slotMinutes <= toMinutes(hours.close); m += hours.slotMinutes) {
+    if (m < toMinutes(hours.lunch[1]) && m + hours.slotMinutes > toMinutes(hours.lunch[0])) continue;
     const start = at(date, m).getTime();
     const end = start + hours.slotMinutes * 60_000;
     const taken = busy?.some(([a, b]) => start < b && end > a) ?? false;
     slots.push({ time: hhmm(m), label: label(m), free: start >= earliest && !taken });
   }
   return { slots, source: busy ? "calendar" : "hours" };
+}
+
+export type Booking = { date: string; time: string; clinic: string; name: string; phone: string; treatment: string; message: string };
+export type BookingResult = { ok: true; id: string } | { ok: false; reason: "taken" | "unavailable" };
+
+/** Holds the slot with a tentative "Pending" event, for staff to confirm by phone or delete.
+    Needs the calendar shared with the service account as "Make changes to events". */
+export async function addPending(booking: Booking): Promise<BookingResult> {
+  const id = calendarId(booking.clinic);
+  const bearer = await accessToken();
+  if (!bearer || !id) return { ok: false, reason: "unavailable" };
+
+  /* the list the patient chose from may be old by now */
+  const { slots, source } = await slotsFor(booking.date, booking.clinic);
+  if (source !== "calendar") return { ok: false, reason: "unavailable" };
+  if (!slots.some((slot) => slot.time === booking.time && slot.free)) return { ok: false, reason: "taken" };
+
+  const start = at(booking.date, toMinutes(booking.time));
+  const res = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(id)}/events`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${bearer}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      summary: `Pending: ${booking.name}, ${booking.phone}`,
+      description: [
+        "Requested on the website. Call to confirm, or delete to free the slot.",
+        booking.treatment && `Treatment: ${booking.treatment}`,
+        booking.clinic && `Clinic: ${booking.clinic}`,
+        booking.message && `Message: ${booking.message}`,
+      ].filter(Boolean).join("\n"),
+      start: { dateTime: start.toISOString(), timeZone: "Asia/Kolkata" },
+      end: { dateTime: new Date(start.getTime() + hours.slotMinutes * 60_000).toISOString(), timeZone: "Asia/Kolkata" },
+      status: "tentative",
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    console.error(`Google did not add the booking (${res.status}): ${await res.text()}`);
+    return { ok: false, reason: "unavailable" };
+  }
+  return { ok: true, id: ((await res.json()) as { id: string }).id };
 }
