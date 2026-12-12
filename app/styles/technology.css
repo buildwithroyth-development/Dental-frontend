@@ -21,3 +21,40 @@
   .cf-item.lead-pic .ph { aspect-ratio: auto; height: calc(100% - 2rem); min-height: 34rem; }
   .cf-item:not(.lead-pic) .ph { aspect-ratio: 1 / 1; }
 }
+
+/* the landing page version: five photographs, all the same size */
+/* clinic cards: full-bleed photo, caption on a soft gradient, gold hairline that draws in */
+.hc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+.hc-grid .cf-item { position: relative; isolation: isolate; min-width: 0; margin: 0; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 22px; background: var(--surface); box-shadow: 0 20px 44px -28px rgba(0,0,0,.85), inset 0 0 0 1px color-mix(in srgb, var(--sand) 22%, transparent); transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out); }
+.hc-grid .cf-item .ph { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; }
+.hc-grid .cf-item .ph::after { content: none; }
+.hc-grid .cf-item .ph > img { transition: transform 480ms var(--ease-out); }
+/* the gradient lives behind the caption so the words stay readable on any photograph */
+.hc-grid .cf-item::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgba(6,6,6,.82) 0%, rgba(6,6,6,.45) 28%, transparent 52%); }
+.hc-grid .cf-item figcaption { position: absolute; inset: auto 0 0 0; display: grid; gap: .15rem; margin: 0; padding: 1.1rem 1.25rem 1.2rem; font: 500 1.15rem/1.2 var(--font-serif); letter-spacing: .01em; color: #FBF6EA; }
+.hc-grid .cf-item figcaption span { font: 600 .72rem/1 var(--font-text); letter-spacing: .22em; color: var(--sand); }
+/* the gold line: drawn on hover, resting as a short stub on touch screens */
+.hc-grid .cf-item figcaption::after { content: ""; display: block; width: 100%; height: 1px; margin-top: .7rem; background: var(--sand); transform: scaleX(.12); transform-origin: left; transition: transform 320ms var(--ease-out); }
+.hc-grid .cf-item:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  .hc-grid .cf-item:hover { transform: translateY(-5px); box-shadow: 0 30px 56px -26px rgba(0,0,0,.9), inset 0 0 0 1px color-mix(in srgb, var(--sand) 55%, transparent); }
+  .hc-grid .cf-item:hover .ph > img { transform: scale(1.05); }
+  .hc-grid .cf-item:hover figcaption::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-grid .cf-item, .hc-grid .cf-item .ph > img, .hc-grid .cf-item figcaption::after { transition: none; }
+  .hc-grid .cf-item:hover, .hc-grid .cf-item:active, .hc-grid .cf-item:hover .ph > img { transform: none; }
+}
+/* phones: a swipeable row of cards */
+@media (max-width: 639px) {
+  .hc-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding: .3rem var(--pad) .6rem; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; }
+  .hc-grid::-webkit-scrollbar { display: none; }
+  .hc-grid .cf-item { flex: 0 0 min(76vw, 18rem); aspect-ratio: 4 / 5; scroll-snap-align: start; }
+}
+@media (min-width: 1000px) { .hc-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+.cf-more { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.cf-more .btn { transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
+.cf-more .btn:active { transform: scale(.97); }
+
+/* the "Inside our clinic" tag hugs its text instead of stretching across the section head */
+.clinic-feature .section-head > .eyebrow { justify-self: start; align-self: start; width: fit-content; max-width: 100%; }

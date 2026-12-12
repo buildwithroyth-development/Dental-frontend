@@ -2,6 +2,7 @@ import { Opener } from "@/components/shared/Opener";
 import { Hero } from "@/components/home/Hero";
 import { Treatments } from "@/components/home/Treatments";
 import { PreWedding } from "@/components/home/PreWedding";
+import { ClinicShowcase } from "@/components/home/ClinicShowcase";
 import { Safety } from "@/components/home/Safety";
 import { Doctors } from "@/components/home/Doctors";
 import { Gallery } from "@/components/home/Gallery";
@@ -22,6 +23,7 @@ export default function Home() {
       <Treatments />
       <PreWedding />
       <Doctors />
+      <ClinicShowcase />
       <Safety />
       <Gallery />
       <Reviews />

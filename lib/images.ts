@@ -37,6 +37,7 @@ import galleryOrtho09 from "@/public/images/gallery/ortho-09.jpg";
 import galleryOrtho10 from "@/public/images/gallery/ortho-10.jpg";
 import galleryOrtho11 from "@/public/images/gallery/ortho-11.jpg";
 import preWedding from "@/public/images/pre-wedding.jpg";
+import clinicWaitingArea from "@/public/images/clinic/waiting-area.jpg";
 import clinicPatientEducation from "@/public/images/clinic/patient-education.jpg";
 import clinicPatientEducationRoom from "@/public/images/clinic/patient-education-room.jpg";
 import techAiXray from "@/public/images/tech/ai-xray.jpg";
@@ -98,6 +99,7 @@ export const images: Record<string, StaticImageData> = {
   "gallery/ortho-10": galleryOrtho10,
   "gallery/ortho-11": galleryOrtho11,
   "pre-wedding": preWedding,
+  "clinic/waiting-area": clinicWaitingArea,
   "clinic/patient-education": clinicPatientEducation,
   "clinic/patient-education-room": clinicPatientEducationRoom,
   "tech/ai-xray": techAiXray,

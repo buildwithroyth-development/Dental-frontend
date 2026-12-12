@@ -40,7 +40,7 @@ export default function TechnologyPage() {
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow" data-reveal="">Inside our clinic</span>
-            <h2 id="cf-h" className="split h2"><SplitWords>A Calm Space Where Care <span className="em">Is Explained.</span></SplitWords></h2>
+            <h2 id="cf-h" className="split h2" data-reveal=""><SplitWords>A Calm Space Where Care <span className="em">Is Explained.</span></SplitWords></h2>
             <p className="lead" data-reveal="">Our patient education areas are where your dentist walks you through your images, scans and treatment options before anything begins.</p>
           </div>
           <div className="cf-grid">
