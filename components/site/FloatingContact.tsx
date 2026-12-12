@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { clinics } from "@/lib/site";
+import { FabAutoHide } from "./FabAutoHide";
 
 const icon = { viewBox: "0 0 24 24", "aria-hidden": true } as const;
 
@@ -10,6 +11,7 @@ const waPath = "M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 13.9
 export function FloatingContact() {
   return (
     <>
+      <FabAutoHide />
       <div className="fab" role="group" aria-label="Contact us">
         <button type="button" className="fab-call" popoverTarget="fab-call" aria-label="Call a clinic">
           <svg {...icon}><path fill="currentColor" d={callPath} /></svg>

@@ -8,12 +8,14 @@ import * as THREE from "three";
  */
 export function createMouth({ stage, names, onPick }) {
   var T = THREE, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* phones and low-core devices get a lighter build of the same model: fewer pixels, a smaller shadow map and coarser teeth */
+  var lite = matchMedia("(max-width: 959px)").matches || (navigator.hardwareConcurrency || 8) <= 4;
   var tip = stage.querySelector(".tip"), canvas = document.createElement("canvas");
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", "A 3D illustration of the mouth showing the chosen treatment. The same information is in the list.");
   stage.prepend(canvas);
   var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2));
   var scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 0.1, 60);
 
   renderer.outputEncoding = T.sRGBEncoding;
@@ -34,7 +36,7 @@ export function createMouth({ stage, names, onPick }) {
   })();
   scene.add(new T.HemisphereLight(col(0xfff4ea), col(0x4a3430), 0.35));
   var key = new T.DirectionalLight(col(0xfff1e2), 1.15); key.position.set(3, 4, 6); scene.add(key);
-  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 4;
+  key.castShadow = true; key.shadow.mapSize.set(lite ? 1024 : 2048, lite ? 1024 : 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025; key.shadow.radius = 4;
   var sc = key.shadow.camera; sc.left = -4; sc.right = 4; sc.top = 4; sc.bottom = -4; sc.near = 1; sc.far = 16;
   var fill = new T.DirectionalLight(col(0xffe6d8), 0.35); fill.position.set(-5, -1, 3); scene.add(fill);
   var rim = new T.DirectionalLight(col(0xd8e6ee), 0.7); rim.position.set(2, 2, -5); scene.add(rim);
@@ -88,7 +90,7 @@ export function createMouth({ stage, names, onPick }) {
   function toothGeometry(i, w, h) {
     var type = types[i], d = depthOf(i);
     var rnd2 = rnd(), shade = col(rnd() < 0.5 ? 0xf1e4c8 : 0xefe6d4);
-    var g = new T.SphereGeometry(1, 56, 44), p = g.attributes.position, colours = [];
+    var g = new T.SphereGeometry(1, lite ? 36 : 56, lite ? 28 : 44), p = g.attributes.position, colours = [];
     var pow = function (v, e) { return Math.sign(v) * Math.pow(Math.abs(v), e); };
     var front = type === "incisor" || type === "canine";
     for (var k = 0; k < p.count; k++) {

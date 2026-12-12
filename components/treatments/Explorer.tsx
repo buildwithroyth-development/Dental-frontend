@@ -66,12 +66,13 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
       setModel(webgl);
     });
     if (!webgl) return () => cancelAnimationFrame(request);
-    let gone = false;
+    let gone = false, idle = 0, idleTimer: ReturnType<typeof setTimeout> | undefined;
     const near = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         near.disconnect();
-        import("./model")
+        /* wait for the browser to be idle, so the page paints and answers a touch before the model is built */
+        const start = () => import("./model")
           .then(({ createMouth }) => {
             if (gone) return;
             mouth.current = createMouth({
@@ -86,6 +87,8 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
             setReady(true);
           })
           .catch(() => setModel(false));
+        if ("requestIdleCallback" in window) idle = requestIdleCallback(start, { timeout: 1500 });
+        else idleTimer = setTimeout(start, 300);
       },
       { rootMargin: "900px 0px" },
     );
@@ -93,6 +96,8 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
     return () => {
       gone = true;
       cancelAnimationFrame(request);
+      if (idle) cancelIdleCallback(idle);
+      clearTimeout(idleTimer);
       near.disconnect();
       mouth.current?.dispose();
       mouth.current = null;

@@ -6,7 +6,8 @@
 .cpin svg { width: 30px; height: 40px; fill: var(--sand); transition: translate 250ms var(--ease-out); }
 .cpin circle { fill: var(--bg); }
 .cpin span { margin-top: .35rem; padding: .35rem .9rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line-strong); font-size: .85rem; font-weight: 600; transition: background-color 200ms ease, color 200ms ease; }
-.cpin:is(:hover, :focus-visible) svg { translate: 0 -6px; }
+.cpin:focus-visible svg { translate: 0 -6px; }
+@media (hover: hover) and (pointer: fine) { .cpin:hover svg { translate: 0 -6px; } }
 
 .cpanels { display: flex; flex-direction: column; gap: 1rem; }
 .cpanel { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid var(--line-strong); background: var(--surface); }
