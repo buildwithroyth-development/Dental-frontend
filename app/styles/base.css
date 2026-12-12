@@ -185,9 +185,11 @@ button { font: inherit; color: inherit; }
 @media (hover: hover) and (pointer: fine) { .icon-btn:hover, .call-panel a:hover { background: var(--bg-2); } }
 .header-actions .book { min-height: 42px; padding: 0 1.15rem; }
 @media (min-width: 700px) { .calls { display: block; } }
-@media (min-width: 1200px) { .nav { display: flex; } .menu-btn { display: none !important; } }
+/* seven links need about 1360px; narrower screens use the menu button */
+@media (min-width: 1360px) { .nav { display: flex; } .menu-btn { display: none !important; } }
+@media (min-width: 1360px) and (max-width: 1599px) { .nav > a, .nav > .dd > button { padding-inline: .6rem; } }
 /* a shorter booking label where the full menu is tight */
-@media (min-width: 1200px) and (max-width: 1359px) { .header-actions .book .long { display: none; } }
+@media (min-width: 1360px) and (max-width: 1599px) { .header-actions .book .long { display: none; } }
 
 /* Treatments mega-menu: anchored under the bar, scales from the top, 150ms */
 .dd { position: static; }
