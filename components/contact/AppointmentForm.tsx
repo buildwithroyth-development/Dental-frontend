@@ -18,6 +18,9 @@ type Contact = { phone: string; phoneHref: string; whatsapp: string };
    in .env.local to receive every request yourself. Production builds ignore it. */
 const testNumber = process.env.NODE_ENV === "development" ? process.env.NEXT_PUBLIC_TEST_WHATSAPP : undefined;
 
+type Slot = { time: string; label: string; free: boolean };
+type SlotState = { status: "idle" | "loading" | "ready" | "error"; slots: Slot[]; closed?: boolean };
+
 type Defaults = { treatment?: string; clinic?: string; message?: string };
 
 /** The appointment form, pre-filled from the link that led here (?treatment, ?clinic or ?role). */
@@ -35,6 +38,12 @@ export function AppointmentFormFromLink() {
 /* There is no booking server yet, so the details are handed to the clinic's WhatsApp
    as a ready-written message. Nothing is sent until the patient presses send there.
    The chosen clinic receives it; with no preference it goes to the main number. */
+const slotLabel = (time: string) => {
+  if (!time) return "";
+  const h = Number(time.slice(0, 2));
+  return `${h % 12 || 12}:${time.slice(3, 5)} ${h < 12 ? "AM" : "PM"}`;
+};
+
 function whatsappLink(data: FormData, base: string) {
   const value = (name: string) => String(data.get(name) ?? "").trim();
   const chosen = (list: [string, string][], name: string) => list.find(([v]) => v === value(name))?.[1] ?? "";
@@ -45,6 +54,7 @@ function whatsappLink(data: FormData, base: string) {
     ["Treatment", chosen(treatmentChoices, "treatment")],
     ["Clinic", chosen(clinics.map((c) => [c.id, c.name]), "clinic")],
     ["Preferred date", value("date")],
+    ["Preferred time", slotLabel(value("time"))],
     ["Message", value("message")],
   ];
   const text = ["Appointment request", ...lines.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n");
@@ -73,6 +83,28 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   const detected = useSyncExternalStore(subscribeNever, detectCountry, () => india.id);
   const [picked, setPicked] = useState<string>();
   const country = byId(picked ?? detected);
+  const [day, setDay] = useState("");
+  const [clinicId, setClinicId] = useState(defaults.clinic ?? "");
+  const [times, setTimes] = useState<SlotState>({ status: "idle", slots: [] });
+
+  /* the free times for the chosen day, read from the clinic's calendar */
+  useEffect(() => {
+    if (!day) return;
+    const ctl = new AbortController();
+    setTimes({ status: "loading", slots: [] });
+    fetch(`/api/slots?date=${day}&clinic=${encodeURIComponent(clinicId || "egl")}`, { signal: ctl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d: { slots: Slot[]; closed?: boolean }) => setTimes({ status: "ready", slots: d.slots, closed: d.closed }))
+      .catch((e) => { if (e?.name !== "AbortError") setTimes({ status: "error", slots: [] }); });
+    return () => ctl.abort();
+  }, [day, clinicId]);
+
+  /* the date and clinic drive the list of times */
+  function track(e: SyntheticEvent<HTMLFormElement>) {
+    const input = e.target as HTMLInputElement;
+    if (input.name === "date") setDay(input.validity.valid && input.value ? input.value : "");
+    if (input.name === "clinic") setClinicId(input.value);
+  }
 
   useEffect(() => {
     /* set in the browser, so the prerendered page does not fix a date */
@@ -148,9 +180,10 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   }
 
   return (
-    <form className={sent ? "card form sent" : "card form"} noValidate onSubmit={submit} onBlur={recheck} onChange={recheck}>
+    <form className={sent ? "card form sent" : "card form"} noValidate onSubmit={submit} onBlur={recheck} onChange={(e) => { recheck(e); track(e); }}>
       <div className="form-fields form">
         <h2>Request an appointment</h2>
+        <p className="form-quote">Dentistry is not expensive. <b>Neglect is.</b></p>
         <p className="sub">Tell us a little about what you need and we will call you to confirm.</p>
         <div className="two">
           <div className="field">
@@ -200,6 +233,19 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
           <label htmlFor="f-date">Preferred appointment date</label>
           <input id="f-date" name="date" type="date" ref={date} {...invalid("date")} />
           {errorFor("date")}
+        </div>
+        <div className="field">
+          <label htmlFor="f-time">Preferred time</label>
+          <select id="f-time" name="time" disabled={!day || times.status !== "ready" || times.closed || !times.slots.some((t) => t.free)} defaultValue="">
+            <option value="">
+              {!day ? "Choose a date first"
+                : times.status === "loading" ? "Checking the calendar…"
+                : times.status === "error" ? "Could not load times, we will call you"
+                : times.closed ? "Closed on this day, please pick another"
+                : times.slots.some((t) => t.free) ? "Choose a time" : "No free times, please pick another day"}
+            </option>
+            {times.slots.filter((t) => t.free).map((t) => <option value={t.time} key={t.time}>{t.label}</option>)}
+          </select>
         </div>
         <div className="field">
           <label htmlFor="f-msg">Message</label>

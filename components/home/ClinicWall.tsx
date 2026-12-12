@@ -11,6 +11,7 @@ const rows: [photo: string, alt: string][][] = [
     ["clinic/lounge", "Patient lounge"],
     ["clinic/dentist-at-work-1", "A dentist treating a patient"],
     ["clinic/waiting-hall", "Waiting hall"],
+    ["clinic/patient-education", "Patient education area at the clinic"],
   ],
   [
     ["clinic/waiting-scano", "Waiting area with the Scano Air kiosk"],
@@ -18,6 +19,8 @@ const rows: [photo: string, alt: string][][] = [
     ["tech/dental-microscope", "Dental microscope"],
     ["clinic/dentist-at-work-2", "Treatment in progress"],
     ["clinic/waiting-chairs", "Waiting area seating"],
+    ["clinic/patient-education-room", "Patient education room seating"],
+    ["tech/laser", "Dental and aesthetic laser"],
   ],
 ];
 

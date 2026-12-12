@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...doctors.map((d) => `/doctors/${d.id}`),
     "/clinics",
     ...clinics.map((c) => `/clinics/${c.id}`),
+    "/technology",
     ...featuredTechnologies.map((t) => `/technology/${t.id}`),
     "/gallery",
     "/tourism",

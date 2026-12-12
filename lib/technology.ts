@@ -21,7 +21,7 @@ export type FeaturedTechnology = {
 };
 
 /* Scano Air and the microscope use the copy already shown on the clinic pages. */
-function fromClinicCopy(key: "scano" | "microscope", clinicWord: string) {
+function fromClinicCopy(key: "scano" | "microscope" | "laser", clinicWord: string) {
   const t = technologies[key];
   const sections: Section[] = [];
   if (t.steps) sections.push({ type: "steps", h: t.steps[0], items: t.steps[1] });
@@ -31,7 +31,7 @@ function fromClinicCopy(key: "scano" | "microscope", clinicWord: string) {
     name: t.name,
     summary: t.card,
     heading: t.heading,
-    intro: t.p.map((text) => text.replace("{clinic}", clinicWord)),
+    intro: t.p.map((text) => text.replace("our {clinic} clinic", clinicWord === "our" ? "our clinics" : `our ${clinicWord} clinic`).replace("{clinic}", clinicWord)),
     sections,
     disclaimer: t.disclaimer,
   };
@@ -85,19 +85,71 @@ export const featuredTechnologies: FeaturedTechnology[] = [
   {
     id: "scano-air",
     ...fromClinicCopy("scano", "EGL"),
-    image: "clinic/waiting-scano",
+    image: "tech/scano-air",
     alt: "The Scano Air screening kiosk in the clinic's waiting area",
   },
   {
     id: "dental-microscope",
     ...fromClinicCopy("microscope", "Garuda Mall"),
     image: "tech/dental-microscope",
-    alt: "A dental operating microscope in a treatment room",
-    credit: {
-      author: "Endodontist NYC",
-      source: "https://commons.wikimedia.org/wiki/File:Endodontics_microscope.jpg",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    },
+    alt: "The Labomed dental operating microscope in a treatment room",
+  },
+  {
+    id: "dental-laser",
+    ...fromClinicCopy("laser", "our"),
+    image: "tech/laser",
+    alt: "The dental and aesthetic laser unit with its handpiece on a treatment tray",
+  },
+  {
+    id: "ai-xray",
+    clinicKey: "airay",
+    name: "AI-Assisted X-ray",
+    summary: "A handheld digital X-ray that captures dental images quickly, helping your dentist assess teeth and supporting bone.",
+    heading: "Clear Images. Quick Answers.",
+    intro: [
+      "A handheld digital dental X-ray captures images of your teeth and the surrounding bone, helping your dentist assess areas that cannot be seen during a visual examination.",
+      "Images are available on screen within moments, so your dentist can review them with you and explain what they show.",
+    ],
+    sections: [
+      { type: "list", style: "check", h: "How It May Be Used", items: [
+        "Checking teeth for decay between and beneath the surface.",
+        "Reviewing the roots of teeth and the bone around them.",
+        "Supporting root canal, implant and other treatment planning, where clinically appropriate.",
+      ] },
+      { type: "list", style: "check", h: "Key Considerations", items: [
+        "X-rays are advised only when your dentist considers them necessary for your care.",
+        "Images are interpreted by a qualified dentist alongside a clinical examination.",
+        "Your dentist will explain whether an X-ray is needed and what it shows.",
+      ] },
+    ],
+    disclaimer: "A dental X-ray is an investigation, not a diagnosis. Findings must be interpreted by a qualified dentist alongside your clinical examination.",
+    image: "tech/ai-xray",
+    alt: "A handheld dental X-ray unit resting on a tray in a treatment room",
+  },
+  {
+    id: "cbct-opg",
+    clinicKey: "cbct",
+    name: "Advanced CBCT & OPG",
+    summary: "Panoramic and 3D imaging of the teeth, jaws and surrounding structures, to support assessment and treatment planning.",
+    heading: "The Full Picture of Your Teeth and Jaws.",
+    intro: [
+      "An OPG is a panoramic X-ray that shows all of your teeth and both jaws in a single image. CBCT, or cone beam computed tomography, builds a three-dimensional view of the teeth, jaw bones and surrounding structures.",
+      "Together they help your dentist assess your mouth in more detail and plan treatment with greater information.",
+    ],
+    sections: [
+      { type: "list", style: "check", h: "How It May Be Used", items: [
+        "A panoramic overview of teeth, jaws and joints with an OPG.",
+        "Detailed 3D assessment of bone and anatomy before procedures such as dental implants, where clinically appropriate.",
+        "Reviewing wisdom teeth, roots and other structures that need a closer look.",
+      ] },
+      { type: "list", style: "check", h: "Key Considerations", items: [
+        "These scans are advised only when your dentist considers them necessary.",
+        "The scan is taken while you stand or sit still for a short time.",
+        "Your dentist will explain the findings and how they affect your treatment options.",
+      ] },
+    ],
+    disclaimer: "A scan supports your dentist's assessment and does not diagnose a condition on its own. It must be interpreted by a qualified dentist alongside a clinical examination.",
+    image: "tech/cbct-opg",
+    alt: "A panoramic and cone beam CT X-ray unit in a clinic room",
   },
 ];

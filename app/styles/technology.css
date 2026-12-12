@@ -7,3 +7,17 @@
 .tech-figure { margin: 0; }
 .tech-figure figcaption { margin-top: .7rem; font-size: .75rem; color: var(--muted); }
 .tech-where { margin-top: 1.5rem; font-weight: 500; }
+
+/* Inside our clinic: the education area leads, the other photographs sit beside it */
+.clinic-feature { padding-block: var(--section); background: var(--bg-2); }
+.clinic-feature .section-head { max-width: 46rem; margin-bottom: 2rem; }
+.cf-grid { display: grid; gap: 1rem; }
+.cf-item { position: relative; margin: 0; }
+.cf-item .ph { aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; }
+.cf-item figcaption { margin-top: .6rem; font-size: .85rem; font-weight: 500; color: var(--muted); }
+@media (min-width: 800px) {
+  .cf-grid { grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: auto auto; }
+  .cf-item.lead-pic { grid-row: 1 / span 2; }
+  .cf-item.lead-pic .ph { aspect-ratio: auto; height: calc(100% - 2rem); min-height: 34rem; }
+  .cf-item:not(.lead-pic) .ph { aspect-ratio: 1 / 1; }
+}

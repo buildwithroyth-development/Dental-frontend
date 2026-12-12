@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PremiumDefs } from "@/components/shared/PremiumDefs";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Manrope, DM_Serif_Display } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
@@ -36,6 +36,13 @@ import { site } from "@/lib/site";
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
+const display = DM_Serif_Display({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
@@ -61,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     /* the script below adds a class before React loads, hence suppressHydrationWarning */
     <html
       lang="en"
-      className={`${manrope.variable} ${cormorant.variable}`}
+      className={`${manrope.variable} ${cormorant.variable} ${display.variable}`}
       /* lets Next.js jump, rather than glide, to the top when changing pages */
       data-scroll-behavior="smooth"
       suppressHydrationWarning

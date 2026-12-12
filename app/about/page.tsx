@@ -48,6 +48,8 @@ const photographs: [image: string, shape: "tall" | "wide", alt: string][] = [
   ["clinic/lounge", "tall", "Patient lounge with a table and chairs"],
   ["clinic/dentist-at-work-1", "tall", "A dentist treating a patient with magnifying loupes"],
   ["clinic/waiting-hall", "tall", "Waiting hall"],
+  ["clinic/patient-education", "tall", "Patient education area with the clinic's name on the wall"],
+  ["clinic/patient-education-room", "tall", "Patient education room with two seats"],
 ];
 
 const oralHealth = ["Teeth", "Gums", "Bone structure", "Bite", "Jaw joints", "Teeth", "Gums"];

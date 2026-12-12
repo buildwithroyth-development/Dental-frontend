@@ -4,10 +4,10 @@ import { Photo } from "./Photo";
 
 /** Photo cards that open each technology's page. `exclude` leaves out the page being read. */
 export function TechnologyCards({ exclude }: { exclude?: string }) {
+  const list = featuredTechnologies.filter((t) => t.id !== exclude);
   return (
-    <div className={exclude ? "rel-grid tech-cards two" : "rel-grid tech-cards"}>
-      {featuredTechnologies
-        .filter((t) => t.id !== exclude)
+    <div className={list.length === 2 ? "rel-grid tech-cards two" : "rel-grid tech-cards"}>
+      {list
         .map((t) => (
           <Link className="rc" href={`/technology/${t.id}`} data-reveal="" key={t.id}>
             <Photo name={t.image} alt="" sizes="(max-width: 759px) 100vw, 33vw" />

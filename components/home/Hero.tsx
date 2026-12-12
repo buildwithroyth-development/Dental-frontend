@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import molar from "@/public/images/hero-molar.webp";
+import { images } from "@/lib/images";
 import { clinics, doctors, site, treatments } from "@/lib/site";
 
 const figures = [
@@ -10,60 +11,33 @@ const figures = [
   { value: clinics.length, label: "Clinics in Bengaluru" },
 ];
 
-const points = [
-  { title: "Natural teeth first", text: "Preserved wherever possible", icon: "M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z M9 12l2 2 4-4" },
-  { title: "Implants & restoration", text: "Rebuild a complete smile", icon: "M7 4h10l-1 6H8z M10 10v2h4v-2 M9 14h6 M9.5 17h5 M11 20h2" },
-  { title: "Personalised plans", text: "Made around your mouth", icon: "M12 12a4 4 0 100-8 4 4 0 000 8z M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5" },
-];
+const phrases = ["Your Smile.", "Our Passion.", "Your Confidence."];
 
-/* a strand of floss swept across the molar */
-const floss = "M-60 505 C 90 520, 210 440, 360 435 C 520 430, 590 520, 730 495 S 850 400, 925 385";
+const at = (n: number) => ({ "--n": n }) as CSSProperties;
 
-function Floss({ d }: { d: string }) {
-  return (
-    <svg className="nh-floss" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-      <path d={d} />
-      <path d={d} className="twist" />
-    </svg>
-  );
-}
-
-/* The header: the promise in the site's serif, a porcelain molar lit in gold, and three promises. */
+/* The opening shot, three panels like a film still: Dr. Bobby Thomas, the promise, the clinic. */
 export function Hero() {
   return (
     <section className="lp" aria-labelledby="h1">
-      <div className="nh">
-        <div className="nh-art">
-          <span className="nh-disc" aria-hidden="true" />
-          <span className="nh-shadow" aria-hidden="true" />
-          <div className="nh-molar">
-            <Image src={molar} alt="Illustration of a glossy porcelain molar" unoptimized loading="eager" fetchPriority="high" />
-            <span className="nh-bounce" aria-hidden="true" style={{ maskImage: `url(${molar.src})`, WebkitMaskImage: `url(${molar.src})` }} />
-          </div>
-          <Floss d={floss} />
-        </div>
-        <div className="nh-copy">
-          <span className="eyebrow">DENTAL &amp; IMPLANT CENTRE · BENGALURU</span>
-          <h1 id="h1" data-nosplit>
-            <span className="nh-line">Your Smile.</span>{" "}
-            <span className="nh-line">Our Passion.</span>{" "}
-            <span className="nh-line">Your Confidence.</span>
+      <div className="lp-main">
+        <div className="lp-title">
+          <h1 id="h1" className="lp-promise" data-nosplit>
+            {phrases.map((p, i) => <span className="lp-say" style={at(i)} key={p}><span>{p}</span></span>).flatMap((el, i) => (i ? [" ", el] : [el]))}
             <span className="sr-only"> Dental care in Bengaluru</span>
           </h1>
-          <p className="nh-lead">Gentle, comprehensive dentistry that keeps your natural teeth strong and brings your smile back to life.</p>
-          <div className="nh-actions">
-            <Link className="nh-cta" href="/contact">Book a consultation <i aria-hidden="true">→</i></Link>
-            <a className="nh-call" href={site.phoneHref}>Call {site.phone}</a>
+          <svg className="lp-arc" viewBox="0 0 400 60" aria-hidden="true" preserveAspectRatio="none"><path d="M4 8 C 90 62, 310 62, 396 8" pathLength="1" /></svg>
+          <p className="lp-lead">Comprehensive dental care that <em style={at(0)}>preserves natural teeth</em> and <em style={at(1)}>restores healthy smiles.</em></p>
+          <div className="lp-actions">
+            <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
+            <a className="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
           </div>
         </div>
-        <ul className="nh-points">
-          {points.map((p) => (
-            <li key={p.title}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.icon} /></svg>
-              <span><b>{p.title}</b>{p.text}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="lp-panel lp-doc">
+          <Image src={images["doctor-bobby-thomas"]} alt="Dr. Bobby Thomas, Dentist and Implantologist" fill sizes="(max-width: 959px) 50vw, 28vw" loading="eager" fetchPriority="high" />
+        </div>
+        <div className="lp-panel lp-place">
+          <Image src={images["clinic/reception"]} alt="Reception desk at the dental clinic, Bengaluru" fill sizes="(max-width: 959px) 50vw, 28vw" loading="eager" />
+        </div>
       </div>
       <ul className="lp-figures" aria-label="The clinic in figures">
         {figures.map((f) => (

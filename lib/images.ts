@@ -37,7 +37,13 @@ import galleryOrtho09 from "@/public/images/gallery/ortho-09.jpg";
 import galleryOrtho10 from "@/public/images/gallery/ortho-10.jpg";
 import galleryOrtho11 from "@/public/images/gallery/ortho-11.jpg";
 import preWedding from "@/public/images/pre-wedding.jpg";
+import clinicPatientEducation from "@/public/images/clinic/patient-education.jpg";
+import clinicPatientEducationRoom from "@/public/images/clinic/patient-education-room.jpg";
+import techAiXray from "@/public/images/tech/ai-xray.jpg";
+import techCbctOpg from "@/public/images/tech/cbct-opg.jpg";
+import techLaser from "@/public/images/tech/laser.jpg";
 import techDentalMicroscope from "@/public/images/tech/dental-microscope.jpg";
+import techScanoAir from "@/public/images/tech/scano-air.jpg";
 import techOralScanner from "@/public/images/tech/oral-scanner.jpg";
 import tourism from "@/public/images/tourism.jpg";
 import treatCosmeticDentistry from "@/public/images/treat-cosmetic-dentistry.jpg";
@@ -92,8 +98,14 @@ export const images: Record<string, StaticImageData> = {
   "gallery/ortho-10": galleryOrtho10,
   "gallery/ortho-11": galleryOrtho11,
   "pre-wedding": preWedding,
+  "clinic/patient-education": clinicPatientEducation,
+  "clinic/patient-education-room": clinicPatientEducationRoom,
+  "tech/ai-xray": techAiXray,
+  "tech/cbct-opg": techCbctOpg,
+  "tech/laser": techLaser,
   "tech/dental-microscope": techDentalMicroscope,
   "tech/oral-scanner": techOralScanner,
+  "tech/scano-air": techScanoAir,
   "tourism": tourism,
   "treat-cosmetic-dentistry": treatCosmeticDentistry,
   "treat-crowns-bridges": treatCrownsBridges,

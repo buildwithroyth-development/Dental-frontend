@@ -27,6 +27,15 @@ const Thumb = ({ id }: { id: string }) => (
   <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${images[`treat-${id}`].src})` }} />
 );
 
+const techNav = [
+  { id: "oral-scanner", name: "Oral Scanner", note: "Digital 3D scans, no impressions", image: "tech/oral-scanner" },
+  { id: "scano-air", name: "Scano Air", note: "AI-assisted oral health screening", image: "tech/scano-air" },
+  { id: "dental-laser", name: "Dental Laser", note: "Precise soft-tissue treatment", image: "tech/laser" },
+  { id: "ai-xray", name: "AI-Assisted X-ray", note: "Quick handheld digital X-rays", image: "tech/ai-xray" },
+  { id: "cbct-opg", name: "CBCT & OPG", note: "Panoramic and 3D imaging", image: "tech/cbct-opg" },
+  { id: "dental-microscope", name: "Dental Microscope", note: "Magnified, precise treatment", image: "tech/dental-microscope" },
+];
+
 const isFinePointer = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 /** Floating header, treatments menu, mobile drawer, scroll progress and mobile booking bar. */
@@ -38,6 +47,9 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [showCta, setShowCta] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [techOpen, setTechOpen] = useState(false);
+  const techRef = useRef<HTMLDivElement>(null);
+  const techTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [treatmentsOpen, setTreatmentsOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
@@ -85,6 +97,10 @@ export function Header() {
         setTreatmentsOpen(false);
         dropdownRef.current?.querySelector("button")?.focus();
       }
+      if (techOpen) {
+        setTechOpen(false);
+        techRef.current?.querySelector("button")?.focus();
+      }
       if (callOpen) {
         setCallOpen(false);
         callRef.current?.querySelector("button")?.focus();
@@ -93,6 +109,7 @@ export function Header() {
     };
     const onClick = (e: globalThis.MouseEvent) => {
       if (!dropdownRef.current?.contains(e.target as Node)) setTreatmentsOpen(false);
+      if (!techRef.current?.contains(e.target as Node)) setTechOpen(false);
       if (!callRef.current?.contains(e.target as Node)) setCallOpen(false);
     };
     document.addEventListener("keydown", onKey);
@@ -128,6 +145,7 @@ export function Header() {
   const closeOnLink = (e: MouseEvent) => {
     if (!(e.target as Element).closest("a")) return;
     setTreatmentsOpen(false);
+    setTechOpen(false);
     setMenuOpen(false);
   };
 
@@ -199,6 +217,48 @@ export function Header() {
                   </Link>
                 </div>
               </div>
+              <div
+                className="dd dd-sm"
+                data-open={techOpen ? "" : undefined}
+                ref={techRef}
+                onClick={closeOnLink}
+                onMouseEnter={() => {
+                  if (!isFinePointer()) return;
+                  clearTimeout(techTimer.current);
+                  setTechOpen(true);
+                }}
+                onMouseLeave={() => {
+                  if (isFinePointer()) techTimer.current = setTimeout(() => setTechOpen(false), 140);
+                }}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) setTechOpen(false);
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={techOpen}
+                  aria-controls="dd-tech"
+                  aria-current={current("/technology")}
+                  onClick={() => setTechOpen((open) => !open)}
+                  onMouseEnter={highlight}
+                >
+                  Technology <Chevron />
+                </button>
+                <div className="dd-panel" id="dd-tech">
+                  <div className="dd-head">
+                    <Link href="/technology">All technology</Link>
+                    <small>{techNav.length} technologies</small>
+                  </div>
+                  <div className="dd-list">
+                    {techNav.map((t) => (
+                      <Link href={`/technology/${t.id}`} key={t.id}>
+                        <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${images[t.image].src})` }} />
+                        <span className="tx"><b>{t.name}</b><small>{t.note}</small></span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
               <Link href="/about" aria-current={current("/about")} onMouseEnter={highlight}>About Us</Link>
               <Link href="/doctors" aria-current={current("/doctors")} onMouseEnter={highlight}>Meet the Doctors</Link>
               <Link href="/careers" aria-current={current("/careers")} onMouseEnter={highlight}>Careers</Link>
@@ -263,6 +323,18 @@ export function Header() {
             <div className="m-treat">
               {treatments.map((t) => (
                 <Link href={`/treatments/${t.id}`} key={t.id}><Thumb id={t.id} /><span>{t.name}</span></Link>
+              ))}
+            </div>
+          </details>
+          <details>
+            <summary>Technology <Chevron /></summary>
+            <div className="m-treat">
+              <Link href="/technology"><span>All technology</span></Link>
+              {techNav.map((t) => (
+                <Link href={`/technology/${t.id}`} key={t.id}>
+                  <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${images[t.image].src})` }} />
+                  <span>{t.name}</span>
+                </Link>
               ))}
             </div>
           </details>
