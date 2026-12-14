@@ -118,3 +118,10 @@
     .js [data-uncover].in > img { scale: 1; transition: scale 1.5s var(--ease-out) var(--d, 0ms); }
   }
   @media (prefers-reduced-motion: reduce) { .js .rise { opacity: 1; transform: none; animation: none; } }
+
+/* search questions answered, three across */
+.near { list-style: none; display: grid; gap: 1rem; margin: 0; padding: 0; }
+.near li { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line-strong); border-radius: 22px; }
+.near h3 { margin: 0 0 .7rem; font-size: 1.3rem; }
+.near p { margin: 0; color: var(--muted); }
+@media (min-width: 900px) { .near { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

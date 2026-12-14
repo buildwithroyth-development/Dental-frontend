@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { images } from "@/lib/images";
-import { clinics, doctors, site, treatments } from "@/lib/site";
+import { clinics, doctors, treatments } from "@/lib/site";
 
 const figures = [
   { value: 30, suffix: "+", label: "Years of advanced dentistry" },
@@ -29,8 +29,21 @@ export function Hero() {
           <p className="lp-lead">Comprehensive dental care that <em style={at(0)}>preserves natural teeth</em> and <em style={at(1)}>restores healthy smiles.</em></p>
           <div className="lp-actions">
             <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
-            <a className="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
           </div>
+          <ul className="lp-clinics" aria-label="Our clinics">
+            {clinics.map((c) => (
+              <li key={c.id}>
+                <Link href={`/clinics/${c.id}`}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                  </svg>
+                  {c.name}
+                </Link>
+                <a className="lp-phone" href={c.phoneHref}>{c.phone}</a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="lp-panel lp-doc">
           <Image src={images["doctor-bobby-thomas"]} alt="Dr. Bobby Thomas, Dentist and Implantologist" fill sizes="(max-width: 959px) 50vw, 28vw" loading="eager" fetchPriority="high" />

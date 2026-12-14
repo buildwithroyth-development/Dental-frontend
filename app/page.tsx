@@ -8,6 +8,7 @@ import { Doctors } from "@/components/home/Doctors";
 import { Gallery } from "@/components/home/Gallery";
 import { Reviews } from "@/components/home/Reviews";
 import { Locations } from "@/components/home/Locations";
+import { LocalCare } from "@/components/home/LocalCare";
 import { FinalCta } from "@/components/home/FinalCta";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -28,6 +29,7 @@ export default function Home() {
       <Gallery />
       <Reviews />
       <Locations />
+      <LocalCare />
       <FinalCta />
       <HomeMotion />
       {siteUrl && <JsonLd data={websiteSchema()} />}
