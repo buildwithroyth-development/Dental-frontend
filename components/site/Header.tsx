@@ -348,6 +348,7 @@ export function Header() {
           <Link href="/treatments">All treatments</Link>
           <Link href="/clinics">Clinics</Link>
           <Link href="/gallery">Smile gallery</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/tourism">Visiting Bengaluru</Link>
           <Link href="/careers">Careers</Link>
         </div>

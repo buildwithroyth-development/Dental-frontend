@@ -35,6 +35,7 @@ export function Footer() {
               <li><Link href="/doctors">Our doctors</Link></li>
               <li><Link href="/clinics">Clinic locations</Link></li>
               <li><Link href="/gallery">Smile gallery</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
               <li><Link href="/tourism">Visiting Bengaluru</Link></li>
               <li><Link href="/careers">Careers</Link></li>
               <li><Link href="/contact">Contact</Link></li>

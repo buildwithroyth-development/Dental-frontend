@@ -11,6 +11,7 @@ import { Locations } from "@/components/home/Locations";
 import { VisitIndia } from "@/components/home/VisitIndia";
 import { Technology } from "@/components/home/Technology";
 import { WhyBobby } from "@/components/home/WhyBobby";
+import { BlogTeaser } from "@/components/home/BlogTeaser";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { HomeMotion } from "@/components/home/HomeMotion";
@@ -32,6 +33,7 @@ export default function Home() {
       <Gallery />
       <VisitIndia />
       <Technology />
+      <BlogTeaser />
       <WhyBobby />
       <Reviews />
       <Locations />
