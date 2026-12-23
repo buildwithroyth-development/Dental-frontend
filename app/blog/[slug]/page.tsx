@@ -35,7 +35,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   const index = blogPosts.indexOf(post);
   const same = blogPosts.filter((p) => p !== post && p.category === post.category);
   const more = blogPosts.filter((p) => p !== post && p.category !== post.category);
-  const related = [...same, ...more.slice(index % Math.max(more.length, 1)), ...more].slice(0, 3);
+  const related = [...new Set([...same, ...more.slice(index % Math.max(more.length, 1)), ...more])].slice(0, 3);
   /* ids carry the post, because a page left behind can stay in the document */
   const sections = post.sections.map((section, i) => ({ id: `${slug}-${i}`, section }));
 

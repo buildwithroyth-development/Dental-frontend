@@ -36,6 +36,7 @@ import galleryOrtho08 from "@/public/images/gallery/ortho-08.jpg";
 import galleryOrtho09 from "@/public/images/gallery/ortho-09.jpg";
 import galleryOrtho10 from "@/public/images/gallery/ortho-10.jpg";
 import galleryOrtho11 from "@/public/images/gallery/ortho-11.jpg";
+import teeth3d from "@/public/images/teeth-3d.png";
 import preWedding from "@/public/images/pre-wedding.jpg";
 import clinicWaitingArea from "@/public/images/clinic/waiting-area.jpg";
 import clinicPatientEducation from "@/public/images/clinic/patient-education.jpg";
@@ -109,15 +110,15 @@ export const images: Record<string, StaticImageData> = {
   "tech/oral-scanner": techOralScanner,
   "tech/scano-air": techScanoAir,
   "tourism": tourism,
-  "treat-invisalign": treatOrthodontics,
-  "treat-tooth-extraction": treatGeneralDentistry,
-  "treat-wisdom-tooth-extraction": treatDentofacialCare,
-  "treat-teeth-whitening": treatCosmeticDentistry,
-  "treat-veneers": treatCosmeticDentistry,
-  "treat-full-mouth-rehabilitation": treatDentalImplants,
+  "treat-invisalign": techOralScanner,
+  "treat-tooth-extraction": clinicDentistAtWork2,
+  "treat-wisdom-tooth-extraction": techCbctOpg,
+  "treat-teeth-whitening": teeth3d,
+  "treat-veneers": galleryCosmetic01,
+  "treat-full-mouth-rehabilitation": about1,
   "treat-pre-wedding-smile": preWedding,
   "treat-laser-microscopic-dentistry": techLaser,
-  "treat-prp-prf-therapy": treatGumPeriodontal,
+  "treat-prp-prf-therapy": clinicDentistAtWork1,
   "treat-cosmetic-dentistry": treatCosmeticDentistry,
   "treat-crowns-bridges": treatCrownsBridges,
   "treat-dental-implants": treatDentalImplants,

@@ -20,7 +20,6 @@ export function Treatments() {
         <TreatmentExplorer />
         <p className="explorer-links">
           <Link className="link" href="/treatments">View all treatments →</Link>
-          <Link className="link" href="/treatments/dentofacial-care">Dentofacial Care →</Link>
         </p>
       </div>
     </section>
