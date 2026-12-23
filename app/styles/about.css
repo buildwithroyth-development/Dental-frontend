@@ -154,3 +154,14 @@ body:has(.about) { background: var(--bg); }
 .ab-award { margin: 0; display: grid; gap: .8rem; max-width: 420px; }
 .ab-award .ph { aspect-ratio: 739 / 1300; border-radius: 14px; box-shadow: var(--shadow); }
 .ab-award .ab-role { padding-top: 0; }
+
+/* My Mission */
+.mission-sub { margin: 1.6rem 0 .6rem; font-size: 1.15rem; }
+.mission-sub:first-child { margin-top: 0; }
+.mission-more { margin-top: clamp(1.5rem, 4vw, 3rem); max-width: 60rem; }
+.mission-beliefs { list-style: none; display: grid; gap: .9rem 2rem; margin: 0 0 1.5rem; padding: 0; }
+.mission-beliefs li { display: grid; gap: .15rem; padding-top: .8rem; border-top: 1px solid var(--line-strong); }
+.mission-beliefs span { color: var(--muted); }
+@media (min-width: 700px) { .mission-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mission-sign { display: grid; gap: .1rem; margin-top: 1.5rem; }
+.mission-sign span { color: var(--muted); font-size: .95rem; }

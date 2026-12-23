@@ -8,12 +8,15 @@ import { Doctors } from "@/components/home/Doctors";
 import { Gallery } from "@/components/home/Gallery";
 import { Reviews } from "@/components/home/Reviews";
 import { Locations } from "@/components/home/Locations";
-import { LocalCare } from "@/components/home/LocalCare";
+import { VisitIndia } from "@/components/home/VisitIndia";
+import { Technology } from "@/components/home/Technology";
+import { WhyBobby } from "@/components/home/WhyBobby";
+import { FaqSection } from "@/components/home/FaqSection";
 import { FinalCta } from "@/components/home/FinalCta";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { clinicSchema, siteUrl, websiteSchema } from "@/lib/seo";
-import { clinics } from "@/lib/site";
+import { faqSchema, clinicSchema, siteUrl, websiteSchema } from "@/lib/seo";
+import { clinics, faqs } from "@/lib/site";
 
 /* A landing page told in scenes (components/home/motion/cinema.ts). */
 export default function Home() {
@@ -27,11 +30,15 @@ export default function Home() {
       <ClinicShowcase />
       <Safety />
       <Gallery />
+      <VisitIndia />
+      <Technology />
+      <WhyBobby />
       <Reviews />
       <Locations />
-      <LocalCare />
+      <FaqSection />
       <FinalCta />
       <HomeMotion />
+      <JsonLd data={faqSchema(faqs)} />
       {siteUrl && <JsonLd data={websiteSchema()} />}
       {clinics.map((c) => <JsonLd data={clinicSchema(c.id)} key={c.id} />)}
     </main>

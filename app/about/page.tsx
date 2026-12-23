@@ -7,6 +7,7 @@ import { Crumbs } from "@/components/shared/Crumbs";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { DoctorPortrait } from "@/components/shared/DoctorPortrait";
 import { Photo } from "@/components/shared/Photo";
+import { Technology } from "@/components/home/Technology";
 import { Shapes } from "@/components/shared/Shapes";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { doctors } from "@/lib/site";
@@ -21,12 +22,18 @@ const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /* The philosophy sentence, in parts; the emphasised parts are set in the serif italic */
 const philosophy: [text: string, emphasis?: boolean][] = [
-  ["Our philosophy is simple:"],
-  ["preserve what is healthy,", true],
-  ["treat what needs attention", true],
-  ["and"],
-  ["protect the results", true],
-  ["through appropriate follow-up care."],
+  ["Preserve More.", true],
+  ["Treat Less.", true],
+  ["Care Better."],
+];
+
+const beliefs: [string, string][] = [
+  ["Listen Before Treating", "Understand the person, not just the dental problem."],
+  ["Preserve Before Replacing", "Give natural teeth every reasonable opportunity to survive."],
+  ["Treat the Cause", "Identify why a problem occurred, not just what needs fixing."],
+  ["Minimally Invasive Dentistry", "Preserve healthy tooth structure and avoid unnecessary treatment."],
+  ["Function Before Aesthetics", "Create healthy, comfortable and balanced smiles."],
+  ["Prevention Before Repair", "Protect natural teeth for the long term."],
 ];
 
 /* One span per word, so each can fill in with the scroll */
@@ -78,27 +85,45 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our Story is draft copy (the content document has no text for it) and needs the clinic's approval. */}
-      <section className="ab-approach ab-story" data-tone="cream" aria-labelledby="st-h">
+      <section className="ab-approach ab-story" id="mission" data-tone="cream" aria-labelledby="st-h">
         <Shapes name="aboutStory" />
         <div className="wrap ab-approach-grid">
           <div>
-            <span className="eyebrow" data-reveal="">Our story</span>
+            <span className="eyebrow" data-reveal="">My mission</span>
             <h2 id="st-h" className="split h2" data-reveal="" style={{ marginTop: "1rem" }}>
-              <SplitWords>Built on Listening, <span className="em">Guided by Experience.</span></SplitWords>
+              <SplitWords>Dentistry begins with <span className="em">listening, understanding and preserving.</span></SplitWords>
             </h2>
           </div>
           <div>
-            <p className="lead" data-reveal="">For more than 30 years, Dr. Bobby Thomas has practised dentistry with one question at the centre of every consultation: how can this patient keep their natural teeth healthy for longer?</p>
-            <p data-reveal="">Today the centre welcomes patients at two clinics in Bengaluru, EGL, Domlur and Magrath Road opposite Garuda Mall. Experienced doctors and modern technology, including laser dentistry and digital dental scanning, support care that is personalised, clearly explained and comfortable.</p>
+            <h3 className="mission-sub" data-reveal="">My philosophy of care</h3>
+            <p className="lead" data-reveal="">For me, dentistry is not just about treating teeth. It is about listening to people, understanding their concerns and finding the best possible solution for each individual.</p>
+            <p data-reveal="">With over 30 years of experience, my approach has always been guided by one principle: preserve natural teeth wherever possible and do only what is necessary.</p>
+            <p data-reveal="">I believe every tooth deserves a chance, even when it is in its last innings. I make every reasonable effort to save and restore natural teeth before considering replacement.</p>
+            <p data-reveal="">I believe in minimally invasive, conservative dentistry, avoiding unnecessary root canals, extractions and extensive procedures whenever a predictable alternative exists.</p>
+            <h3 className="mission-sub" data-reveal="">Function first. Aesthetics follows.</h3>
+            <p data-reveal="">I look beyond individual teeth to understand the complete oral system: teeth, gums, jaw joints, muscles and bite.</p>
+            <p data-reveal="">I believe in finding and treating the cause of a problem rather than simply correcting its effects. A healthy, balanced and well-functioning mouth is the foundation of a beautiful smile.</p>
+            <p data-reveal="">For me, aesthetics should be the natural outcome of good function and oral health, never at their expense.</p>
           </div>
+        </div>
+        <div className="wrap mission-more">
+          <h3 className="mission-sub" data-reveal="">What I believe in</h3>
+          <ul className="mission-beliefs">
+            {beliefs.map(([title, text], i) => (
+              <li data-reveal="" style={delay(i * 60)} key={title}><b>{title}</b><span>{text}</span></li>
+            ))}
+          </ul>
+          <h3 className="mission-sub" data-reveal="">My promise to you</h3>
+          <p className="lead" data-reveal="">I want you to feel heard, understood and confident about every treatment decision.</p>
+          <p data-reveal="">My goal is simple: to preserve what is natural, restore what is necessary and help you maintain a healthy, comfortable and confident smile for years to come.</p>
+          <p className="mission-sign" data-reveal=""><b>Dr. Bobby Thomas</b><span>Founder &amp; Chief Dental Surgeon, Dr. Bobby Thomas Dental &amp; Implant Centre</span></p>
         </div>
       </section>
 
       <section className="ab-philo" data-tone="linen" aria-labelledby="ph-h">
         <Shapes name="aboutPhilosophy" />
         <div className="wrap">
-          <h2 id="ph-h" className="split ab-kicker" data-reveal=""><SplitWords>Our Philosophy</SplitWords></h2>
+          <h2 id="ph-h" className="split ab-kicker" data-reveal=""><SplitWords>Our Promise</SplitWords></h2>
           <p className="ab-statement">
             {philosophy.map(([text, emphasis], i) => (
               <Fragment key={text}>
@@ -121,12 +146,12 @@ export default function AboutPage() {
           <div className="ab-founder-grid">
             <figure className="ab-award" data-reveal="">
               <Photo name="clinic/founder-reception" alt="Two people standing at the reception below the Dr. Bobby Thomas clinic sign" uncover sizes="(max-width: 899px) 100vw, 420px" />
-              <figcaption className="ab-role">Dentist &amp; Implantologist</figcaption>
+              <figcaption className="ab-role">Founder &amp; Chief Dental Surgeon</figcaption>
             </figure>
             <div className="ab-founder-text">
-              <p className="lead" data-reveal="">Dr. Bobby Thomas is an experienced dental professional with over 30 years of advanced dentistry, dedicated to providing comprehensive dental care with an emphasis on preserving natural teeth and restoring healthy smiles.</p>
+              <p className="lead" data-reveal="">Dr. Bobby Thomas (BDS, FICOI, New York University) brings over 30 years of experience in advanced dentistry, supported by specialised training and professional fellowships.</p>
               <ul className="ab-quals">
-                {["Bachelor of Dental Surgery (BDS)", "Fellow, International Congress of Oral Implantologists (FICOI)", "Implantology Fellowship, New York University"].map((q, i) => (
+                {["Fellowship in Implantology, FICOI, New York University", "Fellowship training in Lasers and Facial Aesthetics", "Advanced training in Full Mouth Implant Rehabilitation and Immediate Prosthetics", "Fellowship training in Veneers and Smile Rehabilitation", "Certification in TMJ and Splint Therapy", "30+ Years of Advanced Dentistry"].map((q, i) => (
                   <li style={delay(i * 110)} key={q}>{q}</li>
                 ))}
               </ul>
@@ -217,6 +242,8 @@ export default function AboutPage() {
           <p className="ab-people-more" data-reveal=""><Link className="link" href="/doctors">Meet our doctors →</Link></p>
         </div>
       </section>
+
+      <Technology />
 
       <CtaBand />
       <AboutMotion />

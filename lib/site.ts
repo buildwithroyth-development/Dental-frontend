@@ -177,31 +177,63 @@ export const clinics: Clinic[] = [
 
 export const faqs: [question: string, answer: string][] = [
   [
-    "How can I book an appointment?",
-    "You can book an appointment through our website, contact our clinic directly or reach out to us through WhatsApp."
+    "Where is Dr. Bobby Thomas Dental & Implant Centre located?",
+    "We have two clinics in central Bengaluru. Our EGL clinic is on the first floor above Pyramid Food Court, EGL Embassy Golf Links, Domlur. Our Magrath Road clinic is on the 3rd floor of Sadat Court, opposite Garuda Mall, Ashok Nagar, Bengaluru 560025. Both are easy to reach from Indiranagar, MG Road and Richmond Road."
   ],
   [
-    "What should I bring for my first dental consultation?",
-    "You may bring previous dental records, X-rays, relevant medical information and a list of any dental concerns you would like to discuss."
+    "What are your opening hours?",
+    "Both clinics are open Monday to Saturday, 10:00 AM to 7:30 PM, and closed on Sundays. We suggest booking ahead so we can keep your waiting time short."
   ],
   [
-    "How do I know which dental treatment is right for me?",
-    "Our dentist will examine your teeth and gums, understand your concerns and explain the suitable treatment options based on your dental condition."
+    "Which dental treatments do you offer?",
+    "We offer complete dental care under one roof. This includes general dentistry, teeth cleaning and scaling, gum treatment, root canal treatment, dental implants, crowns and bridges, cosmetic dentistry and smile design, braces and clear aligners, children's dentistry, TMJ and jaw pain treatment, and dentofacial care. We also have smile makeover packages for brides and grooms before their wedding."
   ],
   [
-    "Do you provide dental implant treatment?",
-    "Yes. Dental implant consultations and treatment options are available. Suitability depends on individual oral health and clinical assessment."
+    "Who leads the practice?",
+    "The clinic is led by Dr. Bobby Thomas (BDS, FICOI), a dentist and implantologist with more than 30 years of experience. He works with a team of specialists, including orthodontists, endodontists, a periodontist and an implant and TMJ specialist."
   ],
   [
-    "Do you provide pre-wedding smile consultations?",
-    "Yes. You can enquire about a pre-wedding smile consultation to explore teeth whitening, smile design and other suitable cosmetic dental options."
+    "What technology and facilities do you have?",
+    "We use digital and AI-assisted tools to diagnose and treat more accurately. These include a 3D oral scanner instead of messy impressions, Scano Air AI oral screening, AI-assisted digital X-rays, CBCT 3D and OPG imaging, a dental microscope and laser dentistry. Parking and wheelchair access are available."
   ],
   [
-    "How much does dental treatment cost?",
-    "The cost depends on the treatment required, the complexity of the dental condition and the individual treatment plan. Contact our clinic for consultation and fee details."
+    "How do I book an appointment?",
+    "Call or WhatsApp our EGL, Domlur clinic on +91 89714 02494, or our Magrath Road, Ashok Nagar clinic on +91 90360 31742. You can also book online through our contact page. Patients travelling from abroad can email us at thomasbobby228@gmail.com."
   ],
   [
-    "Where is the dental clinic located?",
-    "We have two clinics in Bengaluru: one on Magrath Road, Ashok Nagar, opposite Garuda Mall, and one at EGL Embassy Golf Links, Domlur."
+    "Who is the best orthodontist in Bengaluru?",
+    "The right orthodontist depends on your needs, so compare qualifications, experience, the treatments offered, and how clearly your treatment plan is explained. At our clinic, Dr. Pranav Pradeep (MDS, Invisalign provider) and Dr. Amit Asudani (clear aligners and smile design) treat children and adults with braces and clear aligners. Both plan every treatment around your bite, your face and your lifestyle."
+  ],
+  [
+    "Is there a good dentist near me in Domlur or near MG Road?",
+    "Yes. Our EGL clinic in Domlur serves patients from Indiranagar, Domlur and Old Airport Road. Our Magrath Road clinic in Ashok Nagar, opposite Garuda Mall, is a few minutes from MG Road, Brigade Road and Richmond Road. Both are open Monday to Saturday, and you can book by phone or WhatsApp."
+  ],
+  [
+    "Where can I find a root canal specialist near me?",
+    "Root canals at both our clinics are done by experienced endodontists. Dr. Rajaram S is a conservative dentist and endodontist, and Dr. Saad Ahmed holds a fellowship in endodontics. We use a dental microscope and digital X-rays so the treatment is precise, comfortable and saves your natural tooth wherever possible."
+  ],
+  [
+    "Can I get a second opinion?",
+    "Yes. Bring your X-rays, scans or another dentist's treatment plan, and we'll review them with you and explain your options clearly. You're under no obligation to start treatment with us."
+  ],
+  [
+    "What happens at the first consultation, and how long does it take?",
+    "Your first visit usually takes 30 to 45 minutes. We examine your teeth and gums, take digital scans or X-rays if needed, and explain what we find. Then we talk through a personalised treatment plan with you before any treatment begins."
+  ],
+  [
+    "How do you keep treatment safe and hygienic?",
+    "Patient safety is a priority at both clinics. We sterilise every instrument in a Class B autoclave and follow internationally recommended infection-control protocols to prevent cross-infection. We also disinfect surfaces between patients and use single-use items wherever possible."
+  ],
+  [
+    "Who is the best dental implant specialist in Bengaluru?",
+    "Dr. Bobby Thomas (BDS, FICOI) has more than 30 years of experience placing implants. He works alongside Dr. Romir Navaneetham, an implantologist with an MDS. We plan implants using CBCT 3D imaging, which makes placement safer and more accurate, for anything from a single missing tooth to full-mouth implants."
+  ],
+  [
+    "Do you treat jaw pain and TMJ problems?",
+    "Yes. Dr. Romir Navaneetham is a TMJ specialist who treats jaw pain, clicking, teeth grinding and related headaches. Treatment can include a bite assessment, custom splints or night guards, and follow-up care."
+  ],
+  [
+    "Do you treat children?",
+    "Yes. We offer gentle, preventive dental care for children in a calm, friendly setting, so dental visits feel comfortable from an early age."
   ]
 ];

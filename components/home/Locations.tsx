@@ -10,7 +10,7 @@ export function Locations() {
       <div className="wrap">
         <div className="section-head split">
           <div>
-            <span className="eyebrow" data-reveal="">WE LOOK FORWARD TO WELCOMING YOU</span>
+            <span className="eyebrow" data-reveal="">FIND US</span>
             <h2 id="loc-h" className="split h2" data-reveal=""><SplitWords>Find Your <span className="em">Way to Us.</span></SplitWords></h2>
           </div>
           <p className="lead" data-reveal="">Two clinics in Bengaluru: EGL Domlur and Magrath Road, opposite Garuda Mall.</p>

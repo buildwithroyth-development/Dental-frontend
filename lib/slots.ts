@@ -4,8 +4,8 @@
    With no credentials set, every slot inside opening hours is offered. */
 import { createSign } from "node:crypto";
 
-/* PLACEHOLDER hours (Monday to Saturday): confirm with the clinic. */
-export const hours = { open: "09:30", close: "19:00", lunch: ["13:00", "14:00"], slotMinutes: 30, closedDays: [0] as number[] };
+/* Hours from the clinic's content document: Monday to Saturday, 10:00 AM to 7:30 PM. The lunch break is still unconfirmed. */
+export const hours = { open: "10:00", close: "19:30", lunch: ["13:00", "14:00"], slotMinutes: 30, closedDays: [0] as number[] };
 
 /* India has no daylight saving, so the offset is fixed */
 const OFFSET = "+05:30";

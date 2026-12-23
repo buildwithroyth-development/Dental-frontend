@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Shapes } from "@/components/shared/Shapes";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { TechnologyCards } from "@/components/shared/TechnologyCards";
@@ -13,6 +14,7 @@ export function Technology() {
           </h2>
         </div>
         <TechnologyCards />
+        <p className="more-link" data-reveal=""><Link className="link" href="/technology">All our technology →</Link></p>
       </div>
     </section>
   );
