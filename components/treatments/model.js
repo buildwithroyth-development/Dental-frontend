@@ -279,6 +279,74 @@ export function createMouth({ stage, names, onPick }) {
     var j = new T.Mesh(new T.SphereGeometry(0.2, 24, 18), joint); j.position.set(end.x * 1.06, 0.62, end.z - 0.68); lower.add(j); joints.push(j);
   });
 
+
+  /* ---- the other ten treatments ---- */
+  /* clear aligner: a thin glassy shell over every tooth */
+  var alignerMat = new T.MeshPhysicalMaterial({ color: col(0xe4f2fa), roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, transparent: true, opacity: 0, depthWrite: false, envMapIntensity: 1.4 });
+  var aligners = teeth.map(function (t) {
+    var m = new T.Mesh(t.mesh.geometry, alignerMat); m.scale.setScalar(1.075); m.visible = false; t.flip.add(m); return m;
+  });
+
+  /* veneers: thin porcelain shells that settle onto the six upper front teeth */
+  var veneerMat = new T.MeshPhysicalMaterial({ color: col(0xfffaf2), roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05, emissive: col(0xffffff), emissiveIntensity: 0.18, transparent: true, opacity: 0, envMapIntensity: 1 });
+  var veneers = [];
+  teeth.forEach(function (t) {
+    if (!t.up || t.i > 2) return;
+    var h = heights[t.i], shell = new T.Mesh(new T.SphereGeometry(1, 28, 18), veneerMat);
+    shell.scale.set(widths[t.i] * 0.47, h * 0.4, 0.045);
+    shell.userData.base = { y: 0.3 * h - 0.38, z: t.i === 2 ? 0.2 : 0.17 };
+    shell.visible = false; t.holder.add(shell); veneers.push(shell);
+  });
+
+  /* whitening and the wedding: sparkles on the smile, and a ring above it */
+  var starMap = (function () {
+    var c = document.createElement("canvas"); c.width = c.height = 64;
+    var g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.2, "rgba(255,246,222,0.55)"); r.addColorStop(1, "rgba(255,240,210,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = "rgba(255,255,255,0.95)"; g.fillRect(31, 2, 2, 60); g.fillRect(2, 31, 60, 2);
+    return new T.CanvasTexture(c);
+  })();
+  var sparkles = [[-1.15, 0.95, 1.9], [-0.62, 1.2, 1.95], [-0.15, 0.7, 2.0], [0.35, 1.15, 1.98], [0.85, 0.82, 1.92], [1.3, 1.1, 1.8], [0.1, 1.5, 1.9]].map(function (at, n) {
+    var sp = new T.Sprite(new T.SpriteMaterial({ map: starMap, blending: T.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+    sp.position.set(at[0], at[1], at[2]); sp.userData.phase = n * 1.7; sp.visible = false; mouth.add(sp); return sp;
+  });
+  var wedding = new T.Group(), band = new T.Mesh(new T.TorusGeometry(0.34, 0.05, 16, 48), gold), gem = new T.Mesh(new T.OctahedronGeometry(0.11), new T.MeshStandardMaterial({ color: col(0xf6fbff), metalness: 0.1, roughness: 0.04, emissive: col(0xbfe3ff), emissiveIntensity: 0.5 }));
+  gem.position.y = 0.43; wedding.add(band, gem); wedding.rotation.x = 0.5; wedding.position.set(0, 1.95, 2.05); wedding.visible = false; mouth.add(wedding);
+
+  /* laser and microscope: a handpiece with a beam on the gum, seen through a lens */
+  var laser = new T.Group(), beamMat = new T.MeshBasicMaterial({ color: col(0x8feaff), toneMapped: false, transparent: true, opacity: 0.8, blending: T.AdditiveBlending, depthWrite: false });
+  (function () {
+    var rod = new T.Mesh(new T.CylinderGeometry(0.075, 0.1, 2.1, 20), steel); rod.rotation.x = Math.PI / 2; rod.position.z = 1.95; laser.add(rod);
+    var collar = new T.Mesh(new T.TorusGeometry(0.1, 0.022, 10, 24), gold); collar.position.z = 1.1; laser.add(collar);
+    var beam = new T.Mesh(new T.CylinderGeometry(0.018, 0.045, 0.85, 14), beamMat); beam.rotation.x = Math.PI / 2; beam.position.z = 0.5; beam.name = "beam"; laser.add(beam);
+    var spot = new T.Mesh(new T.SphereGeometry(0.075, 16, 12), beamMat); spot.name = "spot"; laser.add(spot);
+  })();
+  laser.position.set(0.55, 0.82, 1.7); laser.lookAt(2.2, 0.1, 4.6); laser.visible = false; mouth.add(laser);
+  var lens = new T.Group();
+  lens.add(new T.Mesh(new T.TorusGeometry(0.85, 0.035, 12, 64), gold));
+  lens.add(new T.Mesh(new T.CircleGeometry(0.85, 48), new T.MeshBasicMaterial({ color: col(0xdff4ff), transparent: true, opacity: 0.1, depthWrite: false, toneMapped: false })));
+  lens.position.set(0.4, 0.75, 2.75); lens.visible = false; mouth.add(lens);
+
+  /* wisdom teeth: the nerve that runs below the lower jaw, the thing a 3D scan lets us avoid */
+  var nerveMat = new T.MeshBasicMaterial({ color: col(0xf0a850), toneMapped: false }), nerves = [];
+  [-1, 1].forEach(function (s) {
+    var pts = [];
+    for (var k = 0; k <= 24; k++) { var ang = s * (slots[1] + (slots[6] + 0.14 - slots[1]) * k / 24), v = arch(ang), n = new T.Vector3(v.x / 4.2, 0, (v.z + 1.05) / 6).normalize(); pts.push(new T.Vector3(v.x * 0.95 - n.x * 0.04, -1.08 + 0.12 * k / 24, v.z * 0.95 - 0.05 - n.z * 0.04)); }
+    var m = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 60, 0.034, 8, false), nerveMat); m.visible = false; lower.add(m); nerves.push(m);
+  });
+
+  /* PRF: an amber clot in the place of a lower premolar, with droplets of the concentrate above it */
+  var socket = find(false, 1, 4), prf = new T.Group(), amber = new T.MeshPhysicalMaterial({ color: col(0xe9a824), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, emissive: col(0xb86e00), emissiveIntensity: 0.4, transparent: true, opacity: 0.88 }), drops = [];
+  (function () {
+    var clot = new T.Mesh(new T.SphereGeometry(1, 28, 18), amber); clot.scale.set(0.2, 0.11, 0.17); clot.position.y = 0.03; prf.add(clot);
+    var sheet = new T.Mesh(new T.CylinderGeometry(0.24, 0.24, 0.025, 32), amber); sheet.position.y = 0.12; prf.add(sheet);
+    [[-0.12, 0.42, 0.04], [0.1, 0.62, -0.05], [0.0, 0.84, 0.08], [0.16, 0.5, 0.1]].forEach(function (d, n) {
+      var drop = new T.Mesh(new T.SphereGeometry(0.045 - n * 0.004, 14, 10), amber); drop.position.set(d[0], d[1], d[2]); drop.userData.y = d[1]; drop.userData.n = n; prf.add(drop); drops.push(drop);
+    });
+  })();
+  prf.position.copy(socket.holder.position); prf.position.y += 0.05; prf.visible = false; lower.add(prf);
+
   var VIEWS = {
     "general-dentistry": { yaw: 0, pitch: 0.08, dist: 9.8, at: [0, 0, 0.2], open: 0.12 },
     "teeth-cleaning": { yaw: -0.35, pitch: 0.12, dist: 9, at: [-0.2, 0, 0.7], open: 0.16 },
@@ -290,12 +358,22 @@ export function createMouth({ stage, names, onPick }) {
     "orthodontics": { yaw: 0.3, pitch: 0.06, dist: 9, at: [0, 0, 0.7], open: 0.1 },
     "pediatric-dentistry": { yaw: -0.25, pitch: 0.22, dist: 11.8, at: [0, 0, 0.2], open: 0.26 },
     "tmj-facial-pain": { yaw: 1.5, pitch: 0.06, dist: 11, at: [0.3, 0, -0.4], open: 0.2 },
-    "dentofacial-care": { yaw: 0.75, pitch: 0.14, dist: 12, at: [0, 0, -0.1], open: 0.14 }
+    "dentofacial-care": { yaw: 0.75, pitch: 0.14, dist: 12, at: [0, 0, -0.1], open: 0.14 },
+    "invisalign": { yaw: 0.25, pitch: 0.06, dist: 8.6, at: [0, 0, 0.9], open: 0.1 },
+    "tooth-extraction": { yaw: -0.9, pitch: 0.32, dist: 8.2, at: [-1.55, -0.6, 0.1], open: 0.4 },
+    "wisdom-tooth-extraction": { yaw: 1.2, pitch: 0.24, dist: 9.2, at: [1.75, -0.35, -0.45], open: 0.42 },
+    "teeth-whitening": { yaw: 0, pitch: 0.03, dist: 8.4, at: [0, 0.35, 1.2], open: 0.16 },
+    "veneers": { yaw: 0.12, pitch: 0.0, dist: 7.6, at: [0, 0.6, 1.4], open: 0.2 },
+    "full-mouth-rehabilitation": { yaw: 0.5, pitch: 0.16, dist: 11.5, at: [0.4, -0.1, 0.2], open: 0.34 },
+    "pre-wedding-smile": { yaw: 0, pitch: 0.04, dist: 8.6, at: [0, 0.6, 1.3], open: 0.14 },
+    "laser-microscopic-dentistry": { yaw: 0.3, pitch: 0.04, dist: 8.2, at: [0.45, 0.5, 1.7], open: 0.28 },
+    "prp-prf-therapy": { yaw: 0.9, pitch: 0.34, dist: 7.8, at: [1.3, -0.55, 0.5], open: 0.4 }
   };
 
-  var now = { yaw: 0.6, pitch: 0.3, dist: 15, x: 0, y: 0, z: 0, open: 0.5, scale: 1, lift: 0, canal: 0, braces: 0, bridge: 0, bone: 0, joint: 0 };
+  var now = { yaw: 0.6, pitch: 0.3, dist: 15, x: 0, y: 0, z: 0, open: 0.5, scale: 1, lift: 0, canal: 0, braces: 0, bridge: 0, bone: 0, joint: 0, aligner: 0, veneer: 0, shine: 0, ring: 0, laser: 0, nerve: 0, prf: 0 };
   var goal = {}, id = "", drag = { yaw: 0, pitch: 0 }, snap = false;
 
+  var extract = find(false, -1, 4);
   function toothGoal(t) {
     var g = { glow: 0, op: 1, lift: 0 };
     if (id === "cosmetic-dentistry") { if (t.up && t.front) g.glow = 0.34; else g.op = 0.5; }
@@ -304,6 +382,15 @@ export function createMouth({ stage, names, onPick }) {
     if (id === "root-canal") { if (t === rc) { g.op = 0.52; } else g.op = 0.4; }
     if (id === "gum-periodontal") g.op = 0.75;
     if (id === "pediatric-dentistry" && t.i > 4) g.op = 0;
+    if (id === "invisalign") g.glow = 0.05;
+    if (id === "tooth-extraction") { if (t === extract) { g.lift = 0.95; g.glow = 0.12; } else g.op = 0.5; }
+    if (id === "wisdom-tooth-extraction") { if (t.i === 6) { g.glow = 0.4; g.lift = t.up ? -0.3 : 0.35; } else g.op = 0.38; }
+    if (id === "teeth-whitening") g.glow = 0.62;
+    if (id === "veneers") { if (t.up && t.i < 3) g.op = 0.55; else g.op = 0.6; }
+    if (id === "full-mouth-rehabilitation") { if (span.indexOf(t) > -1 || t === pick) { g.glow = 0.34; g.lift = t === pick ? 0.5 : 0.05; } else g.glow = 0.12; }
+    if (id === "pre-wedding-smile") { if (t.front) g.glow = 0.55; else g.op = 0.55; }
+    if (id === "laser-microscopic-dentistry") g.op = 0.8;
+    if (id === "prp-prf-therapy") { if (t === socket) g.op = 0; else g.op = 0.55; }
     return g;
   }
   function gumGoal(g) {
@@ -311,6 +398,9 @@ export function createMouth({ stage, names, onPick }) {
     if (id === "gum-periodontal") o.glow = 0.22;
     if (!g.up && (id === "dental-implants" || id === "root-canal")) o.op = 0.3;
     if (id === "cosmetic-dentistry" || id === "crowns-bridges") o.op = 1;
+    if (id === "laser-microscopic-dentistry") o.glow = 0.12;
+    if (id === "full-mouth-rehabilitation" && !g.up) o.op = 0.55;
+    if (id === "wisdom-tooth-extraction" && !g.up) o.op = 0.3;
     if (id === "tmj-facial-pain") o.op = 0.65;
     return o;
   }
@@ -321,7 +411,13 @@ export function createMouth({ stage, names, onPick }) {
     goal = { yaw: v.yaw, pitch: v.pitch, dist: v.dist, x: v.at[0], y: v.at[1], z: v.at[2], open: v.open,
       scale: id === "pediatric-dentistry" ? 0.82 : 1, canal: id === "root-canal" ? 1 : 0, braces: id === "orthodontics" ? 1 : 0,
       bridge: id === "crowns-bridges" ? 1 : 0, lift: id === "dental-implants" ? 1 : 0,
-      bone: id === "tmj-facial-pain" || id === "dentofacial-care" ? 0.78 : 0, joint: id === "tmj-facial-pain" ? 0.95 : 0 };
+      bone: id === "tmj-facial-pain" || id === "dentofacial-care" ? 0.78 : id === "wisdom-tooth-extraction" ? 0.3 : id === "full-mouth-rehabilitation" ? 0.45 : 0, joint: id === "tmj-facial-pain" ? 0.95 : 0,
+      aligner: id === "invisalign" ? 1 : 0, veneer: id === "veneers" ? 1 : 0, shine: id === "teeth-whitening" || id === "pre-wedding-smile" ? 1 : 0, ring: id === "pre-wedding-smile" ? 1 : 0,
+      laser: id === "laser-microscopic-dentistry" ? 1 : 0, nerve: id === "wisdom-tooth-extraction" ? 1 : 0, prf: id === "prp-prf-therapy" ? 1 : 0 };
+    goal.lift = id === "dental-implants" || id === "full-mouth-rehabilitation" ? 1 : 0;
+    goal.bridge = id === "crowns-bridges" || id === "full-mouth-rehabilitation" ? 1 : 0;
+    var bright = id === "teeth-whitening" || id === "pre-wedding-smile";
+    teeth.forEach(function (t) { t.mat.emissive.copy(bright ? col(0xffffff) : col(0x9c8466)); });
     drag.yaw = drag.pitch = 0;
     snap = reduce;
     wake();
@@ -387,6 +483,15 @@ export function createMouth({ stage, names, onPick }) {
     if (now.braces > 0.03) braces.forEach(function (b) { if (b.geometry.type === "BoxGeometry") b.scale.setScalar(now.braces); });
     bridge.visible = now.bridge > 0.05; bridge.position.y = 0.2 * (1 - now.bridge) - 0.04;
     cavity.visible = now.bone < 0.05;
+    alignerMat.opacity = 0.3 * now.aligner; aligners.forEach(function (m) { m.visible = now.aligner > 0.02; });
+    veneerMat.opacity = Math.min(1, now.veneer * 1.4); veneers.forEach(function (m) { m.visible = now.veneer > 0.03; m.position.set(0, m.userData.base.y, m.userData.base.z + 0.5 * (1 - now.veneer)); });
+    sparkles.forEach(function (sp) { var tw = reduce ? 0.7 : 0.5 + 0.5 * Math.sin(clock * 2.6 + sp.userData.phase); sp.visible = now.shine > 0.03; sp.material.opacity = now.shine * tw; sp.scale.setScalar(0.1 + 0.34 * tw * now.shine); });
+    wedding.visible = now.ring > 0.03; wedding.scale.setScalar(0.4 + 0.6 * now.ring); wedding.rotation.y = reduce ? 0.5 : clock * 0.9; wedding.position.y = 1.95 + (reduce ? 0 : 0.05 * Math.sin(clock * 1.7));
+    laser.visible = lens.visible = now.laser > 0.03; laser.scale.setScalar(0.6 + 0.4 * now.laser); lens.scale.setScalar(0.7 + 0.3 * now.laser);
+    beamMat.opacity = 0.55 + (reduce ? 0.2 : 0.25 * Math.sin(clock * 14));
+    nerves.forEach(function (m) { m.visible = now.nerve > 0.03; });
+    prf.visible = now.prf > 0.03; prf.scale.setScalar(0.5 + 0.5 * now.prf);
+    drops.forEach(function (d) { d.position.y = d.userData.y + (reduce ? 0 : 0.05 * Math.sin(clock * 2 + d.userData.n * 1.3)); });
     bone.opacity = now.bone; joint.opacity = now.joint; bones.forEach(function (b) { b.visible = now.bone > 0.02; }); joints.forEach(function (j) { j.visible = now.joint > 0.02; j.scale.setScalar(1 + (reduce ? 0 : 0.12 * Math.sin(clock * 3.2))); });
 
     var breathe = reduce ? 0 : id === "dentofacial-care" || id === "tmj-facial-pain" ? 0.09 * (0.5 + 0.5 * Math.sin(clock * 1.6)) : 0.012 * Math.sin(clock * 1.1);
@@ -416,7 +521,7 @@ export function createMouth({ stage, names, onPick }) {
     seen.disconnect(); sized.disconnect();
     wet.dispose();
     scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
-    ridges.dispose(); stipple.dispose(); scene.environment.dispose();
+    ridges.dispose(); stipple.dispose(); starMap.dispose(); scene.environment.dispose();
     renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
     tip.classList.remove("on");
   }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { PageHero } from "@/components/shared/PageHero";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
-import { Photo } from "@/components/shared/Photo";
-import { treatments } from "@/lib/site";
-import { TreatmentExplorer, modelled } from "@/components/treatments/TreatmentExplorer";
+import { TreatmentExplorer } from "@/components/treatments/TreatmentExplorer";
 
 export const metadata: Metadata = {
   title: "Dental Treatments in Bengaluru | Dr. Bobby Thomas Dental",
@@ -35,22 +32,6 @@ export default function TreatmentsPage() {
             </div>
           </div>
           <TreatmentExplorer full />
-        </div>
-      </section>
-      <section className="rel" aria-labelledby="more-h">
-        <div className="wrap">
-          <h2 id="more-h" className="split" data-reveal=""><SplitWords>More treatments</SplitWords></h2>
-          <div className="rel-grid">
-            {treatments.filter((t) => !modelled.has(t.id)).map((t) => (
-              <Link className="rc" href={`/treatments/${t.id}`} data-reveal="" key={t.id}>
-                <Photo name={`treat-${t.id}`} alt="" sizes="(max-width: 759px) 100vw, 33vw" />
-                <div className="txt">
-                  <h3>{t.name}<span aria-hidden="true">→</span></h3>
-                  <p>{t.short}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
       <CtaBand />

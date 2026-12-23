@@ -8,7 +8,7 @@
 .explorer .picker > li { counter-increment: t; position: relative; min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.5rem clamp(1.15rem, 2.5vw, 2rem) 1.35rem; }
 .explorer .picker > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--cocoa); transform: scaleY(0); transform-origin: top; }
 .explorer .picker h3 button { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; width: 100%; padding: 0; background: none; border: 0; text-align: left; cursor: pointer; font: 500 clamp(1.35rem, 2.2vw, 1.85rem)/1.2 var(--font-display); letter-spacing: -.025em; }
-.explorer .picker h3 button::before { content: counter(t, decimal-leading-zero) " / 10"; font: 600 .75rem/1 var(--font-text); letter-spacing: .08em; padding: .5rem .75rem; border-radius: 999px; background: var(--accent-soft); color: var(--cocoa); }
+.explorer .picker h3 button::before { content: counter(t, decimal-leading-zero) " / 20"; font: 600 .75rem/1 var(--font-text); letter-spacing: .08em; padding: .5rem .75rem; border-radius: 999px; background: var(--accent-soft); color: var(--cocoa); }
 .explorer .picker h3 button:hover { color: var(--caramel); }
 .explorer .detail { margin-top: .8rem; font-size: .95rem; }
 .explorer .detail > p:first-child { color: var(--muted); font-size: 1.02rem; }
