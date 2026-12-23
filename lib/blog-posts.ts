@@ -4,7 +4,7 @@ import type { Section } from "./content";
 
 export type BlogPost = {
   slug: string; title: string; keyword: string; meta: string; category: string; minutes: number;
-  intro: string[]; sections: Section[]; note: string | null;
+  intro: string[]; sections: Section[]; note: string | null; cta: string | null;
 };
 
 export const blogPosts = [
@@ -108,7 +108,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a visit: Call or WhatsApp our Domlur clinic on +91 89714 02494, or our Magrath Road clinic on +91 90360 31742."
  },
  {
   "slug": "is-teeth-alignment-expensive-bangalore",
@@ -176,7 +177,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Find out what your treatment would cost: Book a consultation at our Domlur (+91 89714 02494) or Magrath Road (+91 90360 31742) clinic."
  },
  {
   "slug": "dental-implants-missing-teeth-bangalore",
@@ -306,7 +308,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": null
+  "note": null,
+  "cta": "Book an implant consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "teeth-alignment-dentist-bangalore",
@@ -393,7 +396,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": null
+  "note": null,
+  "cta": "Book an alignment consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "dental-implant-cost-bangalore",
@@ -487,7 +491,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Get an exact quote: Book a consultation at Domlur (+91 89714 02494) or Magrath Road (+91 90360 31742)."
  },
  {
   "slug": "is-cavity-filling-painful",
@@ -583,7 +588,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a check-up: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "root-canal-cost-bangalore",
@@ -687,7 +693,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "why-good-dentist-matters-root-canal",
@@ -755,7 +762,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "right-age-teeth-alignment-children",
@@ -828,7 +836,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": null
+  "note": null,
+  "cta": "Book your child’s check-up: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "how-much-does-teeth-alignment-cost-bangalore",
@@ -936,7 +945,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a consultation to compare your options: Domlur +91 89714 02494 · Magrath Road +91 90360 31742. The consultation fee is ₹600."
  },
  {
   "slug": "invisible-braces-dentist-bangalore-dr-pranav-pradeep",
@@ -1069,7 +1079,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book an appointment with Dr. Pranav Pradeep: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "invisalign-bangalore-guide",
@@ -1198,7 +1209,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book an Invisalign consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "dental-insurance-claims-bangalore",
@@ -1324,7 +1336,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Questions about your cover? Call our Domlur clinic on +91 89714 02494 or our Magrath Road clinic on +91 90360 31742 before your visit."
  },
  {
   "slug": "root-canal-specialist-near-me-bangalore",
@@ -1443,7 +1456,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": null
  },
  {
   "slug": "pediatric-dentist-domlur-bangalore",
@@ -1562,7 +1576,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": null
+  "note": null,
+  "cta": null
  },
  {
   "slug": "tooth-extraction-cost-bangalore",
@@ -1641,7 +1656,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "braces-teeth-alignment-specialist-bangalore",
@@ -1752,7 +1768,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": null
+  "note": null,
+  "cta": "Book a braces consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "how-to-choose-orthodontist-bangalore",
@@ -1834,7 +1851,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Bring your questions to a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742. The consultation fee is ₹600."
  },
  {
   "slug": "braces-vs-invisalign",
@@ -1962,7 +1980,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "is-root-canal-painful",
@@ -2044,7 +2063,8 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs."
+  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  }
 ] as unknown as BlogPost[];
 

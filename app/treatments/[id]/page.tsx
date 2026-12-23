@@ -10,7 +10,7 @@ import { Photo } from "@/components/shared/Photo";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { SectionBody, sectionHeading } from "@/components/treatment/SectionBody";
 import { treatmentDetails } from "@/lib/content";
-import { site, treatments } from "@/lib/site";
+import { clinics, site, treatments } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { faqSchema } from "@/lib/seo";
 
@@ -61,6 +61,7 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
               <div className="actions rise" style={delay(220)}>
                 <Link className="btn" href={`/contact?treatment=${id}`}>Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
                 <a className="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
+                <a className="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
               </div>
             </div>
             <Photo name={`treat-${id}`} alt={treatment.name} mask priority />
@@ -88,6 +89,9 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
             <h2 className="split" data-reveal=""><SplitWords>Frequently Asked Questions</SplitWords></h2>
             <Faq items={detail.faqs} />
           </section>
+          <p className="tp-book" data-reveal="">
+            <b>Book your consultation:</b> {clinics.map((c, i) => <span key={c.id}>{i > 0 && " · "}{c.name.split(",")[0]} <a href={c.phoneHref}>{c.phone}</a></span>)} · Monday to Saturday, 10:00 AM–7:30 PM
+          </p>
         </div>
       </div>
 

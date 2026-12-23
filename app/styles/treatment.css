@@ -96,3 +96,7 @@
   .blog-post .tp-hero h1 { max-width: 24ch; }
   .blog-post .tp-main > .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.5rem; }
   .blog-post .tp-main > .disclaimer { margin-top: 1.5rem; }
+  .blog-post .bp-cta { margin-top: 2.5rem; font-weight: 500; max-width: 60ch; }
+  .blog-post .bp-cta + .actions { margin-top: 1rem; }
+  .tp-book { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 62ch; }
+  .tp-book a { white-space: nowrap; }

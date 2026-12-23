@@ -46,7 +46,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
           <Crumbs trail={[["Blog", "/blog"]]} current={post.title} />
           <span className="eyebrow rise">{post.category}</span>
           <h1 className="split"><SplitWords>{post.title}</SplitWords></h1>
-          <p className="bp-meta rise" style={delay(100)}>By the {site.name} team · {post.minutes} min read</p>
+          <p className="bp-meta rise" style={delay(100)}>{post.minutes} min read</p>
           {post.intro.map((text, i) => <p className="lead rise" style={delay(150 + i * 40)} key={text}>{text}</p>)}
         </div>
       </section>
@@ -59,6 +59,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               <SectionBody section={section} />
             </section>
           ))}
+          {post.cta && <p className="bp-cta" data-reveal="">{post.cta}</p>}
           <div className="actions" data-reveal="">
             <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
             <a className="btn btn-ghost" href={site.phoneHref}>Call {site.phone}</a>
