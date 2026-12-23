@@ -67,3 +67,14 @@
     .js .rise { opacity: 0; transform: translateY(12px); animation: rise 800ms var(--ease-out) forwards; animation-delay: var(--d, 0ms); }
   }
   @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* comparison and information tables */
+  .tp-table { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--line-strong); border-radius: 16px; -webkit-overflow-scrolling: touch; }
+  .tp-table:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+  .tp-table table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+  .tp-table th, .tp-table td { padding: .8rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .tp-table thead th { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--surface); }
+  .tp-table tbody th { font-weight: 600; width: 28%; }
+  .tp-table td { color: var(--muted); }
+  .tp-table tbody tr:last-child > * { border-bottom: 0; }
+  .tp-sec > :is(.sym, .opts, .tp-table, .p-lead, .p-more, .steps) + :is(.sym, .opts, .tp-table, .steps) { margin-top: 1.4rem; }

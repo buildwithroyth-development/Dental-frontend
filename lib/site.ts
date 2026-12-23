@@ -55,6 +55,11 @@ export const treatments: Treatment[] = [
     "short": "Braces and clear aligner options to improve tooth alignment and address bite-related concerns."
   },
   {
+    "id": "invisalign",
+    "name": "Invisalign Aligners",
+    "short": "Clear, removable aligners that gradually straighten teeth, planned by an orthodontist."
+  },
+  {
     "id": "pediatric-dentistry",
     "name": "Pediatric Dentistry",
     "short": "Preventive and general dental care for children, with an emphasis on comfortable dental visits and healthy oral habits."
@@ -68,6 +73,46 @@ export const treatments: Treatment[] = [
     "id": "dentofacial-care",
     "name": "Dentofacial Care",
     "short": "Care that looks at how your teeth, jaws, bite and facial structure work together to support comfort, function and appearance."
+  },
+  {
+    "id": "tooth-extraction",
+    "name": "Tooth Extraction",
+    "short": "Careful, comfortable removal of a tooth that cannot be saved, with a plan to replace it."
+  },
+  {
+    "id": "wisdom-tooth-extraction",
+    "name": "Wisdom Tooth Extraction",
+    "short": "Planned removal of problem wisdom teeth, using 3D imaging for safer treatment."
+  },
+  {
+    "id": "teeth-whitening",
+    "name": "Teeth Whitening",
+    "short": "Professional whitening planned around your teeth, to lift stains and brighten your smile."
+  },
+  {
+    "id": "veneers",
+    "name": "Veneers & Smile Rehabilitation",
+    "short": "Thin ceramic or composite shells that reshape and refine the front teeth."
+  },
+  {
+    "id": "full-mouth-rehabilitation",
+    "name": "Full Mouth Rehabilitation",
+    "short": "A step-by-step plan to rebuild the function and appearance of the whole mouth."
+  },
+  {
+    "id": "pre-wedding-smile",
+    "name": "Pre-Wedding Smile Makeover",
+    "short": "Whitening, smile design and more, planned around your wedding date."
+  },
+  {
+    "id": "laser-microscopic-dentistry",
+    "name": "Laser & Microscopic Dentistry",
+    "short": "Laser and microscope-assisted treatment for greater precision and comfort."
+  },
+  {
+    "id": "prp-prf-therapy",
+    "name": "PRP & PRF Therapy",
+    "short": "Healing concentrates made from your own blood, used alongside surgical treatment."
   }
 ];
 

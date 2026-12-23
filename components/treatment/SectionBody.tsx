@@ -7,6 +7,21 @@ export const sectionHeading = (s: Section) => (s.type === "pair" ? "Understandin
 
 export function SectionBody({ section: s }: { section: Section }) {
   switch (s.type) {
+    case "mixed":
+      return <>{s.blocks.map((block, i) => <SectionBody section={block} key={i} />)}</>;
+    case "table":
+      return (
+        <div className="tp-table" data-reveal="" tabIndex={0} role="region" aria-label={s.h || "Comparison"}>
+          <table>
+            <thead><tr>{s.head.map((cell, i) => <th scope="col" key={i}>{cell}</th>)}</tr></thead>
+            <tbody>
+              {s.rows.map((row, i) => (
+                <tr key={i}>{row.map((cell, j) => (j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>))}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "text":
       return s.p.map((text, i) => <p className={i ? "p-more" : "p-lead"} data-reveal="" key={text}>{text}</p>);
     case "pair":

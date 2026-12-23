@@ -1,6 +1,8 @@
 /* Detail-page content, taken from the clinic's content document.
    Only server components import this, so it stays out of the browser bundle. */
 
+import { treatmentDocs } from "./treatment-docs";
+
 export type Pair = [title: string, text: string];
 
 export type Section =
@@ -8,14 +10,16 @@ export type Section =
   | { type: "list"; h: string; items: string[]; style?: string; note?: string }
   | { type: "steps"; h: string; items: Pair[] }
   | { type: "options"; h: string; items: Pair[] }
-  | { type: "pair"; items: [title: string, paragraphs: string[]][] };
+  | { type: "pair"; items: [title: string, paragraphs: string[]][] }
+  | { type: "table"; h: string; head: string[]; rows: string[][] }
+  | { type: "mixed"; h: string; blocks: Section[] };
 
 export type TreatmentDetail = {
   fullName: string; seoTitle: string; meta: string; keywords: string[];
   heading: string; intro: string[]; sections: Section[]; faqs: Pair[];
 };
 
-export const treatmentDetails = {
+const earlierDetails = {
   "general-dentistry": {
     "fullName": "General Dentistry",
     "seoTitle": "General Dentist in Bengaluru | Dental Check-ups & Fillings",
@@ -1108,6 +1112,9 @@ export const treatmentDetails = {
     ]
   }
 } as unknown as Record<string, TreatmentDetail>;
+
+/* The clinic's treatment pages document replaces the earlier text and adds the new pages. */
+export const treatmentDetails: Record<string, TreatmentDetail> = { ...earlierDetails, ...treatmentDocs };
 
 export type DoctorDetail = { featured: boolean; bio: string[]; quals?: string[]; interests?: string[] };
 

@@ -524,3 +524,4 @@ dialog.sheet.notice { width: min(420px, calc(100% - 2rem)); text-align: center; 
 @media (pointer: coarse) {
   .site-footer a[href^="tel"], .ct-clinics a, .cl a, .quick a { display: inline-block; padding-block: .5rem; }
 }
+.dd-list { max-height: calc(100vh - 230px); overflow-y: auto; overscroll-behavior: contain; align-content: start; }
