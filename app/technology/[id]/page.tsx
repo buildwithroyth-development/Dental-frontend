@@ -48,8 +48,9 @@ export default async function TechnologyPage({ params }: PageProps<"/technology/
           <Crumbs current={technology.name} />
           <div className="tp-hero-grid">
             <div>
-              <span className="eyebrow rise">{technology.name}</span>
+              <span className="eyebrow rise">{technology.tag ?? technology.name}</span>
               <h1 className="split"><SplitWords>{technology.heading}</SplitWords></h1>
+              {technology.subtitle && <p className="tp-sub rise">{technology.subtitle}</p>}
               {technology.intro.map((text, i) => <p className="lead rise" style={delay(110 + i * 40)} key={text}>{text}</p>)}
               <div className="actions rise" style={delay(220)}>
                 <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>

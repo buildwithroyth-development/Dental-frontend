@@ -164,3 +164,8 @@
 #technology .tech-cards .rc p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; line-height: 1.45; }
 @media (min-width: 760px) and (max-width: 1099px) { #technology .tech-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #technology { padding-top: clamp(1.5rem, 4vw, 3rem); }
+
+/* small label on a technology card, and the line under a technology page heading */
+.rc-tag { display: block; margin-bottom: .3rem; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sand); }
+.tp-sub { margin: -.4rem 0 1rem; font-family: var(--serif, inherit); font-style: italic; font-size: 1.15rem; color: var(--sand); }
+.ab-quals-h { margin: 1.2rem 0 .6rem; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); }

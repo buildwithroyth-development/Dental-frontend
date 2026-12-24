@@ -152,6 +152,7 @@ export default function AboutPage() {
             </figure>
             <div className="ab-founder-text">
               <p className="lead" data-reveal="">Dr. Bobby Thomas (BDS, FICOI, New York University) brings over 30 years of experience in advanced dentistry, supported by specialised training and professional fellowships.</p>
+              <h3 className="ab-quals-h" data-reveal="">Professional Qualifications &amp; Advanced Training</h3>
               <ul className="ab-quals">
                 {["Fellowship in Implantology, FICOI, New York University", "Fellowship training in Lasers and Facial Aesthetics", "Advanced training in Full Mouth Implant Rehabilitation and Immediate Prosthetics", "Fellowship training in Veneers and Smile Rehabilitation", "Certification in TMJ and Splint Therapy", "30+ Years of Advanced Dentistry"].map((q, i) => (
                   <li style={delay(i * 110)} key={q}>{q}</li>

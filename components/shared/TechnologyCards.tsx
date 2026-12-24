@@ -12,6 +12,7 @@ export function TechnologyCards({ exclude }: { exclude?: string }) {
           <Link className="rc" href={`/technology/${t.id}`} data-reveal="" key={t.id}>
             <Photo name={t.image} alt="" sizes="(max-width: 759px) 100vw, 33vw" />
             <div className="txt">
+              {t.tag && <span className="rc-tag">{t.tag}</span>}
               <h3>{t.name}<span aria-hidden="true">→</span></h3>
               <p>{t.summary}</p>
             </div>

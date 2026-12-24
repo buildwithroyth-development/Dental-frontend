@@ -9,6 +9,10 @@ export type FeaturedTechnology = {
   clinicKey: string;
   name: string;
   summary: string;
+  /** Small label shown on the card and above the heading. */
+  tag?: string;
+  /** Line under the page heading. */
+  subtitle?: string;
   heading: string;
   intro: string[];
   sections: Section[];
@@ -131,6 +135,8 @@ export const featuredTechnologies: FeaturedTechnology[] = [
     clinicKey: "cbct",
     name: "CBCT 3D Imaging",
     summary: "Advanced three-dimensional imaging for precise diagnosis and safer treatment planning.",
+    tag: "Precision Diagnostics",
+    subtitle: "Advanced Three-Dimensional Dental Diagnostics",
     heading: "See More. Plan Better. Treat with Precision.",
     intro: [
       "At Dr Bobby Thomas Dental & Implant Centre, accurate diagnosis is the foundation of every successful treatment.",
@@ -180,6 +186,7 @@ export const featuredTechnologies: FeaturedTechnology[] = [
     clinicKey: "autoclave",
     name: "Class B Autoclave",
     summary: "Advanced steam sterilisation technology supporting patient safety and infection control.",
+    tag: "Patient Safety & Hygiene",
     heading: "Your Safety. Our Priority.",
     intro: [
       "At Dr Bobby Thomas Dental & Implant Centre, patient safety and hygiene are an essential part of every dental procedure.",
