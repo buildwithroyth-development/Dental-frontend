@@ -14,8 +14,13 @@
   .fab :is(a, button):hover span, .fab :is(a, button):focus-visible span { opacity: 1; translate: 0 -50%; }
   .fab :is(a, button):hover { scale: 1.06; }
 }
-/* on larger screens the buttons stay round icons so they never sit over the text; the name slides out on hover */
-@media (min-width: 1060px) { .fab { right: 1.5rem; bottom: 1.5rem; } }
+/* on the web: icon and name together */
+@media (min-width: 1060px) {
+  .fab { right: 1.5rem; bottom: 1.5rem; }
+  .fab a, .fab button { width: auto; height: 3.25rem; padding: 0 1.4rem 0 1.1rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .65rem; }
+  .fab span { position: static; translate: none; padding: 0; background: none; border: 0; opacity: 1; font-size: .9rem; letter-spacing: .02em; }
+  .fab-book span { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+}
 /* the clinic-picker bar is replaced by these buttons */
 .float-cta, .qb-sheet { display: none !important; }
 .fab-sheet { position: fixed; inset: auto max(.75rem, env(safe-area-inset-right)) calc(1rem + 3 * 3.25rem + 1.2rem + env(safe-area-inset-bottom)) auto; margin: 0; width: min(18rem, calc(100vw - 1.5rem)); padding: .75rem; background: var(--surface); color: var(--text); border: 1px solid var(--sand); border-radius: 20px; box-shadow: var(--shadow); }

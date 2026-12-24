@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { getImageProps, type StaticImageData } from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clinics, treatments } from "@/lib/site";
@@ -23,8 +24,11 @@ const PhoneIcon = () => (
   </svg>
 );
 
+/** A menu thumbnail is 44px wide, so ask the image optimiser for a small copy instead of the full photograph. */
+const thumbUrl = (img: StaticImageData) => getImageProps({ src: img, alt: "", width: 56, height: 56 }).props.src;
+
 const Thumb = ({ id }: { id: string }) => (
-  <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${images[`treat-${id}`].src})` }} />
+  <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${thumbUrl(images[`treat-${id}`])})` }} />
 );
 
 const techNav = [
@@ -253,7 +257,7 @@ export function Header() {
                   <div className="dd-list">
                     {techNav.map((t) => (
                       <Link href={`/technology/${t.id}`} key={t.id}>
-                        <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${images[t.image].src})` }} />
+                        <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${thumbUrl(images[t.image])})` }} />
                         <span className="tx"><b>{t.name}</b><small>{t.note}</small></span>
                       </Link>
                     ))}
@@ -333,7 +337,7 @@ export function Header() {
               <Link href="/technology"><span>All technology</span></Link>
               {techNav.map((t) => (
                 <Link href={`/technology/${t.id}`} key={t.id}>
-                  <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${images[t.image].src})` }} />
+                  <span className="th" aria-hidden="true" style={{ backgroundImage: `url(${thumbUrl(images[t.image])})` }} />
                   <span>{t.name}</span>
                 </Link>
               ))}
