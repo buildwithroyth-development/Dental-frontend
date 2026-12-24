@@ -7,9 +7,9 @@ import { Photo } from "./Photo";
  * `featured` makes the first tile large, `showAll` ends the grid with a link to /technology,
  * and `exclude` leaves out the page being read.
  */
-export function TechnologyCards({ exclude, featured = false, showAll = false }: { exclude?: string; featured?: boolean; showAll?: boolean }) {
+export function TechnologyCards({ exclude, featured = false, showAll = false, bookCta = false }: { exclude?: string; featured?: boolean; showAll?: boolean; bookCta?: boolean }) {
   const list = featuredTechnologies.filter((t) => t.id !== exclude);
-  const cls = ["tb", featured ? "tb-feat" : "tb-flat", showAll ? "tb-has-all" : ""].filter(Boolean).join(" ");
+  const cls = ["tb", featured ? "tb-feat" : "tb-flat", showAll || bookCta ? "tb-has-all" : ""].filter(Boolean).join(" ");
   return (
     <div className={cls} data-reveal="">
       {list.map((t, i) => (
@@ -24,6 +24,12 @@ export function TechnologyCards({ exclude, featured = false, showAll = false }: 
           <span className="tb-go" aria-hidden="true">→</span>
         </Link>
       ))}
+      {bookCta && (
+        <Link className="tb-tile tb-all" href="/contact">
+          <span className="tb-txt"><small>Seen one you need?</small><b>Book a consultation</b></span>
+          <span className="tb-go" aria-hidden="true">→</span>
+        </Link>
+      )}
       {showAll && (
         <Link className="tb-tile tb-all" href="/technology">
           <span className="tb-txt"><small>{list.length} technologies</small><b>See all our technology</b></span>
