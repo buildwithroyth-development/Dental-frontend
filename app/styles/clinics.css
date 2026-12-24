@@ -25,25 +25,17 @@
 .cmore p { margin: .6rem 0 0; font-size: .84rem; color: var(--muted); }
 .cplate .actions { display: flex; flex-wrap: wrap; gap: .45rem; }
 
+/* two equal cards side by side: photo above, details below, nothing laid over the photo */
+.croute { display: none; }
 @media (min-width: 900px) {
-  .cpanels { flex-direction: row; height: 35rem; }
-  .cpanel { flex: 1 1 0; min-width: 0; transition: flex-grow 550ms var(--ease-out), border-color 300ms ease; }
-  .cpanel .ph { position: absolute; inset: 0; aspect-ratio: auto; }
-  .cplate { position: absolute; left: 1rem; bottom: 1rem; width: min(25.5rem, calc(100% - 2rem)); border-radius: 16px; border: 1px solid var(--line-strong); }
-  .cmore { grid-template-rows: 0fr; margin-top: -.7rem; transition: grid-template-rows 450ms var(--ease-out), margin 450ms var(--ease-out); }
-  /* the first clinic is open until another panel or pin is pointed at */
-  .cpanel:first-child { flex-grow: 1.7; border-color: var(--sand); }
-  .cpanel:first-child .cmore { grid-template-rows: 1fr; margin-top: 0; }
-  .cpin:first-of-type span { background: var(--sand); color: var(--accent-ink); border-color: var(--sand); }
-  .cstage:has(.cpanel:last-child:is(:hover, :focus-within), .cpin:last-of-type:is(:hover, :focus-visible)) {
-    .cpanel:first-child { flex-grow: 1; border-color: var(--line-strong); }
-    .cpanel:first-child .cmore { grid-template-rows: 0fr; margin-top: -.7rem; }
-    .cpanel:last-child { flex-grow: 1.7; border-color: var(--sand); }
-    .cpanel:last-child .cmore { grid-template-rows: 1fr; margin-top: 0; }
-    .cpin:first-of-type span { background: var(--bg); color: var(--text); border-color: var(--line-strong); }
-    .cpin:last-of-type span { background: var(--sand); color: var(--accent-ink); border-color: var(--sand); }
-  }
+  .cpanels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .cpanel { display: flex; flex-direction: column; transition: border-color 250ms ease, transform 200ms var(--ease-out); }
+  .cpanel .ph { aspect-ratio: 16 / 9; }
+  .cplate { flex: 1; align-content: start; padding: 1.4rem 1.5rem 1.5rem; }
+  .cplate .actions { margin-top: auto; }
+  .cmore p { margin-top: .5rem; }
 }
+@media (hover: hover) and (pointer: fine) { .cpanel:hover { border-color: var(--sand); } }
 @media (prefers-reduced-motion: no-preference) {
   .croute > svg { animation: route 1.6s linear infinite; }
 }
