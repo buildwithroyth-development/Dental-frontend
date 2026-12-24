@@ -73,34 +73,31 @@
 }
 @media (max-width: 420px) { .explorer .hint { font-size: .7rem; } .explorer .shots { bottom: 2.9rem; } }
 
-/* homepage: one treatment at a time, beside the mouth; step with the arrows, the numbers above the mouth, or by tapping a tooth */
-.explorer.brief .side { min-width: 0; }
-.explorer.brief .picker { gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; padding: 0; }
-.explorer.brief .picker > li { border: 0; border-radius: 0; padding: 0 1.15rem; }
-.explorer.brief .picker > li + li { border-top: 1px solid var(--line); }
-.explorer.brief .picker h3 button { flex-direction: row; align-items: center; gap: .85rem; min-height: 3.1rem; padding-block: .5rem; font-size: 1.02rem; }
-.explorer.brief .picker h3 button::before { content: counter(t, decimal-leading-zero); flex: none; padding: .35rem .5rem; }
-.explorer.brief .now { display: grid; gap: 1rem; justify-items: start; align-content: center; padding: clamp(1.4rem, 3vw, 2.2rem); border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
-.explorer.brief .now .count { margin: 0; font: 400 .95rem/1 var(--font-text); color: var(--muted); letter-spacing: .08em; }
-.explorer.brief .now .count strong { font: 400 clamp(3rem, 2rem + 4vw, 4.6rem)/.9 var(--font-serif, var(--font-display)); color: var(--sand); letter-spacing: -.02em; margin-right: .2rem; }
-.explorer.brief .now h3 { margin: 0; font: 500 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem)/1.15 var(--font-display); letter-spacing: -.025em; min-height: 2.3em; }
-.explorer.brief .now .lede { margin: 0; color: var(--muted); max-width: 38ch; min-height: 4.8em; }
-.explorer.brief .steps { display: flex; gap: .5rem; margin-top: .4rem; }
-.explorer.brief .steps button { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: 1.1rem; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease; }
-.explorer.brief .steps button:active { transform: scale(.94); }
-@media (hover: hover) and (pointer: fine) { .explorer.brief .steps button:hover { background: var(--sand); border-color: var(--sand); color: #100E0A; } }
+/* homepage: every treatment is visible at once, in two tight columns beside the mouth */
+.explorer.brief .picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-rows: 1fr; gap: .55rem 1rem; padding: 0; background: none; border: 0; }
+.explorer.brief .picker > li { display: flex; align-items: center; overflow: hidden; padding: 0 .6rem 0 .5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: none; transition: background-color 200ms ease; }
+.explorer.brief .picker > li::before { display: none; }
+.explorer.brief .picker h3 { margin: 0; width: 100%; }
+.explorer.brief .picker h3 button { flex-direction: row; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .3rem 0; font: 500 .9rem/1.2 var(--font-text); letter-spacing: -.005em; transition: color 200ms ease, transform 160ms var(--ease-out); }
+.explorer.brief .picker h3 button:active { transform: scale(.98); }
+.explorer.brief .picker h3 button::before { content: counter(t, decimal-leading-zero); flex: none; padding: .28rem .42rem; font-size: .66rem; }
 .explorer.brief .detail { display: none; }
-.explorer.brief.is-live .picker { display: none; }
+.explorer.brief.is-live .picker > li.is-sel { background: var(--accent-soft); border-color: var(--sand); }
+.explorer.brief.is-live .picker > li.is-sel h3 button { color: var(--sand); }
+@media (hover: hover) and (pointer: fine) { .explorer.brief .picker > li:hover { background: var(--accent-soft); } }
+.explorer.brief .pass { padding: .8rem 1.25rem; gap: .35rem .75rem; }
+.explorer.brief .pass .btn, .explorer.brief .pass .note, .explorer.brief .pass-what span { display: none; }
+.explorer.brief .pass-what strong { font-size: 1.05rem; }
+.explorer.brief .pass-where button { min-height: 1.9rem; padding: 0 .7rem; font-size: .78rem; }
+.explorer .pass .more { grid-column: 1 / -1; justify-self: start; font-size: .88rem; }
 @media (min-width: 960px) {
-  .explorer.brief { align-items: stretch; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .explorer.brief .side { display: flex; }
-  .explorer.brief .now { width: 100%; }
-  .explorer.brief .viewer { position: static; height: 34rem; min-height: 0; }
+  .explorer.brief { align-items: start; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .explorer.brief .viewer { position: sticky; top: 6rem; height: 33rem; min-height: 0; }
 }
 @media (max-width: 959px) {
   .explorer.brief.has-model .model { position: relative; top: auto; z-index: auto; }
-  .explorer.brief .viewer { order: -1; }
 }
+@media (max-width: 420px) { .explorer.brief .picker { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: no-preference) {
   .explorer .picker > li { transition: border-color 300ms ease, box-shadow 500ms var(--ease-out); }
   .explorer .picker > li::before { transition: transform 600ms var(--ease-out); }

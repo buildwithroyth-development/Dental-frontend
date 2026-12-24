@@ -157,8 +157,6 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
 
   const classes = ["explorer", !full && "brief", live && "is-live", model && "has-model"].filter(Boolean).join(" ");
 
-  const step = (d: number) => choose((current + d + items.length) % items.length);
-
   const list = (
       <ol className="picker">
         {items.map((t, i) => (
@@ -185,24 +183,7 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
 
   return (
     <div className={classes} ref={box}>
-      {full ? list : (
-        <div className="side">
-          {/* with scripts: one treatment at a time. Without: the whole list. */}
-          {!live && list}
-          {live && (
-            <div className="now">
-              <p className="count"><strong>{pad(current + 1)}</strong> / {pad(items.length)}</p>
-              <h3 aria-live="polite">{items[current].name}</h3>
-              <p className="lede">{items[current].short}</p>
-              <Link className="btn btn-sm btn-ghost" href={`/treatments/${items[current].id}`}>Read about it <span className="arrow" aria-hidden="true">→</span></Link>
-              <div className="steps">
-                <button type="button" aria-label="Previous treatment" onClick={() => step(-1)}>←</button>
-                <button type="button" aria-label="Next treatment" onClick={() => step(1)}>→</button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+      {list}
       <div className="viewer">
         <div className="model" ref={modelBox}>
           <ol className="rail" aria-label="Jump to a treatment">
@@ -235,6 +216,7 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
             ))}
           </div>
           <Link className="btn btn-sand" href={`/contact?treatment=${items[current].id}&clinic=${clinic}`}>Book this consultation <span className="arrow" aria-hidden="true">→</span></Link>
+          {!full && <Link className="link more" href={`/treatments/${items[current].id}`}>Read about {items[current].name} →</Link>}
           <p className="note">An illustration to help you explore, not a diagnosis. Your dentist will advise after an examination.</p>
         </div>
       </div>
