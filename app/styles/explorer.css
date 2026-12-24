@@ -87,8 +87,8 @@
 .explorer.brief.is-live .picker > li.is-sel { background: var(--accent-soft); }
 @media (min-width: 960px) {
   .explorer.brief { align-items: stretch; }
-  .explorer.brief .picker { display: flex; flex-direction: column; height: 43rem; }
-  .explorer.brief .picker > li { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .explorer.brief .picker { display: flex; flex-direction: column; height: 43rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .explorer.brief .picker > li { flex: 1 0 auto; min-height: 3.6rem; display: flex; flex-direction: column; justify-content: center; }
   .explorer.brief .viewer { position: static; height: 43rem; min-height: 0; }
 }
 /* on phones the short list needs no pinned mouth: pinned, it slid over the booking buttons */
