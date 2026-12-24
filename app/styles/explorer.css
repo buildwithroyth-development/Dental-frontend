@@ -73,27 +73,33 @@
 }
 @media (max-width: 420px) { .explorer .hint { font-size: .7rem; } .explorer .shots { bottom: 2.9rem; } }
 
-/* homepage: all ten names on one screen; the chosen one opens to its link */
+/* homepage: one treatment at a time, beside the mouth; step with the arrows, the numbers above the mouth, or by tapping a tooth */
+.explorer.brief .side { min-width: 0; }
 .explorer.brief .picker { gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; padding: 0; }
-.explorer.brief .picker > li { border: 0; border-radius: 0; padding: 0 1.15rem; box-shadow: none; }
+.explorer.brief .picker > li { border: 0; border-radius: 0; padding: 0 1.15rem; }
 .explorer.brief .picker > li + li { border-top: 1px solid var(--line); }
-.explorer.brief .picker h3 button { flex-direction: row; align-items: center; gap: .85rem; min-height: 3.1rem; padding-block: .5rem; font-size: 1.02rem; letter-spacing: -.01em; }
+.explorer.brief .picker h3 button { flex-direction: row; align-items: center; gap: .85rem; min-height: 3.1rem; padding-block: .5rem; font-size: 1.02rem; }
 .explorer.brief .picker h3 button::before { content: counter(t, decimal-leading-zero); flex: none; padding: .35rem .5rem; }
-.explorer.brief.is-live .detail { display: none; }
-.explorer.brief.is-live .is-sel .detail { display: block; }
-.explorer.brief .detail { margin: -.2rem 0 .8rem 2.85rem; }
-.explorer.brief .detail > p:first-child { font-size: .93rem; color: var(--text); }
-.explorer.brief .detail > p:last-child { margin-top: 0; }
-.explorer.brief.is-live .picker > li.is-sel { background: var(--accent-soft); }
+.explorer.brief .now { display: grid; gap: 1rem; justify-items: start; align-content: center; padding: clamp(1.4rem, 3vw, 2.2rem); border: 1px solid var(--line); border-radius: 24px; background: var(--surface); }
+.explorer.brief .now .count { margin: 0; font: 400 .95rem/1 var(--font-text); color: var(--muted); letter-spacing: .08em; }
+.explorer.brief .now .count strong { font: 400 clamp(3rem, 2rem + 4vw, 4.6rem)/.9 var(--font-serif, var(--font-display)); color: var(--sand); letter-spacing: -.02em; margin-right: .2rem; }
+.explorer.brief .now h3 { margin: 0; font: 500 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem)/1.15 var(--font-display); letter-spacing: -.025em; min-height: 2.3em; }
+.explorer.brief .now .lede { margin: 0; color: var(--muted); max-width: 38ch; min-height: 4.8em; }
+.explorer.brief .steps { display: flex; gap: .5rem; margin-top: .4rem; }
+.explorer.brief .steps button { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-size: 1.1rem; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease; }
+.explorer.brief .steps button:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .explorer.brief .steps button:hover { background: var(--sand); border-color: var(--sand); color: #100E0A; } }
+.explorer.brief .detail { display: none; }
+.explorer.brief.is-live .picker { display: none; }
 @media (min-width: 960px) {
-  .explorer.brief { align-items: start; }
-  .explorer.brief .picker { display: flex; flex-direction: column; }
-  .explorer.brief .picker > li { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
-  .explorer.brief .viewer { position: sticky; top: 6rem; height: 43rem; min-height: 0; }
+  .explorer.brief { align-items: stretch; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .explorer.brief .side { display: flex; }
+  .explorer.brief .now { width: 100%; }
+  .explorer.brief .viewer { position: static; height: 34rem; min-height: 0; }
 }
-/* on phones the short list needs no pinned mouth: pinned, it slid over the booking buttons */
 @media (max-width: 959px) {
   .explorer.brief.has-model .model { position: relative; top: auto; z-index: auto; }
+  .explorer.brief .viewer { order: -1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .explorer .picker > li { transition: border-color 300ms ease, box-shadow 500ms var(--ease-out); }

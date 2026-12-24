@@ -157,8 +157,9 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
 
   const classes = ["explorer", !full && "brief", live && "is-live", model && "has-model"].filter(Boolean).join(" ");
 
-  return (
-    <div className={classes} ref={box}>
+  const step = (d: number) => choose((current + d + items.length) % items.length);
+
+  const list = (
       <ol className="picker">
         {items.map((t, i) => (
           <li className={live && i === current ? "is-sel" : undefined} ref={(el) => { rows.current[i] = el; }} key={t.id}>
@@ -180,6 +181,28 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
           </li>
         ))}
       </ol>
+  );
+
+  return (
+    <div className={classes} ref={box}>
+      {full ? list : (
+        <div className="side">
+          {/* with scripts: one treatment at a time. Without: the whole list. */}
+          {!live && list}
+          {live && (
+            <div className="now">
+              <p className="count"><strong>{pad(current + 1)}</strong> / {pad(items.length)}</p>
+              <h3 aria-live="polite">{items[current].name}</h3>
+              <p className="lede">{items[current].short}</p>
+              <Link className="btn btn-sm btn-ghost" href={`/treatments/${items[current].id}`}>Read about it <span className="arrow" aria-hidden="true">→</span></Link>
+              <div className="steps">
+                <button type="button" aria-label="Previous treatment" onClick={() => step(-1)}>←</button>
+                <button type="button" aria-label="Next treatment" onClick={() => step(1)}>→</button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
       <div className="viewer">
         <div className="model" ref={modelBox}>
           <ol className="rail" aria-label="Jump to a treatment">
