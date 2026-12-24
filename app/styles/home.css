@@ -130,18 +130,24 @@
   @media (prefers-reduced-motion: reduce) { .js .rise { opacity: 1; transform: none; animation: none; } }
 
 /* reasons to choose the clinic, numbered cards */
-.why-head { display: grid; justify-items: start; gap: 1rem; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.why-grid { display: grid; gap: clamp(1.75rem, 4vw, 3rem); }
+.why-head { display: grid; justify-items: start; align-content: start; gap: 1rem; }
 .why-head .eyebrow { width: fit-content; }
-.why-head h2 { max-width: 26ch; margin: 0; }
-.why8 { list-style: none; display: grid; gap: 0 1rem; margin: 0; padding: 0; counter-reset: why; }
-.why8 li { counter-increment: why; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; margin-bottom: 1rem; padding: clamp(1.25rem, 2vw, 1.6rem); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: transform 200ms var(--ease-out), border-color 200ms ease, background-color 200ms ease; }
-.why8 li::before { content: counter(why, decimal-leading-zero); align-self: flex-start; margin-bottom: 1.1rem; padding: .3rem .55rem; justify-self: start; border-radius: 999px; background: var(--accent-soft); font-size: .72rem; font-weight: 600; letter-spacing: .1em; color: var(--accent, var(--sand)); }
-.why8 h3 { margin: 0 0 .55rem; font-size: 1.15rem; line-height: 1.25; }
-.why8 p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.6; }
-@media (hover: hover) and (pointer: fine) { .why8 li:hover { transform: translateY(-3px); border-color: var(--line-strong); } }
-.why8 li:active { transform: scale(.985); }
-@media (min-width: 640px) { .why8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .why8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.why-head h2 { max-width: 18ch; margin: 0; }
+.why-note { margin: .2rem 0 0; max-width: 40ch; color: var(--muted); }
+.why-head .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .6rem; }
+.why8 { list-style: none; display: grid; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.why8 li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.15rem .25rem 1.15rem 0; border-bottom: 1px solid var(--line); }
+.why-ic { flex: none; margin-top: .15rem; padding: .55rem; box-sizing: content-box; width: 26px; height: 26px; border-radius: 12px; background: var(--accent-soft, color-mix(in srgb, var(--sand) 14%, transparent)); color: var(--sand); }
+.why8 h3 { margin: 0 0 .3rem; font-size: 1.12rem; line-height: 1.25; }
+.why8 p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+@media (min-width: 760px) {
+  .why8 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+}
+@media (min-width: 1100px) {
+  .why-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); align-items: start; gap: 4rem; }
+  .why-head { position: sticky; top: 7rem; }
+}
 
 /* visitors from abroad */
 .more-link { margin-top: 1.5rem; }
