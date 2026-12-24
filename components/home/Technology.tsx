@@ -13,7 +13,7 @@ export function Technology() {
             <SplitWords>Technology <span className="em">We Use.</span></SplitWords>
           </h2>
         </div>
-        <TechnologyCards featured showAll />
+        <TechnologyCards showAll />
       </div>
     </section>
   );

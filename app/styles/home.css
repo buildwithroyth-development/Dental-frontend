@@ -224,7 +224,7 @@
 .tb-txt > span { margin-top: .2rem; max-width: 36ch; font-size: .88rem; line-height: 1.5; color: rgba(255,255,255,.82); }
 .tb-feat .tb-tile:first-child .tb-txt b { font-size: clamp(1.5rem, 3vw, 2.2rem); }
 .tb-go { position: absolute; right: .9rem; bottom: .9rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); font-size: .95rem; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, translate 220ms var(--ease-out); }
-.tb-all { grid-column: span 2; background: linear-gradient(135deg, color-mix(in srgb, var(--sand) 22%, var(--surface)), var(--surface)); }
+.tb-all { background: linear-gradient(135deg, color-mix(in srgb, var(--sand) 22%, var(--surface)), var(--surface)); }
 .tb-all::before { content: none; }
 .tb-all .tb-txt b { font-size: 1.3rem; }
 .tb-tile:active { scale: .985; }
@@ -237,8 +237,9 @@
 @media (min-width: 900px) {
   .tb { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 12.5rem; }
   .tb-feat .tb-tile:first-child { grid-column: span 2; grid-row: span 2; }
-  .tb-all { grid-column: span 2; }
+  .tb-feat .tb-all { grid-column: span 2; }
   /* with a featured tile and no closing link, the last two tiles share the final row */
   .tb-feat:not(.tb-has-all) .tb-tile:nth-last-child(-n+2) { grid-column: span 2; }
   .tb-flat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tb-flat.tb-has-all { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
