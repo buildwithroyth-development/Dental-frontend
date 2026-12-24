@@ -153,3 +153,13 @@
 
 /* a section's tag hugs its text instead of stretching across the row */
 .section-head > .eyebrow { justify-self: start; width: fit-content; max-width: 100%; }
+
+/* homepage technology: compact rows (photo beside text) instead of tall photo cards */
+#technology .tech-cards { gap: .75rem; }
+#technology .tech-cards .rc { flex-direction: row; align-items: stretch; border-radius: 16px; }
+#technology .tech-cards .rc .ph { flex: none; width: 36%; aspect-ratio: auto; min-height: 7.5rem; position: relative; }
+#technology .tech-cards .rc .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#technology .tech-cards .rc .txt { align-self: center; padding: .8rem 1rem; }
+#technology .tech-cards .rc h3 { font-size: 1rem; }
+#technology .tech-cards .rc p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; line-height: 1.45; }
+@media (min-width: 760px) and (max-width: 1099px) { #technology .tech-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
