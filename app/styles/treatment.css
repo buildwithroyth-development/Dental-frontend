@@ -87,11 +87,13 @@
   .blog-grid a { display: flex; flex-direction: column; gap: .7rem; width: 100%; padding: clamp(1.2rem, 2.2vw, 1.7rem); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--surface); transition: transform 200ms var(--ease-out), border-color 200ms ease; }
   @media (hover: hover) and (pointer: fine) { .blog-grid a:hover { transform: translateY(-3px); border-color: var(--sand); } }
   .blog-grid a:active { transform: scale(.985); }
-  .blog-grid .cat { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); }
+  .blog-grid .cat { align-self: flex-start; padding: .3rem .6rem; border-radius: 999px; background: var(--accent-soft); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sand); }
   .blog-grid h2, .blog-grid h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; }
   .blog-grid p { margin: 0; color: var(--muted); font-size: .95rem; }
   .blog-grid .meta { font-size: .82rem; color: var(--muted); }
-  .blog-grid .go { margin-top: auto; padding-top: .4rem; font-weight: 500; }
+  .blog-grid .go { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); font-weight: 500; font-size: .92rem; color: var(--sand); }
+  .blog-grid .go span { display: inline-block; transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .blog-grid a:hover .go span { transform: translateX(4px); } }
   .bp-meta { margin-top: 1rem; font-size: .9rem; color: var(--muted); }
   .blog-post .tp-hero h1 { max-width: 24ch; }
   .blog-post .tp-main > .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.5rem; }

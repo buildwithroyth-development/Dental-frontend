@@ -15,7 +15,7 @@ export function WhyBobby() {
   return (
     <section className="section alt" id="why" aria-labelledby="why-h">
       <div className="wrap">
-        <div className="section-head">
+        <div className="why-head">
           <span className="eyebrow" data-reveal="">WHY DR. BOBBY THOMAS</span>
           <h2 id="why-h" className="split h2" data-reveal=""><SplitWords>Small details that make <span className="em">every visit easier.</span></SplitWords></h2>
         </div>
