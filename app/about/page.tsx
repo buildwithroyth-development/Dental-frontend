@@ -113,10 +113,12 @@ export default function AboutPage() {
               <li data-reveal="" style={delay(i * 60)} key={title}><b>{title}</b><span>{text}</span></li>
             ))}
           </ul>
-          <h3 className="mission-sub" data-reveal="">My promise to you</h3>
-          <p className="lead" data-reveal="">I want you to feel heard, understood and confident about every treatment decision.</p>
-          <p data-reveal="">My goal is simple: to preserve what is natural, restore what is necessary and help you maintain a healthy, comfortable and confident smile for years to come.</p>
-          <p className="mission-sign" data-reveal=""><b>Dr. Bobby Thomas</b><span>Founder &amp; Chief Dental Surgeon, Dr. Bobby Thomas Dental &amp; Implant Centre</span></p>
+          <div className="mission-promise" data-reveal="">
+          <h3 className="mission-sub" >My promise to you</h3>
+          <p className="lead" >I want you to feel heard, understood and confident about every treatment decision.</p>
+          <p >My goal is simple: to preserve what is natural, restore what is necessary and help you maintain a healthy, comfortable and confident smile for years to come.</p>
+          <p className="mission-sign" ><b>Dr. Bobby Thomas</b><span>Founder &amp; Chief Dental Surgeon, Dr. Bobby Thomas Dental &amp; Implant Centre</span></p>
+          </div>
         </div>
       </section>
 

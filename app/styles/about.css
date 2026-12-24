@@ -156,13 +156,19 @@ body:has(.about) { background: var(--bg); }
 .ab-award .ab-role { padding-top: 0; }
 
 /* My Mission */
-.mission-sub { margin: 1.6rem 0 .6rem; font-size: 1.15rem; }
+.mission-sub { margin: 2rem 0 .7rem; font: 600 .75rem/1.3 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--sand); }
 .mission-sub:first-child { margin-top: 0; }
 .mission-more { margin-top: clamp(1.5rem, 4vw, 3rem); }
-.mission-more > * { max-width: 60rem; }
-.mission-beliefs { list-style: none; display: grid; gap: .9rem 2rem; margin: 0 0 1.5rem; padding: 0; }
-.mission-beliefs li { display: grid; gap: .15rem; padding-top: .8rem; border-top: 1px solid var(--line-strong); }
-.mission-beliefs span { color: var(--muted); }
+.mission-promise > p { max-width: 60ch; }
+@media (min-width: 900px) { .ab-story .ab-approach-grid > div:first-child { position: sticky; top: 7rem; } }
+.mission-beliefs { list-style: none; display: grid; gap: .8rem; margin: 0 0 2.5rem; padding: 0; counter-reset: bl; }
+.mission-beliefs li { counter-increment: bl; display: grid; align-content: start; gap: .3rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.mission-beliefs li::before { content: counter(bl, decimal-leading-zero); font: 600 .7rem/1 var(--font-text); letter-spacing: .12em; color: var(--sand); margin-bottom: .35rem; }
+.mission-beliefs b { font-size: 1.02rem; }
+.mission-beliefs span { color: var(--muted); font-size: .94rem; line-height: 1.55; }
 @media (min-width: 700px) { .mission-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.mission-sign { display: grid; gap: .1rem; margin-top: 1.5rem; }
-.mission-sign span { color: var(--muted); font-size: .95rem; }
+.mission-promise { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line-strong); border-left: 3px solid var(--sand); border-radius: 18px; background: var(--surface); }
+.mission-promise .mission-sub { margin-top: 0; }
+.mission-promise .lead { font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); line-height: 1.3; letter-spacing: -.01em; margin-bottom: .8rem; }
+.mission-sign { display: grid; gap: .1rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.mission-sign span { color: var(--muted); font-size: .92rem; }
