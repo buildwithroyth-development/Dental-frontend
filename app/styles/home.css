@@ -144,11 +144,7 @@
 @media (min-width: 1100px) { .why8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* visitors from abroad */
-.visit-in { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-.visit-in .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
-@media (min-width: 900px) { .visit-in { grid-template-columns: 1.2fr 1fr; } }
 .more-link { margin-top: 1.5rem; }
-.visit-in .lead { margin-top: 1.2rem; }
 
 /* a section's tag hugs its text instead of stretching across the row */
 .section-head > .eyebrow { justify-self: start; width: fit-content; max-width: 100%; }
@@ -169,23 +165,55 @@
 .tp-sub { margin: -.4rem 0 1rem; font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--sand); }
 .ab-quals-h { margin: 1.2rem 0 .6rem; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); }
 
-/* visitors from abroad: a boarding pass that walks through the trip */
-.vi-pass { position: relative; border: 1px solid color-mix(in srgb, var(--sand) 45%, transparent); border-radius: 22px; background: linear-gradient(160deg, var(--surface), var(--bg-2)); overflow: hidden; }
-.vi-pass::before, .vi-pass::after { content: ""; position: absolute; top: auto; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--bg); border: 1px solid color-mix(in srgb, var(--sand) 45%, transparent); bottom: 2.7rem; }
-.vi-pass::before { left: -.56rem; }
-.vi-pass::after { right: -.56rem; }
-.vi-pass-top { display: flex; justify-content: space-between; align-items: flex-end; padding: 1.4rem 1.6rem 1.1rem; border-bottom: 1px solid color-mix(in srgb, var(--sand) 25%, transparent); }
-.vi-pass-top span { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sand); }
-.vi-pass-top b { font-family: var(--font-serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; }
-.vi-pass-top i { font-style: normal; font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: .9; letter-spacing: .06em; color: var(--sand); opacity: .9; }
-.vi-steps { list-style: none; margin: 0; padding: 1.3rem 1.6rem 1.2rem; display: grid; gap: 1.1rem; counter-reset: vs; position: relative; }
-.vi-steps::before { content: ""; position: absolute; left: calc(1.6rem + .85rem - .5px); top: 2rem; bottom: 2rem; border-left: 1px dashed color-mix(in srgb, var(--sand) 55%, transparent); }
-.vi-steps li { counter-increment: vs; position: relative; display: grid; gap: .15rem; padding-left: 2.8rem; }
-.vi-steps li::before { content: counter(vs); position: absolute; left: 0; top: .05rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 600; background: var(--sand); color: #0a0a0a; }
-.vi-steps strong { font-size: 1rem; font-weight: 600; }
-.vi-steps span { font-size: .9rem; line-height: 1.5; color: var(--muted); }
-.vi-pass-foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.6rem 1.15rem; border-top: 1px dashed color-mix(in srgb, var(--sand) 45%, transparent); font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sand); }
+/* visitors from abroad: a wide boarding pass that walks through the trip */
+.vi-head { display: grid; gap: 1.2rem 3rem; align-items: end; margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
+.vi-head .lead { margin: 0; }
+.vi-head .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.3rem; }
+@media (min-width: 900px) { .vi-head { grid-template-columns: 1.15fr 1fr; } }
+
+.vi-pass { --edge: color-mix(in srgb, var(--sand) 45%, transparent); position: relative; display: grid; border: 1px solid var(--edge); border-radius: 24px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--sand) 10%, var(--surface)), var(--surface) 55%); overflow: hidden; }
+.vi-main { padding: clamp(1.3rem, 3vw, 2rem); }
+.vi-route { display: flex; align-items: center; gap: .9rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sand); }
+.vi-line { position: relative; flex: 1; height: 22px; display: block; }
+.vi-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.5px dashed var(--edge); transform-origin: left; }
+.vi-plane { position: absolute; top: 0; left: calc(100% - 22px); color: var(--sand); rotate: 90deg; }
+.vi-steps { list-style: none; margin: clamp(1.3rem, 3vw, 2rem) 0 0; padding: 0; display: grid; gap: 1.4rem 1.6rem; counter-reset: vs; }
+.vi-steps li { counter-increment: vs; display: grid; gap: .35rem; align-content: start; }
+.vi-steps li::before { content: "0" counter(vs); font-family: var(--font-serif); font-size: 2.6rem; line-height: .9; color: var(--sand); opacity: .9; }
+.vi-steps strong { font-size: 1.02rem; font-weight: 600; }
+.vi-steps span { font-size: .9rem; line-height: 1.55; color: var(--muted); }
+
+.vi-stub { position: relative; display: grid; gap: .15rem; align-content: center; padding: 1.5rem clamp(1.3rem, 3vw, 2rem); border-top: 1.5px dashed var(--edge); background: color-mix(in srgb, var(--sand) 9%, transparent); }
+.vi-stub span { font-size: .7rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sand); }
+.vi-stub i { font-style: normal; font-family: var(--font-serif); font-size: clamp(3.4rem, 8vw, 5rem); line-height: .95; letter-spacing: .05em; color: var(--sand); }
+.vi-stub b { font-family: var(--font-serif); font-weight: 500; font-size: 1.35rem; }
+.vi-stub small { margin-top: .7rem; font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.7; color: var(--muted); }
+.vi-stub em { margin-top: 1rem; height: 34px; background: repeating-linear-gradient(90deg, var(--sand) 0 2px, transparent 2px 5px, var(--sand) 5px 6px, transparent 6px 10px, var(--sand) 10px 13px, transparent 13px 16px); opacity: .55; border-radius: 2px; }
+/* the two notches where the stub tears off */
+.vi-pass::before, .vi-pass::after { content: ""; position: absolute; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--bg); border: 1px solid var(--edge); z-index: 1; }
+
+@media (min-width: 560px) { .vi-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) {
+  .vi-pass { grid-template-columns: 1fr 15.5rem; }
+  .vi-steps { grid-template-columns: repeat(4, 1fr); }
+  .vi-stub { border-top: 0; border-left: 1.5px dashed var(--edge); }
+  .vi-pass::before { left: auto; right: calc(15.5rem - .6rem); top: -.6rem; }
+  .vi-pass::after { left: auto; right: calc(15.5rem - .6rem); bottom: -.6rem; }
+}
+@media (max-width: 899px) {
+  .vi-pass::before { left: -.6rem; top: auto; }
+  .vi-pass::after { right: -.6rem; top: auto; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .vi-pass { transition: border-color 200ms ease, translate 260ms var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .vi-pass:hover { border-color: var(--sand); translate: 0 -3px; } }
+  .js .vi-pass .vi-line::before { transform: scaleX(0); }
+  .js .vi-pass .vi-plane { translate: calc(-100% + 22px) 0; opacity: 0; }
+  .js .vi-pass.in .vi-line::before { transform: none; transition: transform 1.3s var(--ease-in-out) 250ms; }
+  .js .vi-pass.in .vi-plane { translate: 0 0; opacity: 1; transition: translate 1.3s var(--ease-in-out) 250ms, opacity 300ms ease 250ms; }
+  .js .vi-pass .vi-steps li { opacity: 0; translate: 0 10px; }
+  .js .vi-pass.in .vi-steps li { opacity: 1; translate: 0 0; transition: opacity 500ms var(--ease-out), translate 600ms var(--ease-out); }
+  .js .vi-pass.in .vi-steps li:nth-child(1) { transition-delay: 450ms; }
+  .js .vi-pass.in .vi-steps li:nth-child(2) { transition-delay: 650ms; }
+  .js .vi-pass.in .vi-steps li:nth-child(3) { transition-delay: 850ms; }
+  .js .vi-pass.in .vi-steps li:nth-child(4) { transition-delay: 1050ms; }
 }
