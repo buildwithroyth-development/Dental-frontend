@@ -39,7 +39,7 @@
 }
 .doc-card:focus-visible { border-color: var(--cocoa); }
 @media (prefers-reduced-motion: no-preference) {
-  .doc-card { transition: transform 500ms var(--ease-out), box-shadow 500ms, border-color 500ms; }
+  .doc-card { transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 200ms ease; }
   .doc-card::after { transition: opacity 450ms, transform 450ms; }
   .doc-card:hover::before { transition: transform 1100ms; }
   .doc-photo img { transition: transform 1100ms var(--ease-out); }
