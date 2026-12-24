@@ -2,22 +2,34 @@ import Link from "next/link";
 import { featuredTechnologies } from "@/lib/technology";
 import { Photo } from "./Photo";
 
-/** Photo cards that open each technology's page. `exclude` leaves out the page being read. */
-export function TechnologyCards({ exclude }: { exclude?: string }) {
+/**
+ * Photo tiles that open each technology's page.
+ * `featured` makes the first tile large, `showAll` ends the grid with a link to /technology,
+ * and `exclude` leaves out the page being read.
+ */
+export function TechnologyCards({ exclude, featured = false, showAll = false }: { exclude?: string; featured?: boolean; showAll?: boolean }) {
   const list = featuredTechnologies.filter((t) => t.id !== exclude);
+  const cls = ["tb", featured ? "tb-feat" : "tb-flat", showAll ? "tb-has-all" : ""].filter(Boolean).join(" ");
   return (
-    <div className={list.length === 2 ? "rel-grid tech-cards two" : "rel-grid tech-cards"}>
-      {list
-        .map((t) => (
-          <Link className="rc" href={`/technology/${t.id}`} data-reveal="" key={t.id}>
-            <Photo name={t.image} alt="" sizes="(max-width: 759px) 100vw, 33vw" />
-            <div className="txt">
-              {t.tag && <span className="rc-tag">{t.tag}</span>}
-              <h3>{t.name}<span aria-hidden="true">→</span></h3>
-              <p>{t.summary}</p>
-            </div>
-          </Link>
-        ))}
+    <div className={cls} data-reveal="">
+      {list.map((t, i) => (
+        <Link className="tb-tile" href={`/technology/${t.id}`} key={t.id} aria-label={t.name}>
+          <Photo name={t.image} alt="" sizes={featured && i === 0 ? "(max-width: 899px) 100vw, 50vw" : "(max-width: 899px) 50vw, 25vw"} />
+          <span className="tb-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <span className="tb-txt">
+            {t.tag && <small>{t.tag}</small>}
+            <b>{t.name}</b>
+            {featured && i === 0 && <span>{t.summary}</span>}
+          </span>
+          <span className="tb-go" aria-hidden="true">→</span>
+        </Link>
+      ))}
+      {showAll && (
+        <Link className="tb-tile tb-all" href="/technology">
+          <span className="tb-txt"><small>{list.length} technologies</small><b>See all our technology</b></span>
+          <span className="tb-go" aria-hidden="true">→</span>
+        </Link>
+      )}
     </div>
   );
 }

@@ -33,7 +33,7 @@ export default function TechnologyPage() {
         ]}
       />
       <div className="wrap" style={{ paddingBottom: "var(--section)" }}>
-        <TechnologyCards />
+        <TechnologyCards featured />
       </div>
 
       <section className="clinic-feature" aria-labelledby="cf-h">
