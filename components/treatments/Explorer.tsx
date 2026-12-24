@@ -39,16 +39,6 @@ export function Explorer({ items, full }: { items: ExplorerItem[]; full: boolean
     return under + (innerHeight - under) * 0.3;
   }, []);
 
-  /* the brief list scrolls inside its own box: keep the chosen name in it */
-  useEffect(() => {
-    if (full) return;
-    const li = rows.current[current], list = li?.parentElement;
-    if (!li || !list || list.scrollHeight <= list.clientHeight) return;
-    const a = li.getBoundingClientRect(), b = list.getBoundingClientRect();
-    if (a.top < b.top || a.bottom > b.bottom)
-      list.scrollTo({ top: list.scrollTop + a.top - b.top - 40, behavior: "smooth" });
-  }, [current, full]);
-
   const choose = useCallback((i: number) => {
     setCurrent(i);
     /* after the list has taken its new shape */
