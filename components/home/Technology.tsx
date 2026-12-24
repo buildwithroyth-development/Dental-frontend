@@ -9,6 +9,7 @@ export function Technology() {
       <Shapes name="technology" />
       <div className="wrap">
         <div className="section-head">
+          <span className="eyebrow" data-reveal="">ADVANCED CARE</span>
           <h2 id="tech-h" className="split h2" data-reveal="">
             <SplitWords>Technology <span className="em">We Use.</span></SplitWords>
           </h2>

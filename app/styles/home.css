@@ -163,3 +163,4 @@
 #technology .tech-cards .rc h3 { font-size: 1rem; }
 #technology .tech-cards .rc p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .84rem; line-height: 1.45; }
 @media (min-width: 760px) and (max-width: 1099px) { #technology .tech-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#technology { padding-top: clamp(1.5rem, 4vw, 3rem); }
