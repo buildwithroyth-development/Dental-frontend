@@ -100,6 +100,16 @@
   
   /* ---------- 11 · FAQ ---------- */
   .faq-wrap { display: grid; gap: 2rem; }
+  .faq-intro { margin-top: 1.1rem; color: var(--muted); max-width: 32ch; }
+  .faq-ask { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+  .faq-wrap .faq { border-top: 0; display: grid; gap: .7rem; counter-reset: q; }
+  .faq-wrap .faq details { counter-increment: q; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 0 1.25rem; transition: border-color 200ms ease, background-color 200ms ease; }
+  .faq-wrap .faq details[open]:not(.closing) { border-color: var(--line-strong); }
+  .faq-wrap .faq summary { padding: 1.05rem 0; font-size: 1.05rem; justify-content: flex-start; gap: 1rem; }
+  .faq-wrap .faq summary::before { content: counter(q, decimal-leading-zero); flex: none; font-family: var(--font-body, inherit); font-size: .72rem; font-weight: 600; letter-spacing: .08em; color: var(--accent, var(--sand)); min-width: 1.6rem; }
+  .faq-wrap .faq .pm { margin-left: auto; }
+  .faq-wrap .faq .ans-in { padding: 0 2.6rem 1.25rem 2.6rem; }
+  @media (hover: hover) and (pointer: fine) { .faq-wrap .faq details:hover { border-color: var(--line-strong); } }
   @media (min-width: 940px) { .faq-wrap { grid-template-columns: .8fr 1.4fr; gap: 5rem; } .faq-wrap .sticky { position: sticky; top: 110px; align-self: start; } }
 
   /* ---------- 12 · Final appointment message ---------- */
