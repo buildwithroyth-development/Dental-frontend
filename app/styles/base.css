@@ -525,3 +525,26 @@ dialog.sheet.notice { width: min(420px, calc(100% - 2rem)); text-align: center; 
   .site-footer a[href^="tel"], .ct-clinics a, .cl a, .quick a { display: inline-block; padding-block: .5rem; }
 }
 .dd-list { max-height: calc(100vh - 230px); overflow-y: auto; overscroll-behavior: contain; align-content: start; }
+
+/* ---------- footer: one compact band, four columns ---------- */
+.ft { padding: clamp(1.5rem, 3vw, 2rem) 0 .7rem; }
+.ft-grid { display: grid; gap: 1.2rem 1.5rem; padding-bottom: 1.1rem; }
+.ft-brand .brand-logo { width: 6.5rem; height: auto; padding: .35rem .5rem; border-radius: 10px; }
+.ft-brand p { margin: .45rem 0 0; max-width: 34ch; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.ft-brand .ft-hours { color: var(--text); font-weight: 600; font-size: .8rem; }
+.ft-brand .ft-mail { font-size: .8rem; overflow-wrap: anywhere; }
+.ft-brand .ft-mail a { display: inline-block; font-weight: 700; padding-block: .15rem; }
+.ft h4 { margin: 0 0 .45rem; font-family: var(--font-text); font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); background: none; padding: 0; border-radius: 0; }
+.ft ul { list-style: none; margin: 0; padding: 0; display: grid; font-size: .86rem; }
+.ft .ft-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; font-size: .84rem; }
+.ft li a { display: inline-block; padding-block: .22rem; }
+.ft .ft-all { font-weight: 600; color: var(--sand); }
+.ft-clinics { gap: .55rem; }
+.ft-clinics li { display: grid; gap: 0; }
+.ft-clinics span { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .45rem; color: var(--muted); }
+.ft-clinics span a { color: var(--muted); }
+.ft-clinics b { font-size: .88rem; }
+.ft-bar { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: space-between; align-items: center; padding-top: .65rem; border-top: 1px solid var(--line-strong); font-size: .78rem; color: var(--muted); }
+.ft-up { padding-block: .3rem; font-weight: 600; }
+@media (min-width: 760px) { .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .ft-grid { grid-template-columns: 1fr 1.45fr 1.1fr .95fr; gap: 1.5rem 2rem; } }
