@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CtaBand } from "@/components/shared/CtaBand";
+import { Crumbs } from "@/components/shared/Crumbs";
+import { Faq } from "@/components/shared/Faq";
+import { JsonLd } from "@/components/shared/JsonLd";
+import { PageMotion } from "@/components/shared/PageMotion";
+import { SplitWords } from "@/components/shared/SplitWords";
+import { areas } from "@/lib/areas";
+import { clinicSchema, faqSchema } from "@/lib/seo";
+import { clinics, faqs, site, treatments } from "@/lib/site";
+
+/* every area is prerendered from the list below, so navigation need not be validated as instant */
+export const instant = false;
+
+export function generateStaticParams() {
+  return areas.map((a) => ({ area: a.id }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/dentist-near/[area]">): Promise<Metadata> {
+  const { area: id } = await params;
+  const area = areas.find((a) => a.id === id);
+  if (!area) return {};
+  const clinic = clinics.find((c) => c.id === area.clinic)!;
+  return {
+    title: `Dentist near ${area.name}, Bengaluru | Dr. Bobby Thomas Dental & Implant Centre`,
+    description: `Looking for a dentist near ${area.name}? Dr. Bobby Thomas Dental & Implant Centre, ${clinic.name}: implants, root canal, braces and aligners. Open Monday to Saturday, 10:00 AM to 7:30 PM.`,
+  };
+}
+
+export default async function AreaPage({ params }: PageProps<"/dentist-near/[area]">) {
+  const { area: id } = await params;
+  const area = areas.find((a) => a.id === id);
+  if (!area) notFound();
+  const clinic = clinics.find((c) => c.id === area.clinic)!;
+  const other = areas.filter((a) => a.id !== area.id);
+  /* location, hours already shown below, so: treatments, booking, second opinion, first consultation */
+  const questions = [3, 6, 9, 10].map((i) => faqs[i]).filter(Boolean);
+
+  return (
+    <main id="main">
+      <section className="page-hero">
+        <div className="wrap">
+          <Crumbs trail={[["Clinics", "/clinics"]]} current={`Dentist near ${area.name}`} />
+          <span className="eyebrow" data-reveal="">Dentist near {area.name}</span>
+          <h1 className="split"><SplitWords>{`A dentist near ${area.name}, Bengaluru.`}</SplitWords></h1>
+          <p className="lead" data-reveal="">{area.line} Led by Dr. Bobby Thomas (BDS, FICOI), who has more than 30 years of experience, the clinic offers complete dental care under one roof.</p>
+          <div className="actions" data-reveal="">
+            <Link className="btn" href={`/contact?clinic=${clinic.id}`}>Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
+            <a className="btn btn-ghost" href={clinic.phoneHref}>Call {clinic.phone}</a>
+            <a className="btn btn-ghost" href={clinic.map} target="_blank" rel="noopener noreferrer">Directions</a>
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap">
+        <section className="row">
+          <div className="side">
+            <span className="eyebrow">Your nearest clinic</span>
+            <h2 className="split" data-reveal=""><SplitWords>{clinic.name}</SplitWords></h2>
+          </div>
+          <div className="content">
+            <address style={{ fontStyle: "normal" }} data-reveal="">
+              <p>{clinic.address}</p>
+              <p><a className="link" href={clinic.phoneHref}>{clinic.phone}</a> · Monday to Saturday, 10:00 AM to 7:30 PM · closed on Sundays</p>
+              <p>Parking and wheelchair access are available. We suggest booking ahead so we can keep your waiting time short.</p>
+            </address>
+            <p data-reveal=""><Link className="link" href={`/clinics/${clinic.id}`}>About the {clinic.name} clinic →</Link></p>
+          </div>
+        </section>
+
+        <section className="row">
+          <div className="side">
+            <span className="eyebrow">What we treat</span>
+            <h2 className="split" data-reveal=""><SplitWords>Treatments at our clinics</SplitWords></h2>
+          </div>
+          <div className="content">
+            <ul className="chips" style={{ listStyle: "none", padding: 0 }} data-reveal="">
+              {treatments.map((t) => (
+                <li key={t.id}><Link className="chip" href={`/treatments/${t.id}`}>{t.name}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="row">
+          <div className="side">
+            <span className="eyebrow">Good to know</span>
+            <h2 className="split" data-reveal=""><SplitWords>Quick answers</SplitWords></h2>
+          </div>
+          <div className="content"><Faq items={questions} /></div>
+        </section>
+
+        <p className="muted" style={{ textAlign: "center", paddingBottom: "var(--section)" }}>
+          Also serving patients from{" "}
+          {other.map((a, i) => (
+            <span key={a.id}>{i > 0 && (i === other.length - 1 ? " and " : ", ")}<Link className="link" href={`/dentist-near/${a.id}`}>{a.name}</Link></span>
+          ))}.
+        </p>
+      </div>
+
+      <CtaBand />
+      <PageMotion title={`Dentist near ${area.name}`} />
+      <JsonLd data={clinicSchema(clinic.id)} />
+      <JsonLd data={faqSchema(questions)} />
+    </main>
+  );
+}

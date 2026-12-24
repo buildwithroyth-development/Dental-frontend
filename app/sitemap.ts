@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { absolute, siteUrl } from "@/lib/seo";
 import { clinics, doctors, treatments } from "@/lib/site";
 import { blogPosts } from "@/lib/blog-posts";
+import { areas } from "@/lib/areas";
 import { featuredTechnologies } from "@/lib/technology";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...featuredTechnologies.map((t) => `/technology/${t.id}`),
     "/blog",
     ...blogPosts.map((p) => `/blog/${p.slug}`),
+    ...areas.map((a) => `/dentist-near/${a.id}`),
     "/gallery",
     "/tourism",
     "/careers",

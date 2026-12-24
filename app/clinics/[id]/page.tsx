@@ -9,6 +9,7 @@ import { Photo } from "@/components/shared/Photo";
 import { SmileArc } from "@/components/shared/SmileArc";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { clinicDetails, technologies } from "@/lib/content";
+import { areas } from "@/lib/areas";
 import { clinics, site } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { clinicSchema } from "@/lib/seo";
@@ -107,7 +108,10 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
             </div>
             <div className="info">
               <div><b>{site.name}</b><address style={{ fontStyle: "normal", marginTop: ".3rem" }}>{clinic.address}</address></div>
-              <div><b>Nearby areas</b><p>{clinic.areas.join(" · ")}</p></div>
+              <div><b>Nearby areas</b><p>{clinic.areas.map((name, i) => {
+                const area = areas.find((a) => a.name === name);
+                return <span key={name}>{i > 0 && " · "}{area ? <Link href={`/dentist-near/${area.id}`} style={{ color: "inherit" }}>{name}</Link> : name}</span>;
+              })}</p></div>
               <div><b>Contact</b><p><a href={clinic.phoneHref} style={{ color: "inherit" }}>{clinic.phone}</a></p></div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: ".6rem" }}>
                 <Link className="btn" href={book}>Book a consultation</Link>

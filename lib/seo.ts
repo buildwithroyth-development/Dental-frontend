@@ -3,9 +3,8 @@
 import { doctorDetails } from "./content";
 import { clinics, site, type Doctor } from "./site";
 
-/* The public address of the live site, e.g. https://www.example.com. It is not known yet, so it is
-   read from the environment: canonical links, the sitemap and breadcrumb data appear once it is set. */
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || undefined;
+/* The public address of the live site. NEXT_PUBLIC_SITE_URL overrides it, for when a custom domain is connected. */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://drbobbythomasbangalore.vercel.app").replace(/\/+$/, "");
 
 export const absolute = (path: string) => (siteUrl ? `${siteUrl}${path === "/" ? "" : path}` : undefined);
 

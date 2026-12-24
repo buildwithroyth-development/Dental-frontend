@@ -49,6 +49,8 @@ export const metadata: Metadata = {
   alternates: siteUrl ? { canonical: "./" } : undefined,
   openGraph: { type: "website", locale: "en_IN", siteName: site.name, url: siteUrl ? "./" : undefined },
   twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  other: { "geo.region": "IN-KA", "geo.placename": "Bengaluru" },
   title: "Dr. Bobby Thomas Dental & Implant Centre | Dentist in Bengaluru",
   description:
     "Thoughtful, personalised dental care in Bengaluru. 30+ years of advanced dentistry: implants, root canal treatment, smile design and comprehensive dental care at EGL Domlur and Magrath Road.",
