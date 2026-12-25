@@ -34,11 +34,11 @@ const Thumb = ({ id }: { id: string }) => (
 const techNav = [
   { id: "oral-scanner", name: "Oral Scanner", note: "Digital 3D scans, no impressions", image: "tech/oral-scanner" },
   { id: "scano-air", name: "Scano Air", note: "AI-assisted oral health screening", image: "tech/scano-air" },
-  { id: "dental-laser", name: "Dental Laser", note: "Precise soft-tissue treatment", image: "tech/laser" },
+  { id: "dental-laser", name: "Laser Dentistry", note: "Precise soft-tissue treatment", image: "tech/laser" },
   { id: "ai-xray", name: "AI-Assisted X-ray", note: "Quick handheld digital X-rays", image: "tech/ai-xray" },
-  { id: "cbct-opg", name: "CBCT 3D Imaging", note: "Precise 3D diagnosis and planning", image: "tech/cbct-opg" },
+  { id: "cbct-opg", name: "CBCT & OPG Imaging", note: "3D and panoramic X-ray imaging", image: "tech/cbct-opg" },
   { id: "dental-microscope", name: "Dental Microscope", note: "Magnified, precise treatment", image: "tech/dental-microscope" },
-  { id: "class-b-autoclave", name: "Class B Autoclave", note: "Advanced instrument sterilisation", image: "clinic/treatment-room" },
+  { id: "class-b-autoclave", name: "Class B Autoclave", note: "Advanced instrument sterilisation", image: "tech/class-b-autoclave" },
 ];
 
 const isFinePointer = () => matchMedia("(hover: hover) and (pointer: fine)").matches;

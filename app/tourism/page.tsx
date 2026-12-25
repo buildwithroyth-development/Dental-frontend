@@ -9,7 +9,7 @@ import { SplitWords } from "@/components/shared/SplitWords";
 import { emailHref, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Dental Tourism in Bengaluru | Dr. Bobby Thomas Dental Centre",
+  title: "Dental Tourism in Bengaluru | Dr. Bobby Thomas Dental",
   description:
     "Planning dental treatment in Bengaluru? Contact Dr. Bobby Thomas Dental & Implant Centre to discuss consultation, treatment planning and appointment scheduling before your visit.",
 };

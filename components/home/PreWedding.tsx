@@ -30,7 +30,7 @@ export function PreWedding() {
             <p>Whether you want to improve tooth colour, explore teeth alignment options or enhance your overall smile, our dental team can help you understand the available treatments and plan according to your requirements and wedding timeline.</p>
             <h3>Treatments to Explore</h3>
             <ol>{options.map((o) => <li key={o}>{o}</li>)}</ol>
-            <Link className="btn" href="/contact?treatment=pre-wedding">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
+            <Link className="btn" href="/contact?treatment=pre-wedding-smile">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
           </div>
         </div>
       </div>

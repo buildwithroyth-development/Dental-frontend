@@ -6,9 +6,9 @@ import { PageMotion } from "@/components/shared/PageMotion";
 import { blogPosts } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
-  title: "Dental Health Blog | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru",
+  title: "Dental Health Blog | Dr. Bobby Thomas Dental, Bengaluru",
   description:
-    "Plain answers to the questions patients ask most: dental costs, implants, root canals, braces and Invisalign, and how to choose a dentist in Bengaluru.",
+    "Plain answers to the questions patients ask most: what affects dental costs, implants, root canals, braces and Invisalign, and how to choose a dentist in Bengaluru.",
 };
 
 export default function BlogPage() {
@@ -19,7 +19,7 @@ export default function BlogPage() {
         eyebrow="From our blog"
         title={<>Answers to the Questions <span className="em">Patients Ask Most.</span></>}
         leads={[
-          "Clear, practical guides from our clinics in Domlur and Magrath Road: what treatments involve, what they cost and how to choose the right dentist.",
+          "Clear, practical guides from our clinics in Domlur and Magrath Road: what treatments involve, what affects the cost and how to choose the right dentist.",
         ]}
       />
       <div className="wrap" style={{ paddingBottom: "var(--section)" }}>

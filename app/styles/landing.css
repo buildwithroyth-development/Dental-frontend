@@ -71,7 +71,8 @@
 /* the reveal under the lifting logo: the side panels open from opposite ends, the promise rises line by line,
    the smile is drawn and the two things the clinic does are marked */
 .lp { --d: 2.45s; }
-main:has(.opened) .lp { --d: 0s; }
+.seen .lp { --d: 0s; }
+.seen .opener { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   /* starts as the title card clears, so it is seen; the photographs themselves stay still */
   .js .lp-panel { --t: calc(var(--d) + .5s); }

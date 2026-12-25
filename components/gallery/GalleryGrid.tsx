@@ -8,7 +8,7 @@ import { Photo } from "@/components/shared/Photo";
    Full-Mouth Rehabilitation. Add them here when photographs arrive. */
 type Category = "all" | "ortho" | "cosmetic";
 
-const cases: [image: string, category: Category | "", alt: string][] = [
+const cases: [image: string, category: Category, alt: string][] = [
   ["gallery/cosmetic-01", "cosmetic", "Before and after veneer smile makeover, close-up of teeth"],
   ["ba-1", "cosmetic", "Before and after smile transformation, close-up of teeth"],
   ["gallery/ortho-08", "ortho", "Before and after orthodontic treatment, patient portrait"],
@@ -22,8 +22,8 @@ const cases: [image: string, category: Category | "", alt: string][] = [
   ["gallery/ortho-04", "ortho", "Before and after correcting a crossbite, front view of teeth"],
   ["gallery/ortho-09", "ortho", "Before and after 15 months of orthodontic treatment"],
   ["gallery/ortho-11", "ortho", "Before and after orthodontic treatment, side view of teeth"],
-  ["ba-2", "", "Before and after smile improvement, patient portrait"],
-  ["ba-3", "", "Before and after smile enhancement, patient portrait"],
+  ["ba-2", "cosmetic", "Before and after smile improvement, patient portrait"],
+  ["ba-3", "cosmetic", "Before and after smile enhancement, patient portrait"],
 ];
 
 const filters: [Category, string][] = [

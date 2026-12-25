@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const { slug } = await params;
   const post = findPost(slug);
   if (!post) return {};
-  return { title: `${post.title} | Dr. Bobby Thomas Dental, Bengaluru`, description: post.meta, keywords: [post.keyword] };
+  return { title: post.seoTitle, description: post.meta, keywords: [post.keyword] };
 }
 
 export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {

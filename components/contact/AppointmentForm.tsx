@@ -8,7 +8,6 @@ import { byId, countries, detectCountry, fullNumber, india, readPhone } from "./
 
 const treatmentChoices: [value: string, label: string][] = [
   ...treatments.map((t): [string, string] => [t.id, t.name]),
-  ["pre-wedding", "Pre-Wedding Smile Consultation"],
   ["tourism", "Visiting from another city / country"],
 ];
 

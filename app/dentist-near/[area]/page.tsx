@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/dentist-near/[are
   if (!area) return {};
   const clinic = clinics.find((c) => c.id === area.clinic)!;
   return {
-    title: `Dentist near ${area.name}, Bengaluru | Dr. Bobby Thomas Dental & Implant Centre`,
-    description: `Looking for a dentist near ${area.name}? Dr. Bobby Thomas Dental & Implant Centre, ${clinic.name}: implants, root canal, braces and aligners. Open Monday to Saturday, 10:00 AM to 7:30 PM.`,
+    title: `Dentist near ${area.name} | Dr. Bobby Thomas Dental`,
+    description: `Dentist near ${area.name}: implants, root canals, braces and aligners at our ${clinic.id === "egl" ? "EGL, Domlur" : "Magrath Road"} clinic. Open Monday to Saturday.`,
   };
 }
 
@@ -35,8 +35,12 @@ export default async function AreaPage({ params }: PageProps<"/dentist-near/[are
   if (!area) notFound();
   const clinic = clinics.find((c) => c.id === area.clinic)!;
   const other = areas.filter((a) => a.id !== area.id);
-  /* location, hours already shown below, so: treatments, booking, second opinion, first consultation */
-  const questions = [3, 6, 9, 10].map((i) => faqs[i]).filter(Boolean);
+  /* two answers particular to the area, then what happens at a first visit */
+  const questions: [string, string][] = [
+    [`How do I get to your clinic from ${area.name}?`, area.route],
+    ["What landmark should I look for?", area.landmark],
+    faqs[10],
+  ];
 
   return (
     <main id="main">

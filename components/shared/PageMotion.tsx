@@ -3,9 +3,8 @@
 import { useEffect, useRef } from "react";
 import { startEffects } from "@/components/motion/effects";
 import { startPageCinema } from "@/components/motion/pageCinema";
-import { Opener } from "./Opener";
 
-/** Attaches the shared motion to the page's server-rendered sections. `title` names the page on its arrival card. */
+/** Attaches the shared motion to the page's server-rendered sections. `title` is the word that travels behind them. */
 export function PageMotion({ title }: { title: string }) {
   const anchor = useRef<HTMLSpanElement>(null);
 
@@ -19,10 +18,5 @@ export function PageMotion({ title }: { title: string }) {
     };
   }, [title]);
 
-  return (
-    <>
-      <span ref={anchor} hidden />
-      <Opener title={title} quick />
-    </>
-  );
+  return <span ref={anchor} hidden />;
 }

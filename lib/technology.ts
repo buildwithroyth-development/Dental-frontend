@@ -133,8 +133,8 @@ export const featuredTechnologies: FeaturedTechnology[] = [
   {
     id: "cbct-opg",
     clinicKey: "cbct",
-    name: "CBCT 3D Imaging",
-    summary: "Advanced three-dimensional imaging for precise diagnosis and safer treatment planning.",
+    name: "CBCT & OPG Imaging",
+    summary: "Three-dimensional CBCT scans and panoramic OPG X-rays for precise diagnosis and safer treatment planning.",
     tag: "Precision Diagnostics",
     subtitle: "Advanced Three-Dimensional Dental Diagnostics",
     heading: "See More. Plan Better. Treat with Precision.",
@@ -150,6 +150,10 @@ export const featuredTechnologies: FeaturedTechnology[] = [
         ["3D Image Reconstruction", "Specialised software combines the images into a detailed three-dimensional view of the teeth, jaws and surrounding structures."],
         ["Clinical Assessment", "The dentist examines the 3D images from different angles and in cross-sections to assess the area that needs treatment."],
         ["Treatment Planning", "The findings guide a personalised treatment plan, and we explain them to you on screen in our patient education room."],
+      ] },
+      { type: "text", h: "OPG: The Panoramic X-ray", p: [
+        "An OPG (orthopantomogram) is a single two-dimensional X-ray that shows all your teeth, both jaws and the jaw joints in one wide image. The unit moves around your head while you stay still, and the scan takes only a few seconds.",
+        "It gives a useful overview for checking wisdom teeth and unerupted teeth, planning braces or aligners, and looking at bone levels around the teeth. It uses less radiation than a typical CBCT scan. When your dentist needs to see depth, such as before an implant, a CBCT scan is advised instead.",
       ] },
       { type: "list", style: "check", h: "Where CBCT Helps", items: [
         "Dental implants: measuring bone and planning the safest implant position.",
@@ -214,7 +218,13 @@ export const featuredTechnologies: FeaturedTechnology[] = [
         "Your health, safety and confidence remain at the centre of everything we do.",
       ] },
     ],
-    image: "clinic/treatment-room",
-    alt: "A treatment room at the clinic",
+    image: "tech/class-b-autoclave",
+    alt: "A benchtop Class B autoclave with its water treatment cartridge",
+    credit: {
+      author: "Sterilgutassistentin",
+      source: "https://commons.wikimedia.org/wiki/File:Melag_Autoclave_01.JPG",
+      license: "GPL",
+      licenseUrl: "https://www.gnu.org/licenses/gpl-3.0.html",
+    },
   },
 ];

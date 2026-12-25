@@ -187,7 +187,7 @@ export const clinics: Clinic[] = [
       "Indiranagar",
       "Embassy Golf Links"
     ],
-    "map": "https://www.google.com/maps/search/?api=1&query=Pyramid+Food+Court+Embassy+Golf+Links+Domlur+Bengaluru",
+    "map": "https://www.google.com/maps/search/?api=1&query=Dr.+Bobby+Thomas+Dental+Clinic+and+Implant+Centre%2C+EGL+Embassy+Golf+Links%2C+Domlur&query_place_id=ChIJd_2tZj4VrjsREpKihIsi2e4",
     "tech": [
       "Laser Dentistry",
       "Digital Dental Scanning",
@@ -208,7 +208,7 @@ export const clinics: Clinic[] = [
       "Richmond Road",
       "Central Bengaluru"
     ],
-    "map": "https://www.google.com/maps/search/?api=1&query=Sadat+Court+Magrath+Road+Bengaluru+560025",
+    "map": "https://www.google.com/maps/search/?api=1&query=Dr.+Bobby+Thomas+Dental+Clinic+%26+Implant+Center%2C+Magrath+Road%2C+Bengaluru&query_place_id=ChIJKZXB3FUUrjsRSgJItKJeVX0",
     "tech": [
       "Laser Dentistry",
       "Digital Dental Scanning",

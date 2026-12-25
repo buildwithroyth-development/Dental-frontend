@@ -1175,7 +1175,10 @@ export const doctorDetails: Record<string, DoctorDetail> = {
   },
   "rajaram": {
     "featured": false,
-    "bio": []
+    "bio": [
+      "Dr. Rajaram S is a conservative dentist and endodontist at our clinics.",
+      "This area of dentistry covers root canal treatment and the restoration of damaged teeth, with the aim of preserving natural teeth wherever possible."
+    ]
   },
   "amit-asudani": {
     "featured": false,
@@ -1188,7 +1191,10 @@ export const doctorDetails: Record<string, DoctorDetail> = {
   },
   "romir-navaneetham": {
     "featured": false,
-    "bio": [],
+    "bio": [
+      "Dr. Romir Navaneetham is an implantologist and TMJ specialist at our clinics.",
+      "This work covers dental implants, and jaw pain, clicking, teeth grinding and related headaches. TMJ care can include a bite assessment, custom splints or night guards, and follow-up."
+    ],
     "quals": [
       "MDS",
       "Implantologist, FICIO (USA)",

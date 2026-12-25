@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/clinics/[id]">): 
   const clinic = clinics.find((c) => c.id === id);
   if (!clinic) return {};
   return {
-    title: `Dental Clinic in ${clinic.name} | Dr. Bobby Thomas`,
+    title: `Dental Clinic, ${clinic.name} | Dr. Bobby Thomas`,
     description: clinicDetails[id].intro[0],
   };
 }

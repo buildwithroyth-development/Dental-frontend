@@ -7,9 +7,9 @@ import { SplitWords } from "@/components/shared/SplitWords";
 import { TechnologyCards } from "@/components/shared/TechnologyCards";
 
 export const metadata: Metadata = {
-  title: "Dental Technology | Dr. Bobby Thomas Dental & Implant Centre, Bengaluru",
+  title: "Dental Technology | Dr. Bobby Thomas Dental, Bengaluru",
   description:
-    "Explore the dental technology at Dr. Bobby Thomas Dental & Implant Centre, Bengaluru: dental laser, digital scanning, AI-assisted X-ray, CBCT 3D imaging, Class B autoclave sterilisation, Scano Air screening and the dental operating microscope.",
+    "Explore the dental technology at Dr. Bobby Thomas Dental & Implant Centre, Bengaluru: laser dentistry, digital scanning, AI-assisted X-ray, CBCT 3D imaging, Class B autoclave sterilisation, Scano Air screening and the dental operating microscope.",
 };
 
 /* The clinic photographs, shown large: the education area is the lead picture. */

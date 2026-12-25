@@ -4,8 +4,8 @@ import type { TreatmentDetail } from "./content";
 export const treatmentDocs = {
  "general-dentistry": {
   "fullName": "General Dentistry",
-  "seoTitle": "General Dentist in Bengaluru | Check-ups & Fillings | Dr. Bobby Thomas",
-  "meta": "Dental check-ups, tooth-coloured fillings and everyday dental care at our Domlur and MG Road clinics in Bengaluru, led by a dentist with 30+ years’ experience.",
+  "seoTitle": "General Dentist in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Dental check-ups, tooth-coloured fillings and everyday dental care at our Domlur and Magrath Road clinics in Bengaluru, led by a dentist with 30+ years’ experience.",
   "keywords": [],
   "heading": "General Dentist in Bengaluru",
   "intro": [
@@ -161,7 +161,7 @@ export const treatmentDocs = {
  },
  "teeth-cleaning": {
   "fullName": "Teeth Cleaning & Scaling",
-  "seoTitle": "Teeth Cleaning & Scaling in Bengaluru | Domlur & MG Road | Dr. Bobby Thomas",
+  "seoTitle": "Teeth Cleaning & Scaling in Bengaluru | Dr. Bobby Thomas",
   "meta": "Gentle professional teeth cleaning, scaling and polishing in Bengaluru. Remove tartar, stop bleeding gums and freshen your breath.",
   "keywords": [],
   "heading": "Teeth Cleaning in Bengaluru",
@@ -388,7 +388,7 @@ export const treatmentDocs = {
  },
  "gum-periodontal": {
   "fullName": "Gum & Periodontal Therapy",
-  "seoTitle": "Gum Treatment & Periodontist in Bengaluru | Laser Gum Therapy | Dr. Bobby Thomas",
+  "seoTitle": "Gum Treatment & Periodontist in Bengaluru",
   "meta": "Bleeding or receding gums? Specialist gum disease treatment by an MDS periodontist in Bengaluru, including deep cleaning and laser-assisted gum therapy.",
   "keywords": [],
   "heading": "Gum Treatment in Bengaluru",
@@ -616,7 +616,7 @@ export const treatmentDocs = {
    ],
    [
     "Who is the best gum specialist near me in Bengaluru?",
-    "Look for an MDS periodontist. Our gum specialist treats gum disease at both our Domlur and MG Road clinics."
+    "Look for an MDS periodontist. Our gum specialist treats gum disease at both our Domlur and Magrath Road clinics."
    ],
    [
     "Is gum disease linked to other health problems?",
@@ -678,8 +678,8 @@ export const treatmentDocs = {
  },
  "root-canal": {
   "fullName": "Root Canal Treatment",
-  "seoTitle": "Microscope Root Canal Treatment in Bengaluru | Dr. Bobby Thomas",
-  "meta": "Painless root canal treatment in Bengaluru, done by endodontists using a dental microscope. Save your natural tooth at our Domlur and MG Road clinics.",
+  "seoTitle": "Microscope Root Canal Treatment in Bengaluru",
+  "meta": "Painless root canal treatment in Bengaluru, done by endodontists using a dental microscope. Save your natural tooth at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Root Canal Treatment in Bengaluru",
   "intro": [
@@ -955,7 +955,7 @@ export const treatmentDocs = {
    ],
    [
     "Who is the best root canal specialist near me?",
-    "Look for an endodontist who uses a dental microscope. Our endodontists treat patients at both our Domlur and MG Road clinics."
+    "Look for an endodontist who uses a dental microscope. Our endodontists treat patients at both our Domlur and Magrath Road clinics."
    ],
    [
     "Can I get a second opinion?",
@@ -1033,7 +1033,7 @@ export const treatmentDocs = {
  },
  "dental-implants": {
   "fullName": "Dental Implants",
-  "seoTitle": "Dental Implants in Bengaluru | Implant Specialist, 30+ Years | Dr. Bobby Thomas",
+  "seoTitle": "Dental Implants in Bengaluru | Dr. Bobby Thomas",
   "meta": "Dental implants in Bengaluru, planned with CBCT 3D scans by an implantologist with 30+ years’ experience. Single tooth to full-mouth implants.",
   "keywords": [],
   "heading": "Dental Implants in Bengaluru",
@@ -1417,8 +1417,8 @@ export const treatmentDocs = {
  },
  "cosmetic-dentistry": {
   "fullName": "Cosmetic & Aesthetic Dentistry",
-  "seoTitle": "Cosmetic Dentist in Bengaluru | Smile Design & Makeover | Dr. Bobby Thomas",
-  "meta": "Smile design, teeth whitening, veneers, bonding and aligners in Bengaluru. Natural-looking cosmetic dentistry planned around your face at Domlur and MG Road.",
+  "seoTitle": "Cosmetic Dentist in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Smile design, teeth whitening, veneers, bonding and aligners in Bengaluru. Natural-looking cosmetic dentistry planned around your face at Domlur and Magrath Road.",
   "keywords": [],
   "heading": "Cosmetic Dentistry in Bengaluru",
   "intro": [
@@ -1594,8 +1594,8 @@ export const treatmentDocs = {
  },
  "crowns-bridges": {
   "fullName": "Crowns & Bridges",
-  "seoTitle": "Dental Crowns & Bridges in Bengaluru | Zirconia, PFM & Metal | Dr. Bobby Thomas",
-  "meta": "Dental crowns and bridges in Bengaluru. Zirconia, PFM and metal crowns made from digital scans at our Domlur and MG Road clinics.",
+  "seoTitle": "Dental Crowns & Bridges in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Dental crowns and bridges in Bengaluru. Zirconia, PFM and metal crowns made from digital scans at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Dental Crowns & Bridges in Bengaluru",
   "intro": [
@@ -1931,8 +1931,8 @@ export const treatmentDocs = {
  },
  "orthodontics": {
   "fullName": "Orthodontics – Braces & Clear Aligners",
-  "seoTitle": "Orthodontist in Bengaluru | Braces & Clear Aligners | Dr. Bobby Thomas",
-  "meta": "Braces and clear aligners for children, teens and adults in Bengaluru, planned by an MDS orthodontist with 3D scans at our Domlur and MG Road clinics.",
+  "seoTitle": "Braces & Clear Aligners in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Braces and clear aligners for children, teens and adults in Bengaluru, planned by an MDS orthodontist with 3D scans at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Orthodontist in Bengaluru: Braces & Clear Aligners",
   "intro": [
@@ -2143,8 +2143,8 @@ export const treatmentDocs = {
  },
  "invisalign": {
   "fullName": "Invisalign Aligners",
-  "seoTitle": "Invisalign Provider in Bengaluru | Clear Aligners | Dr. Bobby Thomas",
-  "meta": "Invisalign clear aligners in Bengaluru, planned by an MDS orthodontist and Invisalign provider at our Domlur and MG Road clinics.",
+  "seoTitle": "Invisalign Provider in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Invisalign clear aligners in Bengaluru, planned by an MDS orthodontist and Invisalign provider at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Invisalign in Bengaluru",
   "intro": [
@@ -2396,7 +2396,7 @@ export const treatmentDocs = {
    ],
    [
     "Who is an Invisalign provider near me in Bengaluru?",
-    "Our orthodontist, an Invisalign provider, treats patients at our Domlur and MG Road clinics."
+    "Our orthodontist, an Invisalign provider, treats patients at our Domlur and Magrath Road clinics."
    ],
    [
     "Can I get a second opinion on my aligner plan?",
@@ -2454,8 +2454,8 @@ export const treatmentDocs = {
  },
  "pediatric-dentistry": {
   "fullName": "Pediatric Dentistry",
-  "seoTitle": "Pediatric Dentist in Bengaluru | Children’s Dentist near MG Road | Dr. Bobby Thomas",
-  "meta": "Gentle children’s dentistry in Bengaluru: first visits, check-ups, fluoride, sealants, fillings and kids’ root canals at our Domlur and MG Road clinics.",
+  "seoTitle": "Pediatric Dentist in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Gentle children’s dentistry in Bengaluru: first visits, check-ups, fluoride, sealants, fillings and kids’ root canals at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Children’s Dentist in Bengaluru",
   "intro": [
@@ -2798,7 +2798,7 @@ export const treatmentDocs = {
  },
  "tmj-facial-pain": {
   "fullName": "TMJ & Facial Pain Treatment",
-  "seoTitle": "TMJ Specialist in Bengaluru | Jaw Pain, Clicking & Teeth Grinding | Dr. Bobby Thomas",
+  "seoTitle": "TMJ & Jaw Pain Specialist in Bengaluru | Dr. Bobby Thomas",
   "meta": "Jaw pain, clicking or teeth grinding? TMJ assessment and treatment in Bengaluru, including custom splints and night guards, by a TMJ specialist.",
   "keywords": [],
   "heading": "TMJ & Jaw Pain Treatment in Bengaluru",
@@ -2979,8 +2979,8 @@ export const treatmentDocs = {
  },
  "dentofacial-care": {
   "fullName": "Dentofacial Care",
-  "seoTitle": "Dentofacial Orthopaedics & Jaw Correction in Bengaluru | Dr. Bobby Thomas",
-  "meta": "Dentofacial care in Bengaluru: treatment for jaw growth problems, bite and facial balance, planned with CBCT, for children and adults at Domlur and MG Road.",
+  "seoTitle": "Dentofacial & Jaw Correction in Bengaluru",
+  "meta": "Dentofacial care in Bengaluru: treatment for jaw growth problems, bite and facial balance, planned with CBCT, for children and adults at Domlur and Magrath Road.",
   "keywords": [],
   "heading": "Dentofacial Care in Bengaluru",
   "intro": [
@@ -3131,8 +3131,8 @@ export const treatmentDocs = {
  },
  "tooth-extraction": {
   "fullName": "Tooth Extraction",
-  "seoTitle": "Tooth Extraction in Bengaluru | Gentle & Safe | Dr. Bobby Thomas",
-  "meta": "Gentle tooth extraction in Bengaluru, planned with digital X-rays and CBCT at our Domlur and MG Road clinics. Simple and surgical extractions, with aftercare.",
+  "seoTitle": "Tooth Extraction in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Gentle tooth extraction in Bengaluru, planned with digital X-rays and CBCT at our Domlur and Magrath Road clinics. Simple and surgical extractions, with aftercare.",
   "keywords": [],
   "heading": "Tooth Extraction in Bengaluru",
   "intro": [
@@ -3339,8 +3339,8 @@ export const treatmentDocs = {
  },
  "wisdom-tooth-extraction": {
   "fullName": "Wisdom Tooth Extraction",
-  "seoTitle": "Wisdom Tooth Removal in Bengaluru | Impacted Wisdom Teeth | Dr. Bobby Thomas",
-  "meta": "Painful or impacted wisdom tooth? Safe wisdom tooth removal in Bengaluru, planned with CBCT 3D scans, at our Domlur and MG Road clinics.",
+  "seoTitle": "Wisdom Tooth Removal in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Painful or impacted wisdom tooth? Safe wisdom tooth removal in Bengaluru, planned with CBCT 3D scans, at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Wisdom Tooth Extraction in Bengaluru",
   "intro": [
@@ -3554,8 +3554,8 @@ export const treatmentDocs = {
  },
  "teeth-whitening": {
   "fullName": "Teeth Whitening",
-  "seoTitle": "Teeth Whitening in Bengaluru | Professional & Safe | Dr. Bobby Thomas",
-  "meta": "Professional, dentist-supervised teeth whitening in Bengaluru. Brighten stained or yellow teeth safely at our Domlur and MG Road clinics.",
+  "seoTitle": "Teeth Whitening in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Professional, dentist-supervised teeth whitening in Bengaluru. Brighten stained or yellow teeth safely at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Teeth Whitening in Bengaluru",
   "intro": [
@@ -3764,8 +3764,8 @@ export const treatmentDocs = {
  },
  "veneers": {
   "fullName": "Veneers & Smile Rehabilitation",
-  "seoTitle": "Dental Veneers & Smile Makeover in Bengaluru | Dr. Bobby Thomas",
-  "meta": "Ceramic and composite veneers in Bengaluru to fix stained, chipped, gapped or uneven front teeth. Natural smile rehabilitation at Domlur and MG Road.",
+  "seoTitle": "Dental Veneers in Bengaluru | Dr. Bobby Thomas",
+  "meta": "Ceramic and composite veneers in Bengaluru to fix stained, chipped, gapped or uneven front teeth. Natural smile rehabilitation at Domlur and Magrath Road.",
   "keywords": [],
   "heading": "Veneers & Smile Rehabilitation in Bengaluru",
   "intro": [
@@ -3950,7 +3950,7 @@ export const treatmentDocs = {
  },
  "full-mouth-rehabilitation": {
   "fullName": "Full Mouth Rehabilitation",
-  "seoTitle": "Full Mouth Rehabilitation in Bengaluru | Full Mouth Implants | Dr. Bobby Thomas",
+  "seoTitle": "Full Mouth Rehabilitation in Bengaluru",
   "meta": "Full mouth rehabilitation and full mouth implants in Bengaluru. A planned, phased rebuild of worn, broken or missing teeth by a team with 30+ years’ experience.",
   "keywords": [],
   "heading": "Full Mouth Rehabilitation in Bengaluru",
@@ -4137,7 +4137,7 @@ export const treatmentDocs = {
  },
  "pre-wedding-smile": {
   "fullName": "Pre-Wedding Smile Makeover",
-  "seoTitle": "Bridal & Groom Smile Makeover in Bengaluru | Pre-Wedding Dental Care | Dr. Bobby Thomas",
+  "seoTitle": "Pre-Wedding Smile Makeover in Bengaluru",
   "meta": "Look your best on your wedding day. Pre-wedding smile makeovers in Bengaluru: whitening, smile design, aligners, veneers and polishing, planned to your date.",
   "keywords": [],
   "heading": "Pre-Wedding Smile Makeover in Bengaluru",
@@ -4315,8 +4315,8 @@ export const treatmentDocs = {
  },
  "laser-microscopic-dentistry": {
   "fullName": "Laser & Microscopic Dentistry",
-  "seoTitle": "Laser Dentistry & Microscope Dentistry in Bengaluru | Dr. Bobby Thomas",
-  "meta": "Laser gum treatment and microscope root canals in Bengaluru. More precise, more comfortable dentistry with less bleeding at our Domlur and MG Road clinics.",
+  "seoTitle": "Laser & Microscope Dentistry in Bengaluru",
+  "meta": "Laser gum treatment and microscope root canals in Bengaluru. More precise, more comfortable dentistry with less bleeding at our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "Laser & Microscopic Dentistry in Bengaluru",
   "intro": [
@@ -4514,8 +4514,8 @@ export const treatmentDocs = {
  },
  "prp-prf-therapy": {
   "fullName": "Adjunct PRP & PRF Therapy",
-  "seoTitle": "PRF & PRP in Dentistry, Bengaluru | Faster Healing After Implants & Extractions | Dr. Bobby Thomas",
-  "meta": "PRF and PRP made from your own blood to support healing after extractions, implants, bone grafts and gum surgery. At our Domlur and MG Road clinics.",
+  "seoTitle": "PRF & PRP Dental Therapy in Bengaluru",
+  "meta": "PRF and PRP made from your own blood to support healing after extractions, implants, bone grafts and gum surgery. At our Domlur and Magrath Road clinics.",
   "keywords": [],
   "heading": "PRP & PRF Therapy in Bengaluru",
   "intro": [

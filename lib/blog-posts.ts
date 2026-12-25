@@ -1,9 +1,9 @@
 /* Blog posts, from the clinic's blog posts document. Generated once from that document.
-   The document gives no dates or authors, so none are shown. Fees in the posts are indicative. */
+   The document gives no dates or authors, so none are shown. Like the treatment pages, posts quote no fees and name no individual dentists. */
 import type { Section } from "./content";
 
 export type BlogPost = {
-  slug: string; title: string; keyword: string; meta: string; category: string; minutes: number;
+  slug: string; title: string; /** For the browser tab and search results: under 60 characters. */ seoTitle: string; keyword: string; meta: string; category: string; minutes: number;
   intro: string[]; sections: Section[]; note: string | null; cta: string | null;
 };
 
@@ -11,6 +11,7 @@ export const blogPosts = [
  {
   "slug": "dental-clinic-domlur-mg-road-bangalore",
   "title": "Dental Clinic in Domlur and Near MG Road: How to Choose the Right One",
+  "seoTitle": "How to Choose a Dental Clinic in Domlur or Near MG Road",
   "keyword": "dental clinic in Domlur",
   "meta": "How to choose a dental clinic in Domlur or near MG Road, Bengaluru: what to check, and what happens at your first visit.",
   "category": "Choosing a Clinic",
@@ -23,7 +24,7 @@ export const blogPosts = [
     "type": "text",
     "h": "1. Look at who will actually treat you",
     "p": [
-     "A good clinic tells you who its dentists are and what they trained in. Ask whether a specialist handles your treatment: an endodontist for root canals, an orthodontist for braces and aligners, a periodontist for gums. At Dr. Bobby Thomas Dental & Implant Centre, Dr. Bobby Thomas (BDS, FICOI) has over 30 years of experience and leads a team of seven dentists that includes all of these specialists."
+     "A good clinic tells you who its dentists are and what they trained in. Ask whether a specialist handles your treatment: an endodontist for root canals, an orthodontist for braces and aligners, a periodontist for gums. At Dr. Bobby Thomas Dental & Implant Centre, our founder has over 30 years of experience and leads a team of seven dentists that includes all of these specialists."
     ]
    },
    {
@@ -104,42 +105,25 @@ export const blogPosts = [
     "type": "text",
     "h": "What happens at your first visit",
     "p": [
-     "Your first consultation takes 30 to 45 minutes. We check your teeth and gums, take digital scans or X-rays if needed, and talk you through a treatment plan. The consultation fee is ₹600."
+     "Your first consultation takes 30 to 45 minutes. We check your teeth and gums, take digital scans or X-rays if needed, and talk you through a treatment plan."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book a visit: Call or WhatsApp our Domlur clinic on +91 89714 02494, or our Magrath Road clinic on +91 90360 31742."
  },
  {
   "slug": "is-teeth-alignment-expensive-bangalore",
-  "title": "Is Teeth Alignment Treatment Expensive? Braces and Invisalign Costs in Bengaluru",
+  "title": "Is Teeth Alignment Treatment Expensive? What Affects the Cost of Braces and Invisalign",
+  "seoTitle": "What Affects the Cost of Braces and Invisalign?",
   "keyword": "teeth alignment cost Bangalore",
-  "meta": "What braces and Invisalign cost in Bengaluru, what affects the price, and how to get the best value from teeth alignment.",
+  "meta": "What affects the cost of braces and Invisalign in Bengaluru, and how to get the best value from teeth alignment.",
   "category": "Costs & Insurance",
   "minutes": 3,
   "intro": [
-   "Teeth alignment is a bigger investment than most dental treatments, but it lasts a lifetime. Straight teeth are easier to clean, wear down more evenly and put less strain on your jaw. Here is what alignment costs at our clinics, and why the price varies from person to person."
+   "Teeth alignment is a bigger investment than most dental treatments, but it lasts a lifetime. Straight teeth are easier to clean, wear down more evenly and put less strain on your jaw. Here is why the price varies from person to person. We confirm your fee in writing after a consultation."
   ],
   "sections": [
-   {
-    "type": "table",
-    "h": "What alignment costs at our clinic",
-    "head": [
-     "Treatment",
-     "Indicative fee"
-    ],
-    "rows": [
-     [
-      "Consultation",
-      "₹600"
-     ],
-     [
-      "Invisalign clear aligners",
-      "₹1,50,000–₹3,50,000"
-     ]
-    ]
-   },
    {
     "type": "list",
     "h": "Why the price varies",
@@ -162,7 +146,7 @@ export const blogPosts = [
     "type": "text",
     "h": "What you pay for besides the appliance",
     "p": [
-     "Part of the fee covers planning and expertise. At our clinic, orthodontist Dr. Pranav Pradeep (MDS, Invisalign provider) and Dr. Amit Asudani (clear aligners and smile design) plan each treatment using a 3D oral scanner and X-rays. Careful planning means fewer surprises and more predictable results."
+     "Part of the fee covers planning and expertise. At our clinic, an orthodontist and a dentist focused on clear aligners and smile design plan each treatment using a 3D oral scanner and X-rays. Careful planning means fewer surprises and more predictable results."
     ]
    },
    {
@@ -177,12 +161,13 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Find out what your treatment would cost: Book a consultation at our Domlur (+91 89714 02494) or Magrath Road (+91 90360 31742) clinic."
  },
  {
   "slug": "dental-implants-missing-teeth-bangalore",
   "title": "Dental Implants for Missing Teeth: Permanent Tooth Replacement Explained",
+  "seoTitle": "Dental Implants for Missing Teeth Explained",
   "keyword": "dental implants Bangalore",
   "meta": "How dental implants replace missing teeth, how they compare with bridges and dentures, and what treatment and healing involve.",
   "category": "Dental Implants",
@@ -304,7 +289,7 @@ export const blogPosts = [
     "type": "text",
     "h": "Your implant team",
     "p": [
-     "Dr. Bobby Thomas (BDS, FICOI) has placed implants for over 30 years. He works with implantologist Dr. Romir Navaneetham (MDS) and periodontist Dr. Aswathy Prabhu, who also holds a certificate in oral implantology."
+     "Our founder has placed implants for over 30 years, and works with an implantologist (MDS) and a periodontist who also holds a certificate in oral implantology."
     ]
    }
   ],
@@ -314,6 +299,7 @@ export const blogPosts = [
  {
   "slug": "teeth-alignment-dentist-bangalore",
   "title": "How to Choose a Teeth Alignment Dentist and a Good Dental Clinic in Bengaluru",
+  "seoTitle": "How to Choose a Teeth Alignment Dentist in Bengaluru",
   "keyword": "teeth alignment dentist Bangalore",
   "meta": "What to look for in a teeth alignment dentist in Bengaluru: qualifications, technology, planning, hygiene and aftercare.",
   "category": "Teeth Alignment",
@@ -326,7 +312,7 @@ export const blogPosts = [
     "type": "text",
     "h": "Training in orthodontics",
     "p": [
-     "Any dentist may offer aligners, but an orthodontist has spent extra years (an MDS in orthodontics) studying how teeth and jaws move. For anything beyond very mild crowding, ask whether an orthodontist will plan and supervise your treatment. At our clinic, alignment cases are handled by orthodontist Dr. Pranav Pradeep (MDS, Invisalign provider) and Dr. Amit Asudani (clear aligners and smile design)."
+     "Any dentist may offer aligners, but an orthodontist has spent extra years (an MDS in orthodontics) studying how teeth and jaws move. For anything beyond very mild crowding, ask whether an orthodontist will plan and supervise your treatment. At our clinic, alignment cases are handled by an orthodontist (MDS, Invisalign provider) and a dentist focused on clear aligners and smile design."
     ]
    },
    {
@@ -401,45 +387,16 @@ export const blogPosts = [
  },
  {
   "slug": "dental-implant-cost-bangalore",
-  "title": "Dental Implant Cost in Bengaluru: What You Pay and Why It Varies",
+  "title": "Dental Implant Cost in Bengaluru: What Affects the Price",
+  "seoTitle": "Dental Implant Cost in Bengaluru: What Affects It",
   "keyword": "dental implant cost in Bangalore",
-  "meta": "Dental implant cost in Bengaluru, from ₹25,000 to ₹65,000 per implant: what the price includes and what changes it.",
+  "meta": "What affects the cost of a dental implant in Bengaluru: the implant system, crown material, bone condition and planning.",
   "category": "Costs & Insurance",
   "minutes": 3,
   "intro": [
-   "At our clinics, a dental implant costs ₹25,000 to ₹65,000, depending on the implant system and your case. Here is what that covers and why prices vary."
+   "The cost of a dental implant depends on the implant system, the crown and whether bone grafting is needed. You get a written quote after your CBCT scan. Here is what decides the price."
   ],
   "sections": [
-   {
-    "type": "table",
-    "h": "Implant fees at our clinic",
-    "head": [
-     "Item",
-     "Indicative fee"
-    ],
-    "rows": [
-     [
-      "Consultation",
-      "₹600"
-     ],
-     [
-      "Dental implant",
-      "₹25,000–₹65,000"
-     ],
-     [
-      "Metal crown",
-      "₹3,500"
-     ],
-     [
-      "PFM (porcelain-fused-to-metal) crown",
-      "₹7,500"
-     ],
-     [
-      "Zirconia crown",
-      "₹14,500 onwards"
-     ]
-    ]
-   },
    {
     "type": "list",
     "h": "What changes the price",
@@ -487,18 +444,19 @@ export const blogPosts = [
     "type": "text",
     "h": "Experienced implant care",
     "p": [
-     "Dr. Bobby Thomas (BDS, FICOI) has placed implants for over 30 years, together with implantologist Dr. Romir Navaneetham (MDS). Every case is planned with CBCT imaging at our clinics."
+     "Our founder has placed implants for over 30 years, together with an implantologist (MDS). Every case is planned with CBCT imaging at our clinics."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Get an exact quote: Book a consultation at Domlur (+91 89714 02494) or Magrath Road (+91 90360 31742)."
  },
  {
   "slug": "is-cavity-filling-painful",
   "title": "Is a Cavity Filling Painful? What to Expect at Your Dentist Visit",
+  "seoTitle": "Is a Cavity Filling Painful? What to Expect",
   "keyword": "is cavity filling painful",
-  "meta": "Does a cavity filling hurt? What happens during a filling, how numbing works, aftercare and the cost at our Bengaluru clinics.",
+  "meta": "Does a cavity filling hurt? What happens during a filling, how numbing works, aftercare and what affects the cost.",
   "category": "Dental Care",
   "minutes": 3,
   "intro": [
@@ -573,7 +531,7 @@ export const blogPosts = [
     "type": "text",
     "h": "How much does a filling cost?",
     "p": [
-     "A tooth-coloured composite filling at our clinic costs ₹2,500 onwards. The final fee depends on the size and position of the cavity. If the decay is large, a crown may protect the tooth better than a filling."
+     "It depends on the size and position of the cavity. We confirm the fee after examining the tooth. If the decay is large, a crown may protect the tooth better than a filling."
     ]
    },
    {
@@ -588,50 +546,21 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book a check-up: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "root-canal-cost-bangalore",
-  "title": "Root Canal Cost in Bengaluru: What You Pay For and Why It Varies",
+  "title": "Root Canal Cost in Bengaluru: What Affects the Price",
+  "seoTitle": "Root Canal Cost in Bengaluru: What Affects It",
   "keyword": "root canal cost in Bangalore",
-  "meta": "Root canal cost in Bengaluru from ₹8,500, plus crown options from ₹3,500. What the fee covers and why it varies.",
+  "meta": "What affects the cost of a root canal in Bengaluru, what the fee covers, and why a crown is priced separately.",
   "category": "Costs & Insurance",
   "minutes": 3,
   "intro": [
-   "A root canal at our clinic costs ₹8,500 onwards. Most treated back teeth also need a crown, which is priced separately. Here is the full picture."
+   "The cost of a root canal depends on the tooth and how many canals it has. Most treated back teeth also need a crown, which is charged separately. We confirm the fee after your X-ray."
   ],
   "sections": [
-   {
-    "type": "table",
-    "h": "Root canal and crown fees at our clinic",
-    "head": [
-     "Item",
-     "Indicative fee"
-    ],
-    "rows": [
-     [
-      "Consultation",
-      "₹600"
-     ],
-     [
-      "Root canal treatment",
-      "₹8,500 onwards"
-     ],
-     [
-      "Metal crown",
-      "₹3,500"
-     ],
-     [
-      "PFM (porcelain-fused-to-metal) crown",
-      "₹7,500"
-     ],
-     [
-      "Zirconia crown",
-      "₹14,500 onwards"
-     ]
-    ]
-   },
    {
     "type": "list",
     "h": "What the root canal fee covers",
@@ -689,16 +618,17 @@ export const blogPosts = [
     "type": "text",
     "h": "Treatment by endodontists",
     "p": [
-     "Root canals at our clinics are done by conservative dentist and endodontist Dr. Rajaram S and by Dr. Saad Ahmed, who holds a fellowship in endodontics. They use a dental microscope and digital X-rays."
+     "Root canals at our clinics are done by a conservative dentist and endodontist, and by a dentist with a fellowship in endodontics. They use a dental microscope and digital X-rays."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "why-good-dentist-matters-root-canal",
   "title": "Why a Good Dentist Matters for Root Canal Treatment",
+  "seoTitle": "Why a Good Dentist Matters for a Root Canal",
   "keyword": "best dentist for root canal Bangalore",
   "meta": "Why who does your root canal matters: skill, technology and sealing decide whether the tooth lasts. What to look for in Bengaluru.",
   "category": "Root Canal",
@@ -757,17 +687,18 @@ export const blogPosts = [
     "type": "text",
     "h": "Our root canal team",
     "p": [
-     "Root canals at our clinics are done by conservative dentist and endodontist Dr. Rajaram S and by Dr. Saad Ahmed, who holds a fellowship in endodontics. Dr. Bobby Thomas, with over 30 years of experience, oversees treatment planning. Patients often tell us their root canal was far more comfortable than they expected.",
-     "Root canal treatment costs ₹8,500 onwards, and crowns start at ₹3,500."
+     "Root canals at our clinics are done by a conservative dentist and endodontist, and by a dentist with a fellowship in endodontics. Our founder, with over 30 years of experience, oversees treatment planning. Patients often tell us their root canal was far more comfortable than they expected.",
+     "The fee depends on the tooth and how many canals it has. We confirm it after your X-ray."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "right-age-teeth-alignment-children",
   "title": "What Is the Right Age for Teeth Alignment in Children?",
+  "seoTitle": "The Right Age for Teeth Alignment in Children",
   "keyword": "right age for braces for kids",
   "meta": "When should your child first see an orthodontist? Signs to watch for, early treatment, and the best age for braces.",
   "category": "Teeth Alignment",
@@ -832,7 +763,7 @@ export const blogPosts = [
     "type": "text",
     "h": "Children’s care at our clinic",
     "p": [
-     "Our pediatric dentistry team keeps visits calm and comfortable. Orthodontist Dr. Pranav Pradeep (MDS) plans children’s alignment, looking at how the teeth, jaws and face are developing together."
+     "Our pediatric dentistry team keeps visits calm and comfortable. Our orthodontist (MDS) plans children’s alignment, looking at how the teeth, jaws and face are developing together."
     ]
    }
   ],
@@ -841,13 +772,14 @@ export const blogPosts = [
  },
  {
   "slug": "how-much-does-teeth-alignment-cost-bangalore",
-  "title": "How Much Does Teeth Alignment Cost? A Comparison by Treatment Type",
+  "title": "Teeth Alignment Costs: A Comparison by Treatment Type",
+  "seoTitle": "Teeth Alignment Costs Compared by Treatment",
   "keyword": "how much does teeth alignment cost",
   "meta": "Metal braces, ceramic braces and Invisalign compared on cost, appearance, comfort and treatment time at our Bengaluru clinics.",
   "category": "Costs & Insurance",
   "minutes": 3,
   "intro": [
-   "Teeth alignment costs depend mostly on which system you choose. Here is how the main options compare at our clinics, so you can weigh cost against appearance and comfort."
+   "Teeth alignment costs depend mostly on which system you choose. Here is how the main options compare at our clinics, so you can weigh cost against appearance and comfort. The fee is confirmed in writing after your consultation."
   ],
   "sections": [
    {
@@ -900,7 +832,7 @@ export const blogPosts = [
       "type": "text",
       "h": "",
       "p": [
-       "Invisalign clear aligners at our clinic cost ₹1,50,000 to ₹3,50,000, depending on how complex your case is."
+       "Metal braces cost the least. The fee for any option depends on how complex your case is."
       ]
      }
     ]
@@ -923,7 +855,7 @@ export const blogPosts = [
     "type": "text",
     "h": "Invisalign clear aligners",
     "p": [
-     "A series of custom-made clear trays, each moving your teeth a little. You wear them 20 to 22 hours a day and switch to a new set every week or two. The fee covers 3D planning, all your aligners, and refinement aligners if needed. Dr. Pranav Pradeep is an Invisalign provider at our clinic."
+     "A series of custom-made clear trays, each moving your teeth a little. You wear them 20 to 22 hours a day and switch to a new set every week or two. The fee covers 3D planning, all your aligners, and refinement aligners if needed. Our orthodontist is an Invisalign provider."
     ]
    },
    {
@@ -945,43 +877,21 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
-  "cta": "Book a consultation to compare your options: Domlur +91 89714 02494 · Magrath Road +91 90360 31742. The consultation fee is ₹600."
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book a consultation to compare your options: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
-  "slug": "invisible-braces-dentist-bangalore-dr-pranav-pradeep",
-  "title": "Invisible Braces Dentist in Bengaluru: Meet Dr. Pranav Pradeep",
-  "keyword": "invisible braces dentist Bangalore",
-  "meta": "Meet Dr. Pranav Pradeep, orthodontist and Invisalign provider at our Domlur and MG Road clinics, and see how invisible braces work.",
+  "slug": "invisible-braces-bangalore",
+  "title": "Invisible Braces in Bengaluru: How Clear Aligners Work",
+  "seoTitle": "Invisible Braces in Bengaluru: How Aligners Work",
+  "keyword": "invisible braces Bangalore",
+  "meta": "What invisible braces are, who clear aligners suit, and how treatment works at our Domlur and Magrath Road clinics.",
   "category": "Teeth Alignment",
   "minutes": 3,
   "intro": [
-   "If you want straighter teeth without a mouthful of metal, invisible braces may be the answer. At Dr. Bobby Thomas Dental & Implant Centre, invisible braces are planned by orthodontist Dr. Pranav Pradeep."
+   "If you want straighter teeth without a mouthful of metal, invisible braces may be the answer. At our clinics, they are planned by an orthodontist."
   ],
   "sections": [
-   {
-    "type": "mixed",
-    "h": "About Dr. Pranav Pradeep",
-    "blocks": [
-     {
-      "type": "list",
-      "h": "",
-      "style": "check",
-      "items": [
-       "Qualification: MDS in Orthodontics",
-       "Invisalign provider",
-       "Focus: braces, clear aligners and bite correction"
-      ]
-     },
-     {
-      "type": "text",
-      "h": "",
-      "p": [
-       "He works alongside Dr. Amit Asudani (BDS, MSc), who focuses on clear aligners and smile design. Both are supported by Dr. Bobby Thomas, who has over 30 years of experience."
-      ]
-     }
-    ]
-   },
    {
     "type": "mixed",
     "h": "What are invisible braces?",
@@ -1030,7 +940,7 @@ export const blogPosts = [
       "type": "text",
       "h": "",
       "p": [
-       "Very complex bite problems may still be better treated with braces. Dr. Pranav will tell you honestly which option suits you."
+       "Very complex bite problems may still be better treated with braces. Our orthodontist will tell you honestly which option suits you."
       ]
      }
     ]
@@ -1073,20 +983,21 @@ export const blogPosts = [
       "type": "text",
       "h": "",
       "p": [
-       "Invisalign at our clinic costs ₹1,50,000 to ₹3,50,000, depending on how complex your case is."
+       "The fee depends on how complex your case is and how many aligners you need. You get a written quote after your scan."
       ]
      }
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
-  "cta": "Book an appointment with Dr. Pranav Pradeep: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Book an aligner consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "invisalign-bangalore-guide",
   "title": "Invisalign in Bengaluru: Who It Suits, How Long It Takes and What to Expect",
+  "seoTitle": "Invisalign in Bengaluru: Suitability and Timeline",
   "keyword": "Invisalign in Bangalore",
-  "meta": "A complete guide to Invisalign in Bengaluru: who it suits, treatment time, daily wear, cost and care at our Domlur and MG Road clinics.",
+  "meta": "A complete guide to Invisalign in Bengaluru: who it suits, treatment time, daily wear, what affects the cost and care at our Domlur and Magrath Road clinics.",
   "category": "Teeth Alignment",
   "minutes": 3,
   "intro": [
@@ -1183,7 +1094,7 @@ export const blogPosts = [
     "h": "Treatment steps at our clinic",
     "style": "check",
     "items": [
-     "Consultation with orthodontist Dr. Pranav Pradeep (MDS, Invisalign provider)",
+     "Consultation with an orthodontist (MDS, Invisalign provider)",
      "A 3D digital scan with our oral scanner, plus X-rays if needed",
      "A digital treatment plan showing how your teeth are expected to move",
      "Fitting your first aligners and attachments",
@@ -1195,7 +1106,7 @@ export const blogPosts = [
     "type": "text",
     "h": "Cost",
     "p": [
-     "Invisalign at our clinic costs ₹1,50,000 to ₹3,50,000, depending on how complex your case is and how many aligners you need. The consultation fee is ₹600."
+     "The fee depends on how complex your case is and how many aligners you need. You get a written quote after your scan."
     ]
    },
    {
@@ -1209,12 +1120,13 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book an Invisalign consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "dental-insurance-claims-bangalore",
-  "title": "Dental Insurance in Bengaluru: Cashless Consultations and Claims Guide",
+  "title": "Dental Insurance in Bengaluru: Cover and Claims Guide",
+  "seoTitle": "Dental Insurance in Bengaluru: Cover and Claims",
   "keyword": "dental insurance claim Bangalore",
   "meta": "How dental insurance and corporate health plans work in Bengaluru, what they usually cover, and how to claim for treatment.",
   "category": "Costs & Insurance",
@@ -1261,7 +1173,7 @@ export const blogPosts = [
     "items": [
      [
       "Cashless",
-      "You book through your insurer’s app or portal at a partner clinic. The approved amount is settled directly with the clinic, and you pay only what isn’t covered."
+      "Some insurers settle the approved amount directly with clinics in their network. Check with your insurer whether our clinic is in yours before you book, and do not assume that it is."
      ],
      [
       "Reimbursement",
@@ -1304,44 +1216,15 @@ export const blogPosts = [
      "Submit your claim within your insurer’s deadline, often 15 to 30 days.",
      "Ask your HR team about annual dental limits and waiting periods."
     ]
-   },
-   {
-    "type": "table",
-    "h": "Our fees for common treatments",
-    "head": [
-     "Treatment",
-     "Indicative fee"
-    ],
-    "rows": [
-     [
-      "Consultation",
-      "₹600"
-     ],
-     [
-      "Scaling",
-      "₹2,500 onwards"
-     ],
-     [
-      "Scaling and polishing",
-      "₹3,200"
-     ],
-     [
-      "Composite filling",
-      "₹2,500 onwards"
-     ],
-     [
-      "Root canal treatment",
-      "₹8,500 onwards"
-     ]
-    ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Questions about your cover? Call our Domlur clinic on +91 89714 02494 or our Magrath Road clinic on +91 90360 31742 before your visit."
  },
  {
   "slug": "root-canal-specialist-near-me-bangalore",
   "title": "Root Canal Specialist Near Me: How to Choose One in Bengaluru",
+  "seoTitle": "How to Choose a Root Canal Specialist in Bengaluru",
   "keyword": "root canal specialist near me",
   "meta": "Signs you may need a root canal, and how to choose a root canal specialist near Domlur, Indiranagar or MG Road in Bengaluru.",
   "category": "Root Canal",
@@ -1412,8 +1295,8 @@ export const blogPosts = [
       "h": "",
       "style": "check",
       "items": [
-       "Dr. Rajaram S, conservative dentist and endodontist",
-       "Dr. Saad Ahmed, BDS, with a fellowship in endodontics"
+       "A conservative dentist and endodontist",
+       "A dentist (BDS) with a fellowship in endodontics"
       ]
      },
      {
@@ -1452,16 +1335,17 @@ export const blogPosts = [
     "type": "text",
     "h": "Cost",
     "p": [
-     "Root canal treatment costs ₹8,500 onwards. Crowns cost ₹3,500 (metal), ₹7,500 (PFM) or ₹14,500 onwards (zirconia)."
+     "The fee depends on the tooth and how many canals it has. A crown, if needed, is charged separately. We confirm the fee after your X-ray."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": null
  },
  {
   "slug": "pediatric-dentist-domlur-bangalore",
   "title": "How to Find a Good Pediatric Dentist in Domlur and Central Bengaluru",
+  "seoTitle": "Finding a Good Pediatric Dentist in Domlur",
   "keyword": "pediatric dentist near me Bangalore",
   "meta": "When your child should first see a dentist, what makes a good pediatric dentist, and tips for parents in central Bengaluru.",
   "category": "Children's Dentistry",
@@ -1554,7 +1438,7 @@ export const blogPosts = [
       "type": "text",
       "h": "",
       "p": [
-       "Our team gives children gentle, preventive care in a calm, welcoming setting at both clinics. When it’s time for an alignment check, orthodontist Dr. Pranav Pradeep looks at how your child’s teeth and jaws are developing."
+       "Our team gives children gentle, preventive care in a calm, welcoming setting at both clinics. When it’s time for an alignment check, our orthodontist looks at how your child’s teeth and jaws are developing."
       ]
      },
      {
@@ -1582,12 +1466,13 @@ export const blogPosts = [
  {
   "slug": "tooth-extraction-cost-bangalore",
   "title": "Tooth Extraction Cost in Bengaluru: What Affects the Price",
+  "seoTitle": "Tooth Extraction Cost in Bengaluru: What Affects It",
   "keyword": "tooth extraction cost in Bangalore",
   "meta": "Tooth and wisdom tooth extraction costs in Bengaluru, what affects the price, aftercare, and options for replacing the tooth.",
   "category": "Costs & Insurance",
   "minutes": 3,
   "intro": [
-   "The cost of a tooth extraction depends on whether it is simple or surgical. The consultation costs ₹600, and we give you an exact quote after examining the tooth. Here is what decides the price, and what to expect."
+   "The cost of a tooth extraction depends on whether it is simple or surgical. We confirm the fee after examining the tooth. Here is what decides the price, and what to expect."
   ],
   "sections": [
    {
@@ -1652,16 +1537,17 @@ export const blogPosts = [
     "type": "text",
     "h": "Replacing the missing tooth",
     "p": [
-     "A gap can let neighbouring teeth tip into the space, and the jawbone slowly shrinks. Talk to us about replacing the tooth with a dental implant (₹25,000–₹65,000) or a bridge."
+     "A gap can let neighbouring teeth tip into the space, and the jawbone slowly shrinks. Talk to us about replacing the tooth with a dental implant or a bridge."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "braces-teeth-alignment-specialist-bangalore",
   "title": "Braces for Teeth Alignment: How to Choose the Best Specialist in Bengaluru",
+  "seoTitle": "Braces: How to Choose a Specialist in Bengaluru",
   "keyword": "braces specialist Bangalore",
   "meta": "How braces straighten teeth, the types available, what treatment involves, and how to choose a braces specialist in Bengaluru.",
   "category": "Teeth Alignment",
@@ -1764,7 +1650,7 @@ export const blogPosts = [
     "type": "text",
     "h": "Braces at our clinic",
     "p": [
-     "Orthodontist Dr. Pranav Pradeep (MDS) and Dr. Amit Asudani plan braces treatment for children, teenagers and adults at our Domlur and Magrath Road clinics."
+     "Our orthodontist (MDS) and a dentist focused on clear aligners and smile design plan braces treatment for children, teenagers and adults at our Domlur and Magrath Road clinics."
     ]
    }
   ],
@@ -1774,6 +1660,7 @@ export const blogPosts = [
  {
   "slug": "how-to-choose-orthodontist-bangalore",
   "title": "How to Choose an Orthodontist in Bengaluru: 8 Questions to Ask",
+  "seoTitle": "How to Choose an Orthodontist: 8 Questions to Ask",
   "keyword": "how to choose an orthodontist",
   "meta": "Eight questions to ask before choosing an orthodontist in Bengaluru, covering qualifications, technology, cost, timelines and aftercare.",
   "category": "Teeth Alignment",
@@ -1843,7 +1730,7 @@ export const blogPosts = [
     "h": "How we answer these questions",
     "style": "check",
     "items": [
-     "Orthodontists: Dr. Pranav Pradeep (MDS, Invisalign provider) and Dr. Amit Asudani (clear aligners and smile design)",
+     "Who treats you: an orthodontist (MDS, Invisalign provider) and a dentist focused on clear aligners and smile design",
      "Options: metal braces, ceramic braces and clear aligners",
      "Planning: 3D oral scanner, OPG and CBCT imaging",
      "Hygiene: Class B autoclave sterilisation and internationally recommended protocols",
@@ -1851,12 +1738,13 @@ export const blogPosts = [
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
-  "cta": "Bring your questions to a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742. The consultation fee is ₹600."
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
+  "cta": "Bring your questions to a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "braces-vs-invisalign",
   "title": "Braces vs Invisalign: Which Is Right for You?",
+  "seoTitle": "Braces vs Invisalign: Which Is Right for You?",
   "keyword": "braces vs Invisalign",
   "meta": "Braces or Invisalign? A side-by-side comparison of appearance, comfort, treatment time, cost and lifestyle to help you choose.",
   "category": "Teeth Alignment",
@@ -1924,7 +1812,7 @@ export const blogPosts = [
       "type": "text",
       "h": "",
       "p": [
-       "Invisalign at our clinic costs ₹1,50,000 to ₹3,50,000, depending on how complex your case is."
+       "Braces usually cost less than Invisalign. The fee for either depends on how complex your case is."
       ]
      }
     ]
@@ -1976,16 +1864,17 @@ export const blogPosts = [
     "type": "text",
     "h": "Get an expert opinion",
     "p": [
-     "Orthodontist Dr. Pranav Pradeep (MDS, Invisalign provider) and Dr. Amit Asudani offer both braces and clear aligners. After a 3D scan, they’ll explain which suits your teeth."
+     "Our orthodontist (MDS, Invisalign provider) and our clear aligner dentist offer both braces and clear aligners. After a 3D scan, they’ll explain which suits your teeth."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  },
  {
   "slug": "is-root-canal-painful",
   "title": "Is a Root Canal Painful? What a Dental Microscope Changes",
+  "seoTitle": "Is a Root Canal Painful? What to Expect",
   "keyword": "is root canal painful",
   "meta": "Does a root canal hurt? What you actually feel during and after treatment, and how a dental microscope makes it more comfortable.",
   "category": "Root Canal",
@@ -2058,12 +1947,12 @@ export const blogPosts = [
     "type": "text",
     "h": "Root canals at our clinic",
     "p": [
-     "Root canals are done by endodontist Dr. Rajaram S and by Dr. Saad Ahmed, who holds a fellowship in endodontics. They use a dental microscope and digital X-rays at both our clinics. Patients often tell us their treatment was painless and precise.",
-     "Root canal treatment costs ₹8,500 onwards, and crowns start at ₹3,500."
+     "Root canals are done by an endodontist and by a dentist with a fellowship in endodontics. They use a dental microscope and digital X-rays at both our clinics. Patients often tell us their treatment was painless and precise.",
+     "The fee depends on the tooth and how many canals it has. We confirm it after your X-ray."
     ]
    }
   ],
-  "note": "Fees are indicative. Your final cost depends on your clinical assessment and treatment needs.",
+  "note": "Your final cost depends on your clinical assessment and treatment needs.",
   "cta": "Book a consultation: Domlur +91 89714 02494 · Magrath Road +91 90360 31742."
  }
 ] as unknown as BlogPost[];

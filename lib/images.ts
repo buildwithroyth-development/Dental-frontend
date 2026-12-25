@@ -43,6 +43,7 @@ import clinicPatientEducation from "@/public/images/clinic/patient-education.jpg
 import clinicPatientEducationRoom from "@/public/images/clinic/patient-education-room.jpg";
 import techAiXray from "@/public/images/tech/ai-xray.jpg";
 import techCbctOpg from "@/public/images/tech/cbct-opg.jpg";
+import techAutoclave from "@/public/images/tech/class-b-autoclave.jpg";
 import techLaser from "@/public/images/tech/laser.jpg";
 import techDentalMicroscope from "@/public/images/tech/dental-microscope.jpg";
 import techScanoAir from "@/public/images/tech/scano-air.jpg";
@@ -105,6 +106,7 @@ export const images: Record<string, StaticImageData> = {
   "clinic/patient-education-room": clinicPatientEducationRoom,
   "tech/ai-xray": techAiXray,
   "tech/cbct-opg": techCbctOpg,
+  "tech/class-b-autoclave": techAutoclave,
   "tech/laser": techLaser,
   "tech/dental-microscope": techDentalMicroscope,
   "tech/oral-scanner": techOralScanner,

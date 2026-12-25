@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   other: { "geo.region": "IN-KA", "geo.placename": "Bengaluru" },
-  title: "Dr. Bobby Thomas Dental & Implant Centre | Dentist in Bengaluru",
+  title: "Dentist in Bengaluru | Dr. Bobby Thomas Dental & Implant",
   description:
     "Thoughtful, personalised dental care in Bengaluru. 30+ years of advanced dentistry: implants, root canal treatment, smile design and comprehensive dental care at EGL Domlur and Magrath Road.",
 };
@@ -69,8 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* entrance animations only hide content when scripts run */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* entrance animations only hide content when scripts run.
+            The opening title plays once: on a first visit, and only when that visit starts on the homepage. */}
+        <script dangerouslySetInnerHTML={{ __html: "var h=document.documentElement.classList;h.add('js');try{if(localStorage.getItem('visited')||location.pathname!=='/')h.add('seen');localStorage.setItem('visited','1')}catch(e){}" }} />
       </head>
       <body>
         <PremiumDefs />
