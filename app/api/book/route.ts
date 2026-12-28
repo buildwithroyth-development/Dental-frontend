@@ -31,6 +31,7 @@ export async function POST(request: Request) {
     clinic: text("clinic", 30),
     name: text("name", 60),
     phone: text("phone", 20),
+    email: text("email", 100),
     treatment: text("treatment", 80),
     message: text("message", 500),
   };

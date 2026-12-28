@@ -104,7 +104,7 @@ export async function slotsFor(date: string, clinic: string): Promise<SlotsResul
   return { slots, source: busy ? "calendar" : "hours" };
 }
 
-export type Booking = { date: string; time: string; clinic: string; name: string; phone: string; treatment: string; message: string };
+export type Booking = { date: string; time: string; clinic: string; name: string; phone: string; email: string; treatment: string; message: string };
 export type BookingResult = { ok: true; id: string } | { ok: false; reason: "taken" | "unavailable" };
 
 /** Holds the slot with a tentative "Pending" event, for staff to confirm by phone or delete.
@@ -127,6 +127,7 @@ export async function addPending(booking: Booking): Promise<BookingResult> {
       summary: `Pending: ${booking.name}, ${booking.phone}`,
       description: [
         "Requested on the website. Call to confirm, or delete to free the slot.",
+        booking.email && `Email: ${booking.email}`,
         booking.treatment && `Treatment: ${booking.treatment}`,
         booking.clinic && `Clinic: ${booking.clinic}`,
         booking.message && `Message: ${booking.message}`,

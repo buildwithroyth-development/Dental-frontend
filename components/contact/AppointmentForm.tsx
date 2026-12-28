@@ -22,6 +22,26 @@ type SlotState = { status: "idle" | "loading" | "ready" | "error"; slots: Slot[]
 
 type Defaults = { treatment?: string; clinic?: string; message?: string };
 
+/* A Google Calendar page with the requested time filled in, for the patient to save. The
+   title says it is not confirmed yet. Times are written as clinic (India) time. */
+function calendarLink(data: FormData, to: Contact) {
+  const date = String(data.get("date") ?? "");
+  const time = String(data.get("time") ?? "");
+  if (!date || !time) return "";
+  const start = new Date(`${date}T${time}:00Z`);
+  const stamp = (d: Date) => d.toISOString().slice(0, 19).replace(/[-:]/g, "");
+  const clinic = clinics.find((c) => c.id === data.get("clinic"));
+  const query = new URLSearchParams({
+    action: "TEMPLATE",
+    text: "Awaiting confirmation: dental appointment",
+    dates: `${stamp(start)}/${stamp(new Date(start.getTime() + 30 * 60_000))}`,
+    ctz: "Asia/Kolkata",
+    details: `Requested at Dr. Bobby Thomas Dental & Implant Centre. Not confirmed until the clinic calls you. Clinic phone: ${to.phone}`,
+    ...(clinic && { location: clinic.address }),
+  });
+  return `https://calendar.google.com/calendar/render?${query}`;
+}
+
 /** The appointment form, pre-filled from the link that led here (?treatment, ?clinic or ?role). */
 export function AppointmentFormFromLink() {
   const query = useSearchParams();
@@ -83,7 +103,7 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
   const [held, setHeld] = useState<"" | "yes" | "taken">("");
   const to = sent?.to ?? site;
   /* what the popup says. It stays after the form resets, until the patient closes it. */
-  const [notice, setNotice] = useState<{ link: string; to: Contact; when: string } | null>(null);
+  const [notice, setNotice] = useState<{ link: string; to: Contact; when: string; calendar: string } | null>(null);
   const popup = useRef<HTMLDialogElement>(null);
   const success = useRef<HTMLDivElement>(null);
   const date = useRef<HTMLInputElement>(null);
@@ -230,6 +250,7 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
         clinic: value("clinic"),
         name: value("name"),
         phone: fullNumber(value("phone"), byId(value("country"))),
+        email: value("email"),
         treatment: treatmentChoices.find(([v]) => v === value("treatment"))?.[1] ?? "",
         message: value("message"),
       }),
@@ -255,7 +276,7 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
     const to: Contact = clinics.find((c) => c.id === data.get("clinic")) ?? site;
     const link = whatsappLink(data, testNumber ? `https://wa.me/${testNumber}` : to.whatsapp);
     setSent({ link, to });
-    setNotice({ link, to, when: whenLabel(String(data.get("date") ?? ""), String(data.get("time") ?? "")) });
+    setNotice({ link, to, when: whenLabel(String(data.get("date") ?? ""), String(data.get("time") ?? "")), calendar: calendarLink(data, to) });
     hold(data);
     clear(form);
     /* A phone hands the link to the WhatsApp app when it opens in this tab; in a new tab it often
@@ -366,6 +387,9 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
               <a className="link" href={notice.link} target="_blank" rel="noopener noreferrer">open it here</a> or call{" "}
               <a className="link" href={notice.to.phoneHref}>{notice.to.phone}</a>.
             </p>
+            {notice.calendar && held !== "taken" && (
+              <a className="btn btn-ghost" href={notice.calendar} target="_blank" rel="noopener noreferrer">Add to my calendar</a>
+            )}
             <button type="button" className="btn" onClick={() => popup.current?.close()}>Okay</button>
           </div>
         )}
