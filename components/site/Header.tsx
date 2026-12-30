@@ -91,8 +91,17 @@ export function Header() {
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
-    if (menuOpen) closeButtonRef.current?.focus();
-    return () => document.body.classList.remove("menu-open");
+    if (!menuOpen) return;
+    /* everything behind the open menu is taken out of reach of the keyboard and screen readers */
+    const behind = Array.from(document.body.children).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && !el.inert && !el.matches(".drawer, .drawer-scrim"),
+    );
+    behind.forEach((el) => (el.inert = true));
+    closeButtonRef.current?.focus();
+    return () => {
+      document.body.classList.remove("menu-open");
+      behind.forEach((el) => (el.inert = false));
+    };
   }, [menuOpen]);
 
   useEffect(() => {
@@ -127,7 +136,8 @@ export function Header() {
 
   function closeMenu() {
     setMenuOpen(false);
-    menuButtonRef.current?.focus({ preventScroll: true });
+    /* once the page behind is usable again */
+    requestAnimationFrame(() => menuButtonRef.current?.focus({ preventScroll: true }));
   }
 
   /* sliding hover highlight: the first hover appears in place, later hovers slide between links */

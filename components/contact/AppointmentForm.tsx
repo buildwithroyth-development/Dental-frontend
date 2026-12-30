@@ -140,7 +140,7 @@ export function AppointmentForm({ defaults = {} }: { defaults?: Defaults }) {
     /* a refresh of the same day swaps the list quietly, so a time already picked stays picked */
     if (listed.current !== `${day}|${clinicId}`) setTimes({ status: "loading", slots: [] });
     listed.current = `${day}|${clinicId}`;
-    fetch(`/api/slots?date=${day}&clinic=${encodeURIComponent(clinicId || "egl")}`, { signal: ctl.signal })
+    fetch(`/api/slots?date=${day}&clinic=${encodeURIComponent(clinicId || "magrath")}`, { signal: ctl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d: { slots: Slot[]; closed?: boolean }) => setTimes({ status: "ready", slots: d.slots, closed: d.closed }))
       .catch((e) => { if (e?.name !== "AbortError") setTimes({ status: "error", slots: [] }); });

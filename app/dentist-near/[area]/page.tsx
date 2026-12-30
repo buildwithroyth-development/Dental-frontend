@@ -9,7 +9,7 @@ import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { areas } from "@/lib/areas";
 import { clinicSchema, faqSchema } from "@/lib/seo";
-import { clinics, faqs, site, treatments } from "@/lib/site";
+import { clinics, faqs, treatments } from "@/lib/site";
 
 /* every area is prerendered from the list below, so navigation need not be validated as instant */
 export const instant = false;

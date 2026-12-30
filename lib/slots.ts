@@ -110,12 +110,14 @@ export type BookingResult = { ok: true; id: string } | { ok: false; reason: "tak
 /** Holds the slot with a tentative "Pending" event, for staff to confirm by phone or delete.
     Needs the calendar shared with the service account as "Make changes to events". */
 export async function addPending(booking: Booking): Promise<BookingResult> {
-  const id = calendarId(booking.clinic);
+  /* no preference goes to the main line's clinic, which also receives the WhatsApp message */
+  const clinic = booking.clinic || "magrath";
+  const id = calendarId(clinic);
   const bearer = await accessToken();
   if (!bearer || !id) return { ok: false, reason: "unavailable" };
 
   /* the list the patient chose from may be old by now */
-  const { slots, source } = await slotsFor(booking.date, booking.clinic);
+  const { slots, source } = await slotsFor(booking.date, clinic);
   if (source !== "calendar") return { ok: false, reason: "unavailable" };
   if (!slots.some((slot) => slot.time === booking.time && slot.free)) return { ok: false, reason: "taken" };
 
@@ -129,7 +131,7 @@ export async function addPending(booking: Booking): Promise<BookingResult> {
         "Requested on the website. Call to confirm, or delete to free the slot.",
         booking.email && `Email: ${booking.email}`,
         booking.treatment && `Treatment: ${booking.treatment}`,
-        booking.clinic && `Clinic: ${booking.clinic}`,
+        `Clinic: ${booking.clinic || "no preference"}`,
         booking.message && `Message: ${booking.message}`,
       ].filter(Boolean).join("\n"),
       start: { dateTime: start.toISOString(), timeZone: "Asia/Kolkata" },

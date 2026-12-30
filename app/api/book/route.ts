@@ -21,7 +21,7 @@ const fail = (status: number, error: string) => Response.json({ error }, { statu
 export async function POST(request: Request) {
   /* only this site's own form */
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== request.headers.get("host")) return fail(403, "Not allowed.");
+  if (origin && (!URL.canParse(origin) || new URL(origin).host !== request.headers.get("host"))) return fail(403, "Not allowed.");
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   const text = (key: string, max: number) => String(body?.[key] ?? "").replace(/[<>]/g, "").trim().slice(0, max);
@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await addPending({ ...booking, clinic: booking.clinic || "egl" });
+    const result = await addPending(booking);
     if (result.ok) return Response.json({ held: true });
     return result.reason === "taken" ? fail(409, "That time has just been taken.") : fail(503, "Could not hold the time.");
   } catch (error) {
