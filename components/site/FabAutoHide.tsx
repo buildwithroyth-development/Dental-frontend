@@ -3,9 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-/* On phones the contact buttons slide off the edge while the page is read downwards and return on
-   the way back up, at the top and at the bottom, so they never sit on top of text or form fields.
-   On the Contact page the Book button, which only links to that page, is hidden. */
+/* The contact buttons stay on screen while the page scrolls. On the web the labelled buttons
+   shrink to icons over the treatment explorer's booking panel. On the Contact page the Book button, which only links to that page, is hidden. */
 export function FabAutoHide() {
   const pathname = usePathname();
 
@@ -14,26 +13,31 @@ export function FabAutoHide() {
     if (!fab) return;
     fab.toggleAttribute("data-on-contact", pathname.startsWith("/contact"));
     const phone = matchMedia("(max-width: 1059px)");
-    let last = scrollY, request = 0;
+    let request = 0;
+
+    /* the labelled buttons are wide: over the treatment explorer's booking panel they shrink to icons */
+    const compact = () => {
+      const covered = !phone.matches && Array.from(document.querySelectorAll(".explorer .pass")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.height > 0 && r.right > innerWidth - 300 && r.bottom > innerHeight - 220 && r.top < innerHeight;
+      });
+      fab.toggleAttribute("data-compact", covered);
+    };
 
     const update = () => {
       request = 0;
-      const y = scrollY, delta = y - last;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      /* a sheet from one of the buttons is open, or the page is near its ends: stay visible */
-      const keep = !phone.matches || y < 120 || y > max - 160 || document.querySelector(".fab-sheet:popover-open");
-      if (keep) fab.removeAttribute("data-away");
-      else if (delta > 6) fab.setAttribute("data-away", "");
-      else if (delta < -6) fab.removeAttribute("data-away");
-      if (Math.abs(delta) > 6) last = y;
+      compact();
     };
     const onScroll = () => { if (!request) request = requestAnimationFrame(update); };
 
     addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    onScroll();
     return () => {
       removeEventListener("scroll", onScroll);
+      removeEventListener("resize", onScroll);
+      fab.removeAttribute("data-compact");
       cancelAnimationFrame(request);
-      fab.removeAttribute("data-away");
     };
   }, [pathname]);
 

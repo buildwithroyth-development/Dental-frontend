@@ -7,6 +7,8 @@
 .fab button { cursor: pointer; padding: 0; font: inherit; }
 .fab-call svg { color: var(--sand); }
 .fab-book { background: var(--sand) !important; color: var(--espresso) !important; border-color: var(--sand) !important; }
+/* dark text on the gold button: outranks the cream set on every button above */
+.fab a.fab-book { color: var(--espresso) !important; }
 .fab-wa { background: #25d366 !important; border-color: #25d366 !important; }
 /* label chip: visually hidden on phones, slides out on hover / focus on larger screens */
 .fab span { position: absolute; right: calc(100% + .6rem); top: 50%; translate: 8px -50%; padding: .45rem .8rem; border-radius: 999px; background: var(--espresso); border: 1px solid rgba(201,164,92,.6); color: #FFFBF2; font: 700 .8rem var(--font-text); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 200ms, translate 250ms var(--ease-out); }
@@ -19,7 +21,12 @@
   .fab { right: 1.5rem; bottom: 1.5rem; }
   .fab a, .fab button { width: auto; height: 3.25rem; padding: 0 1.4rem 0 1.1rem; border-radius: 999px; display: inline-flex; align-items: center; gap: .65rem; }
   .fab span { position: static; translate: none; padding: 0; background: none; border: 0; opacity: 1; font-size: .9rem; letter-spacing: .02em; }
+  .fab:not([data-compact]) .fab-book span { color: inherit; }
   .fab-book span { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+  /* icons only, with the name on hover, while the buttons would cover a booking panel */
+  .fab[data-compact] :is(a, button) { width: 3.25rem; padding: 0; justify-content: center; }
+  .fab[data-compact] span { position: absolute; right: calc(100% + .6rem); top: 50%; translate: 8px -50%; padding: .45rem .8rem; background: var(--espresso); border: 1px solid rgba(201,164,92,.6); color: #FFFBF2; opacity: 0; }
+  .fab[data-compact] :is(a, button):is(:hover, :focus-visible) span { opacity: 1; translate: 0 -50%; }
 }
 /* the clinic-picker bar is replaced by these buttons */
 .float-cta, .qb-sheet { display: none !important; }
@@ -32,11 +39,5 @@
 .fab-sheet small { color: var(--muted); font-size: .85rem; }
 @media (min-width: 1060px) { .fab-sheet { right: 1.5rem; bottom: calc(1.5rem + 3 * 3.25rem + 1.2rem); } }
 
-/* phones: slide off the edge while reading downwards (transform only, so it stays on the compositor) */
-@media (max-width: 1059px) {
-  .fab { transition: transform 220ms var(--ease-out); }
-  .fab[data-away] { transform: translateX(calc(100% + 1.5rem)); pointer-events: none; }
-}
-@media (prefers-reduced-motion: reduce) { .fab { transition: none; } }
 /* the Contact page is already the destination of the Book button */
 .fab[data-on-contact] .fab-book { display: none; }
