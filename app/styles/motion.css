@@ -101,7 +101,7 @@
 .btn-ghost::after { background: linear-gradient(105deg, transparent 30%, rgba(201,164,92,.4) 50%, transparent 70%); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .btn:hover::after { transform: translateX(120%); transition: transform 750ms var(--ease-out); }
-  .btn:not(.btn-ghost):hover { box-shadow: 0 10px 22px -12px rgba(14,26,51,.55); }
+  .btn:not(.btn-ghost):hover { box-shadow: none; }
 }
 .btn.mag { translate: var(--tx, 0) var(--ty, 0); }
 

@@ -10,7 +10,6 @@ export function Treatments() {
       <div className="wrap">
         <div className="section-head split">
           <div>
-            <span className="eyebrow" data-reveal="">WHAT WE OFFER</span>
             <h2 id="t-h" className="split h2" data-reveal=""><SplitWords>Treatments for <span className="em">Every Smile.</span></SplitWords></h2>
           </div>
           <div>

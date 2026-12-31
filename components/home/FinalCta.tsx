@@ -7,7 +7,6 @@ export function FinalCta() {
     <section className="section final" id="final" aria-labelledby="final-h">
       <Shapes name="final" />
       <div className="wrap">
-        <span className="eyebrow" data-reveal="">YOUR NEXT STEP STARTS HERE</span>
         <h2 id="final-h" className="split h2" data-reveal=""><SplitWords>Let&apos;s Talk About <span className="em">Your Smile.</span></SplitWords></h2>
         <p className="lead" data-reveal="">Take the first step towards better oral health with a personalised dental consultation at Dr. Bobby Thomas Dental &amp; Implant Centre, Bengaluru.</p>
         <div className="actions" data-reveal="">

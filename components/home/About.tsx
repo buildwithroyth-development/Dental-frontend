@@ -16,7 +16,6 @@ export function About() {
       <div className="wrap">
         <div className="ab3-top">
           <div className="ab3-text">
-            <span className="eyebrow" data-reveal="">A LITTLE ABOUT US</span>
             <h2 id="about-h" className="split h2" data-reveal=""><SplitWords>Good Dentistry. <span className="em">A Better Feeling.</span></SplitWords></h2>
             <p className="ab3-welcome" data-reveal="">Welcome to Dr. Bobby Thomas Dental &amp; Implant Centre, where we believe that great dental care begins with listening, understanding and providing the right guidance.</p>
             <p data-reveal="">With a focus on comprehensive dental care, we help patients maintain healthy teeth, address dental concerns and achieve smiles they feel confident about.</p>

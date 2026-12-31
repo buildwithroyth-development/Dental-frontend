@@ -29,7 +29,6 @@ body:has(.about) { background: var(--bg); }
 @keyframes ab-drift { to { transform: translate(-6vw, 4vh) scale(1.12); } }
 .ab-title { font-size: clamp(2.9rem, 1rem + 6.2vw, 7.4rem); line-height: .95; letter-spacing: -.055em; margin: 1.2rem 0 0; }
 @media (min-width: 900px) { .ab-title .ln { white-space: nowrap; } .ab-title .ln + .ln { display: block; width: max-content; } }
-.ab-title .em { font-size: 1.04em; }
 .ab-hero-foot { display: grid; gap: 2rem; margin-top: clamp(2.2rem, 5vh, 3.5rem); padding-top: clamp(1.6rem, 3vh, 2.2rem); border-top: 1px solid var(--line-strong); align-items: end; }
 @media (min-width: 900px) { .ab-hero-foot { grid-template-columns: minmax(0, 1fr) auto; gap: 4rem; } }
 .ab-hero-text { display: grid; gap: .9rem; max-width: 62ch; }
@@ -52,13 +51,11 @@ body:has(.about) { background: var(--bg); }
 /* ---------- 2 · Philosophy ---------- */
 .ab-philo { padding: clamp(6rem, 16vh, 10rem) 0; }
 .ab-statement { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 1rem + 4.2vw, 5rem); line-height: 1.06; letter-spacing: -.045em; max-width: 20ch; text-wrap: balance; }
-.ab-statement .em { font-size: 1.05em; }
 .ab-philo-note { margin-top: clamp(2rem, 5vh, 3rem); max-width: 44ch; }
 
 /* ---------- 3 · Founder ---------- */
 .ab-founder { padding: clamp(6rem, 16vh, 10rem) 0; }
 .ab-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(3.2rem, 1rem + 9vw, 10rem); line-height: .92; letter-spacing: -.06em; }
-.ab-name .em { font-size: 1.04em; }
 .ab-founder-grid { display: grid; gap: 1.5rem 4rem; margin-top: clamp(2.5rem, 6vh, 4rem); }
 @media (min-width: 900px) { .ab-founder-grid { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); } }
 .ab-role { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: .4rem; }
@@ -98,7 +95,7 @@ body:has(.about) { background: var(--bg); }
 .g-item { flex: none; height: min(58vh, 520px); scroll-snap-align: start; }
 .g-tall { aspect-ratio: 3 / 4; }
 .g-wide { aspect-ratio: 4 / 3; }
-.g-item .ph, .g-item .tour { width: 100%; height: 100%; border-radius: 22px; border: 0; position: relative; overflow: hidden; }
+.g-item .ph, .g-item .tour { width: 100%; height: 100%; border-radius: 8px; border: 0; position: relative; overflow: hidden; }
 .g-item .ph > img { transition: scale 600ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .g-item:hover .ph > img { scale: 1.03; } }
 .ab-progress { display: none; margin: clamp(1.5rem, 3vh, 2rem) var(--pad) 0; height: 2px; background: var(--line-strong); border-radius: 2px; overflow: hidden; }
@@ -114,14 +111,14 @@ body:has(.about) { background: var(--bg); }
 .ab-gallery.is-pinned .g-item.on .ph > img { scale: 1; }
 .ab-branches { display: grid; gap: .9rem; margin-top: clamp(2.5rem, 6vh, 4rem); }
 @media (min-width: 760px) { .ab-branches { grid-template-columns: 1fr 1fr; } }
-.ab-branch { position: relative; display: grid; gap: .35rem; padding: 1.5rem 3.5rem 1.5rem 1.5rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line);
+.ab-branch { position: relative; display: grid; gap: .35rem; padding: 1.5rem 3.5rem 1.5rem 1.5rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
   text-decoration: none; transition: translate 220ms var(--ease-out), border-color 150ms ease, box-shadow 220ms ease; }
 .ab-branch h3 { font-size: var(--step-1); letter-spacing: -.02em; }
 .ab-branch p { color: var(--muted); font-size: .9rem; }
 .ab-branch .go { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; font-size: 1.2rem; color: var(--muted); transition: transform 200ms var(--ease-out), color 150ms ease; }
 .ab-branch:active { scale: .99; }
 @media (hover: hover) and (pointer: fine) {
-  .ab-branch:hover { translate: 0 -2px; border-color: var(--line-strong); box-shadow: 0 16px 30px -22px rgba(14,26,51,.4); }
+  .ab-branch:hover { translate: 0 -2px; border-color: var(--line-strong); box-shadow: none; }
   .ab-branch:hover .go { transform: translateX(4px); color: var(--text); }
 }
 
@@ -152,7 +149,7 @@ body:has(.about) { background: var(--bg); }
 @media (min-width: 900px) { .ab-founder-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; } }
 .ab-founder { padding: clamp(3.5rem, 9vh, 6rem) 0; }
 .ab-award { margin: 0; display: grid; gap: .8rem; max-width: 420px; }
-.ab-award .ph { aspect-ratio: 739 / 1300; border-radius: 14px; box-shadow: var(--shadow); }
+.ab-award .ph { aspect-ratio: 739 / 1300; border-radius: 8px; box-shadow: var(--shadow); }
 .ab-award .ab-role { padding-top: 0; }
 
 /* My Mission */
@@ -162,12 +159,12 @@ body:has(.about) { background: var(--bg); }
 .mission-promise > p { max-width: 60ch; }
 @media (min-width: 900px) { .ab-story .ab-approach-grid > div:first-child { position: sticky; top: 7rem; } }
 .mission-beliefs { list-style: none; display: grid; gap: .8rem; margin: 0 0 2.5rem; padding: 0; counter-reset: bl; }
-.mission-beliefs li { counter-increment: bl; display: grid; align-content: start; gap: .3rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.mission-beliefs li { counter-increment: bl; display: grid; align-content: start; gap: .3rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .mission-beliefs li::before { content: counter(bl, decimal-leading-zero); font: 600 .7rem/1 var(--font-text); letter-spacing: .12em; color: var(--sand); margin-bottom: .35rem; }
 .mission-beliefs b { font-size: 1.02rem; }
 .mission-beliefs span { color: var(--muted); font-size: .94rem; line-height: 1.55; }
 @media (min-width: 700px) { .mission-beliefs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.mission-promise { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line-strong); border-left: 3px solid var(--sand); border-radius: 18px; background: var(--surface); }
+.mission-promise { padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line-strong); border-left: 3px solid var(--sand); border-radius: 8px; background: var(--surface); }
 .mission-promise .mission-sub { margin-top: 0; }
 .mission-promise .lead { font-family: var(--font-display); font-size: clamp(1.3rem, 1.1rem + .8vw, 1.7rem); line-height: 1.3; letter-spacing: -.01em; margin-bottom: .8rem; }
 .mission-sign { display: grid; gap: .1rem; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--line); }

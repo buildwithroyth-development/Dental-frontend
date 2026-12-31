@@ -6,13 +6,27 @@ import { ClinicMap } from "@/components/shared/ClinicMap";
 import { Crumbs } from "@/components/shared/Crumbs";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { Photo } from "@/components/shared/Photo";
-import { SmileArc } from "@/components/shared/SmileArc";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { clinicDetails, technologies } from "@/lib/content";
 import { areas } from "@/lib/areas";
 import { clinics, site } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { clinicSchema } from "@/lib/seo";
+
+/* photos taken inside a clinic: file name and what it shows */
+const inside: Record<string, [string, string][]> = {
+  magrath: [
+    ["mg-reception", "Reception desk at the Magrath Road clinic"],
+    ["mg-seating", "Waiting area with two yellow chairs and flowers at the Magrath Road clinic"],
+    ["mg-lounge", "Table and chairs by the window at the Magrath Road clinic"],
+    ["mg-terrace", "Covered terrace of the Magrath Road clinic, facing Garuda Mall"],
+  ],
+  egl: [
+    ["egl-reception", "Reception desk and waiting sofa at the EGL clinic"],
+    ["egl-chair", "Dental chair and instrument tray at the EGL clinic"],
+    ["egl-room", "Treatment room with dental chair and cabinets at the EGL clinic"],
+  ],
+};
 
 /* every id is prerendered from the list below, so navigation need not be validated as instant */
 export const instant = false;
@@ -46,9 +60,7 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
           <Crumbs trail={[["Clinics", "/clinics"]]} current={clinic.name} />
           <div className="hero-2">
             <div>
-              <span className="eyebrow" data-reveal="">{d.eyebrow}</span>
               <h1 className="split"><SplitWords>{d.heading}</SplitWords></h1>
-              <SmileArc />
               {d.intro.map((text) => <p className="lead" data-reveal="" key={text}>{text}</p>)}
               <ul className="chips hero-meta" style={{ listStyle: "none", padding: 0 }} data-reveal="">
                 {d.highlights.map((h) => <li className="chip" key={h}>{h}</li>)}
@@ -66,7 +78,6 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
       <div className="wrap">
         <section className="row">
           <div className="side">
-            <span className="eyebrow">A little about our clinic</span>
             <h2 className="split" data-reveal=""><SplitWords>{d.aboutH}</SplitWords></h2>
           </div>
           <div className="content">
@@ -82,10 +93,18 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
           </div>
         </section>
 
+        {inside[id] && (
+          <section className="row" style={{ display: "block" }}>
+            <h2 className="split" data-reveal=""><SplitWords>Inside the clinic</SplitWords></h2>
+            <div className="clinic-inside">
+              {inside[id].map(([name, alt]) => <Photo name={name} alt={alt} sizes="(max-width: 799px) 50vw, 25vw" key={name} />)}
+            </div>
+          </section>
+        )}
+
         <section className="row" style={{ display: "block" }}>
           <div className="section-head split">
             <div>
-              <span className="eyebrow">Modern dental technology</span>
               <h2 className="split h2" style={{ fontSize: "var(--step-3)" }} data-reveal=""><SplitWords>{d.techH}</SplitWords></h2>
             </div>
             <div>
@@ -102,7 +121,6 @@ export default async function ClinicPage({ params }: PageProps<"/clinics/[id]">)
           <div className="visit-map"><ClinicMap clinic={clinic} /></div>
           <div className="visit-card" data-reveal="scale">
             <div>
-              <span className="eyebrow" style={{ color: "inherit" }}>We look forward to welcoming you</span>
               <h2>{d.visitH}</h2>
               {d.visit.map((text) => <p style={{ marginTop: "1rem" }} key={text}>{text}</p>)}
             </div>

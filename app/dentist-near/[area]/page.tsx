@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/dentist-near/[are
   if (!area) return {};
   const clinic = clinics.find((c) => c.id === area.clinic)!;
   return {
-    title: `Dentist near ${area.name} | Dr. Bobby Thomas Dental`,
-    description: `Dentist near ${area.name}: implants, root canals, braces and aligners at our ${clinic.id === "egl" ? "EGL, Domlur" : "Magrath Road"} clinic. Open Monday to Saturday.`,
+    title: `Dentist near ${area.name}, Bangalore | Dr. Bobby Thomas Dental`,
+    description: `Looking for the best dentist near ${area.name}? Implants, Invisalign, root canals and laser dentistry at our ${clinic.id === "egl" ? "EGL, Domlur" : "Magrath Road"} clinic. Open Monday to Saturday.`,
   };
 }
 
@@ -47,8 +47,7 @@ export default async function AreaPage({ params }: PageProps<"/dentist-near/[are
       <section className="page-hero">
         <div className="wrap">
           <Crumbs trail={[["Clinics", "/clinics"]]} current={`Dentist near ${area.name}`} />
-          <span className="eyebrow" data-reveal="">Dentist near {area.name}</span>
-          <h1 className="split"><SplitWords>{`A dentist near ${area.name}, Bengaluru.`}</SplitWords></h1>
+          <h1 className="split"><SplitWords>{`Dentist near ${area.name}, Bangalore`}</SplitWords></h1>
           <p className="lead" data-reveal="">{area.line} Led by Dr. Bobby Thomas (BDS, FICOI), who has more than 30 years of experience, the clinic offers complete dental care under one roof.</p>
           <div className="actions" data-reveal="">
             <Link className="btn" href={`/contact?clinic=${clinic.id}`}>Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
@@ -61,7 +60,6 @@ export default async function AreaPage({ params }: PageProps<"/dentist-near/[are
       <div className="wrap">
         <section className="row">
           <div className="side">
-            <span className="eyebrow">Your nearest clinic</span>
             <h2 className="split" data-reveal=""><SplitWords>{clinic.name}</SplitWords></h2>
           </div>
           <div className="content">
@@ -76,7 +74,15 @@ export default async function AreaPage({ params }: PageProps<"/dentist-near/[are
 
         <section className="row">
           <div className="side">
-            <span className="eyebrow">What we treat</span>
+            <h2 className="split" data-reveal=""><SplitWords>{`Looking for the best dentist near ${area.name}?`}</SplitWords></h2>
+          </div>
+          <div className="content">
+            <p data-reveal="">Patients from {area.name} come to us for <Link className="link" href="/treatments/dental-implants">dental implants</Link>, <Link className="link" href="/treatments/invisalign">Invisalign clear aligners</Link>, <Link className="link" href="/treatments/root-canal">root canal treatment</Link> and <Link className="link" href="/treatments/laser-microscopic-dentistry">laser dentistry</Link>.</p>
+          </div>
+        </section>
+
+        <section className="row">
+          <div className="side">
             <h2 className="split" data-reveal=""><SplitWords>Treatments at our clinics</SplitWords></h2>
           </div>
           <div className="content">
@@ -90,7 +96,6 @@ export default async function AreaPage({ params }: PageProps<"/dentist-near/[are
 
         <section className="row">
           <div className="side">
-            <span className="eyebrow">Good to know</span>
             <h2 className="split" data-reveal=""><SplitWords>Quick answers</SplitWords></h2>
           </div>
           <div className="content"><Faq items={questions} /></div>

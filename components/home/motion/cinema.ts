@@ -1,5 +1,5 @@
 /* The landing page as a film: giant titles travelling behind each scene, scenes that open like a frame,
-   the pinned wedding scene, the gold line of care, and a reel at the side that shows where you are.
+   the wedding scene, the gold line of care, and a reel at the side that shows where you are.
    Everything is added from here, so without script or with reduced motion the page is simply complete. */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -23,7 +23,7 @@ export function cinema(cleanup: Cleanup) {
   if (!page) return;
   gsap.registerPlugin(ScrollTrigger);
   const media = gsap.matchMedia();
-  /* refreshPriority falls down the page, so everything under the pinned scene is measured after it */
+  /* refreshPriority falls down the page, so the page is measured from the top down */
   const order = (i: number) => 40 - i * 2;
 
   media.add("all", () => {
@@ -98,43 +98,33 @@ export function cinema(cleanup: Cleanup) {
     };
   });
 
-  /* the wedding scene */
-  const wedding = (pinned: boolean) => () => {
+  /* the wedding scene: it plays with the scroll as the section comes up, without holding the screen */
+  const wedding = (wide: boolean) => () => {
     const scene = page.querySelector<HTMLElement>("#wedding");
     if (!scene) return;
     const q = (s: string) => all(s, scene);
     const items = q(".wd-side li");
-    const word = q(".wd-word");
-    gsap.fromTo(word, { xPercent: 0 }, { xPercent: -45, ease: "none", scrollTrigger: { trigger: scene, start: "top bottom", end: "bottom top", scrub: 0.5, refreshPriority: order(2) - 1 } });
-    if (!pinned) {
-      gsap.fromTo(q(".wd-photo"), { clipPath: "inset(0% 48% 0% 48%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power4.inOut", scrollTrigger: { trigger: scene.querySelector(".wd-frame"), start: "top 75%", once: true, refreshPriority: order(2) } });
-      gsap.fromTo(q(".wd-corners"), { scale: 1.25, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.4, delay: 0.6, ease: "expo.out", scrollTrigger: { trigger: scene.querySelector(".wd-frame"), start: "top 75%", once: true, refreshPriority: order(2) } });
+    if (!wide) {
+      const frame = scene.querySelector(".wd-frame");
+      const once = { trigger: frame, start: "top 80%", once: true, refreshPriority: order(2) };
+      gsap.fromTo(q(".wd-photo"), { clipPath: "inset(0% 48% 0% 48%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "power3.inOut", scrollTrigger: once });
+      gsap.fromTo(q(".wd-corners"), { scale: 1.25, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, delay: 0.3, ease: "expo.out", scrollTrigger: once });
+      gsap.fromTo(items, { x: 24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.4, stagger: 0.07, ease: "power3.out", scrollTrigger: { trigger: scene.querySelector(".wd-side ol"), start: "top 85%", once: true, refreshPriority: order(2) } });
       return;
     }
-    scene.classList.add("is-pinned");
-    const stage = scene.querySelector(".wd-stage");
-    /* on the way in, so the screen is never empty: doors open on the portrait, the focus corners close in, the words arrive */
-    gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: stage, start: "top 85%", end: "top top", scrub: 0.5, refreshPriority: order(2) } })
+    const film = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: scene, start: "top 80%", end: "top 5%", scrub: 0.5, refreshPriority: order(2) } })
       .fromTo(q(".wd-photo"), { clipPath: "inset(0% 38% 0% 38%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 3, ease: "power1.inOut" }, 0)
+      .fromTo(q(".wd-photo img"), { scale: 1.3 }, { scale: 1, duration: 5 }, 0)
       .fromTo(q(".wd-corners"), { scale: 1.35, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 2.4, ease: "power3.out" }, 0.8)
       .fromTo(q(".wd-copy > *"), { x: -70, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.4, stagger: 0.3, ease: "power2.out" }, 0.8)
       .fromTo(q(".wd-side > :not(ol)"), { x: 70, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.4, stagger: 0.3, ease: "power2.out" }, 1.2);
-    /* held: the camera pulls back while each treatment takes the light */
-    const film = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: { trigger: stage, start: "top top", end: "+=110%", pin: true, scrub: 0.6, anticipatePin: 1, refreshPriority: order(2) + 1 },
-    });
-    film.fromTo(q(".wd-photo img"), { scale: 1.3 }, { scale: 1, duration: 4.4 }, 0);
     items.forEach((item, i) => {
-      film.fromTo(item, { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, 0.2 + i * 0.75)
-        .set(items, { className: "" }, 0.2 + i * 0.75)
-        .set(item, { className: "lit" }, 0.21 + i * 0.75);
+      const at = 1.6 + i * 0.65;
+      film.fromTo(item, { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, at)
+        .set(items, { className: "" }, at)
+        .set(item, { className: "lit" }, at + 0.01);
     });
-    film.to({}, { duration: 0.8 });
-    return () => {
-      scene.classList.remove("is-pinned");
-      items.forEach((item) => item.classList.remove("lit"));
-    };
+    return () => items.forEach((item) => item.classList.remove("lit"));
   };
   media.add("(min-width: 1024px) and (min-height: 600px)", wedding(true));
   media.add("(max-width: 1023px), (max-height: 599px)", wedding(false));

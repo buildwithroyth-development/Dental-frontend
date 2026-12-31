@@ -16,7 +16,6 @@ export default function BlogPage() {
     <main id="main">
       <PageHero
         crumb="Blog"
-        eyebrow="From our blog"
         title={<>Answers to the Questions <span className="em">Patients Ask Most.</span></>}
         leads={[
           "Clear, practical guides from our clinics in Domlur and Magrath Road: what treatments involve, what affects the cost and how to choose the right dentist.",

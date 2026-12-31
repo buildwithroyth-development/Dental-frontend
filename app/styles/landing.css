@@ -5,14 +5,14 @@
 .lp-promise { margin: 0; max-width: none; font: 600 clamp(2.9rem, 13.5vw, 6rem)/1.02 var(--font-serif); letter-spacing: -.03em; color: var(--text); }
 .lp-say { display: block; overflow: hidden; padding: 0 .12em .2em; margin-bottom: -.2em; white-space: nowrap; }
 .lp-say > span { display: inline-block; }
-.lp-say:nth-of-type(3) { font-style: italic; font-weight: 500; color: var(--sand); }
+.lp-say:nth-of-type(3) { color: inherit; }
 .lp-arc { display: block; width: min(20rem, 74%); height: 1.4rem; margin-top: .9rem; overflow: visible; fill: none; stroke: var(--sand); stroke-width: 3; stroke-linecap: round; }
 .lp-arc path { vector-effect: non-scaling-stroke; }
 .lp-lead { max-width: 32ch; margin: 1.1rem 0 0; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); line-height: 1.65; color: var(--text); }
 .lp-lead em { font-style: normal; font-weight: 600; background: linear-gradient(rgba(201,164,92,.38), rgba(201,164,92,.38)) 0 100% / 100% .42em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .lp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
 .lp-clinics { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: .9rem 0 0; padding: 0; }
-.lp-clinics li { display: grid; justify-items: center; padding: .25rem 1.1rem; border: 1px solid var(--line-strong); border-radius: 16px; }
+.lp-clinics li { display: grid; justify-items: center; padding: .25rem 1.1rem; border: 1px solid var(--line-strong); border-radius: 8px; }
 .lp-clinics a { display: inline-flex; align-items: center; gap: .4rem; min-height: 28px; font-size: .82rem; font-weight: 600; text-decoration: none; color: var(--muted); }
 .lp-clinics a.lp-phone { min-height: 32px; font-size: 1.05rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 .lp-clinics svg { flex: none; color: var(--sand); }
@@ -70,9 +70,8 @@
 
 /* the reveal under the lifting logo: the side panels open from opposite ends, the promise rises line by line,
    the smile is drawn and the two things the clinic does are marked */
-.lp { --d: 2.45s; }
+.lp { --d: 0s; }
 .seen .lp { --d: 0s; }
-.seen .opener { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   /* starts as the title card clears, so it is seen; the photographs themselves stay still */
   .js .lp-panel { --t: calc(var(--d) + .5s); }
@@ -80,8 +79,7 @@
   .js .lp-panel::after { animation: lp-sheet 1.5s cubic-bezier(.77, 0, .18, 1) var(--t) both; }
   .js .lp-panel img { animation: lp-show 1.5s linear var(--t) both; }
   .js .lp-panel::before { animation: lp-frame 1.6s cubic-bezier(.77, 0, .18, 1) calc(var(--t) + 1.3s) both; }
-  .js .lp-say:nth-of-type(3) > span { padding-right: .08em; background: linear-gradient(100deg, var(--sand) 42%, #FFF3D1 50%, var(--sand) 58%) 100% 0 / 280% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: lp-rise 1s cubic-bezier(.2, .9, .2, 1) calc(var(--d) + .51s) both, lp-shine 5s ease-in-out calc(var(--d) + 2.4s) infinite; }
-  .js .lp-say:not(:nth-of-type(3)) > span { animation: lp-rise 1s cubic-bezier(.2, .9, .2, 1) calc(var(--d) + .15s + var(--n) * .18s) both; }
+  .js .lp-say > span { animation: lp-rise 1s cubic-bezier(.2, .9, .2, 1) calc(var(--d) + .15s + var(--n) * .18s) both; }
   .js .lp-arc path { stroke-dasharray: 1; animation: lp-draw 1s var(--ease-in-out) calc(var(--d) + .9s) both; }
   .js .lp-lead { animation: lp-up .9s var(--ease-out) calc(var(--d) + .8s) both; }
   .js .lp-lead em { animation: lp-mark .8s cubic-bezier(.77, 0, .18, 1) calc(var(--d) + 1.4s + var(--n) * .4s) both; }
@@ -97,22 +95,7 @@
 @keyframes lp-mark { from { background-size: 0 .42em; } to { background-size: 100% .42em; } }
 @keyframes lp-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-/* ---------- The opening: letters slide into place, then the whole logo lifts to show the page underneath ---------- */
-.opener { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; background: #050505; border-bottom: 2px solid var(--sand); pointer-events: none; animation: op-lift 1.05s cubic-bezier(.76, 0, .2, 1) 2.2s forwards; }
-.op-logo { display: grid; justify-items: center; gap: .9rem; padding: 0 1rem; text-align: center; animation: op-rise 1.05s cubic-bezier(.76, 0, .2, 1) 2.2s forwards; }
-.op-name { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .28em; margin: 0; font: 600 clamp(2.8rem, 8.4vw, 7rem)/1.05 var(--font-serif); color: #F4F1EA; }
-/* each word is a window; its letters arrive from below and above in turn */
-.op-name span { display: flex; overflow: hidden; padding: .04em .04em .24em; margin-bottom: -.2em; }
-.op-name i { display: inline-block; font-style: normal; animation: op-up .8s cubic-bezier(.2, .9, .2, 1) calc(.25s + var(--n) * .055s) both; }
-.op-name i:nth-child(even) { animation-name: op-down; }
-.op-sub { overflow: hidden; margin: 0; font: 600 clamp(.68rem, 2.4vw, 1.05rem)/1.8 var(--font-text); letter-spacing: .36em; text-transform: uppercase; color: var(--sand); }
-.op-sub span { display: inline-block; animation: op-up .8s cubic-bezier(.2, .9, .2, 1) 1.2s both; }
-@keyframes op-up { from { transform: translateY(135%); } to { transform: none; } }
-@keyframes op-down { from { transform: translateY(-135%); } to { transform: none; } }
-@keyframes op-lift { to { transform: translateY(-101%); visibility: hidden; } }
-@keyframes op-rise { to { transform: translateY(-22vh); } }
 @media (prefers-reduced-motion: reduce) {
-  .opener { display: none; }
   .lp { --d: 0s; }
 }
 

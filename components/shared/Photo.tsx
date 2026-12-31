@@ -20,10 +20,10 @@ export function Photo({ name, alt, uncover, mask, delay, priority, sizes = "(max
     <div
       className="ph has-img"
       data-uncover={uncover ? "" : undefined}
-      data-mask={mask ? "" : undefined}
+      data-mask={mask && !priority ? "" : undefined}
       style={delay ? ({ "--d": delay } as CSSProperties) : undefined}
     >
-      <Image src={images[name]} alt={alt} sizes={sizes} priority={priority} />
+      <Image src={images[name]} alt={alt} sizes={sizes} priority={priority} placeholder="blur" />
     </div>
   );
 }

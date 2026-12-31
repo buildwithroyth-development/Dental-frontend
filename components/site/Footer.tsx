@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { areas, searched } from "@/lib/areas";
 import { clinics, emailHref, site, treatments } from "@/lib/site";
 import { Brand } from "./Brand";
 
@@ -65,6 +66,16 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <nav className="ft-seo" aria-label="Popular treatments and areas we serve">
+          <p>
+            {searched.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
+          </p>
+          <p>
+            <span>Patients visit us from:</span>
+            {areas.map((a) => <Link href={`/dentist-near/${a.id}`} key={a.id}>{a.name}</Link>)}
+          </p>
+        </nav>
 
         <div className="ft-bar">
           <Copyright />

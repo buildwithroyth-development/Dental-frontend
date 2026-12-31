@@ -42,7 +42,7 @@ export function startPageCinema(root: HTMLElement, word?: string) {
           el.classList.replace("film-wait", kind);
         });
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: "0px 0px 10% 0px" },
     );
     items.forEach((el) => {
       const revealed = el.getAttribute("data-reveal");

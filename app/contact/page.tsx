@@ -30,7 +30,6 @@ export default function ContactPage() {
         <div className="wrap ct-grid">
           <div className="ct-intro">
             <Crumbs current="Contact" />
-            <span className="eyebrow rise">Contact us</span>
             <h1 className="split"><SplitWords>Let&apos;s Plan <span className="em">Your Visit.</span></SplitWords></h1>
             <p className="lead rise" style={delay(120)}>Have questions about your dental health or want to explore available treatment options? Get in touch with Dr. Bobby Thomas Dental &amp; Implant Centre. Our team can help you with appointment enquiries, clinic information and treatment consultations.</p>
             <div className="quick two-up">

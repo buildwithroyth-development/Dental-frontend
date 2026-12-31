@@ -67,7 +67,6 @@ export function TechCards({ clinic, technologies }: Props) {
           {active && (
             <>
               <button className="sheet-close" type="button" aria-label="Close" onClick={() => setOpen(null)}>×</button>
-              <span className="eyebrow">{active.name}</span>
               <h2 id={`${clinic.id}-tech-title`}>{active.heading}</h2>
               {active.p.map((text) => <p className="muted" key={text}>{text.replace("{clinic}", clinic.word)}</p>)}
               {active.steps && (

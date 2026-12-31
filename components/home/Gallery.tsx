@@ -10,7 +10,6 @@ export function Gallery() {
       <div className="wrap">
         <div className="section-head split">
           <div>
-            <span className="eyebrow" data-reveal="">REAL SMILES, REAL STORIES</span>
             <h2 id="gal-h" className="split h2" data-reveal=""><SplitWords>A Closer Look at <span className="em">Smile Transformations.</span></SplitWords></h2>
           </div>
           <p className="lead" data-reveal="">Selected cases from our clinic, from teeth alignment to full smile rehabilitation.</p>

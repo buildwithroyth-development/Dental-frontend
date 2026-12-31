@@ -1,19 +1,19 @@
 /* Shared section components: treatment cards, doctor tiles, gallery results, clinic cards.
    Used by the homepage previews and the full listing pages. */
 /* ---------- 4 · Treatments: editorial list + floating photo preview ---------- */
-.tabs { position: relative; display: inline-flex; gap: 2px; padding: 4px; margin-bottom: 1.5rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs { position: relative; display: inline-flex; gap: 2px; padding: 4px; margin-bottom: 1.5rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs button { position: relative; z-index: 1; flex: none; border: 0; background: none; cursor: pointer; padding: .55rem 1rem; border-radius: 999px; font-size: .92rem; font-weight: 500; color: var(--muted); display: inline-flex; gap: .45rem; align-items: center; transition: color 200ms ease; -webkit-tap-highlight-color: transparent; }
+.tabs button { position: relative; z-index: 1; flex: none; border: 0; background: none; cursor: pointer; padding: .55rem 1rem; border-radius: 8px; font-size: .92rem; font-weight: 500; color: var(--muted); display: inline-flex; gap: .45rem; align-items: center; transition: color 200ms ease; -webkit-tap-highlight-color: transparent; }
 .tabs button small { font-size: .75rem; opacity: .7; font-variant-numeric: tabular-nums; }
 .tabs button[aria-pressed="true"] { color: #FFFBF2; }
 .tabs button:active { scale: .97; }
-.tab-ind { position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px; border-radius: 999px; background: var(--cocoa); transition: transform 260ms var(--ease-out), width 260ms var(--ease-out); }
+.tab-ind { position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px; border-radius: 8px; background: var(--cocoa); transition: transform 260ms var(--ease-out), width 260ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .tabs button:not([aria-pressed="true"]):hover { color: var(--text); } }
 
 
 /* ---------- 8 · Gallery ---------- */
 .results { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 300px)); }
-.result { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .5rem; }
+.result { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .5rem; }
 .result .ph { aspect-ratio: 1; border-radius: 11px; border: 0; }
 .result figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .7rem .4rem .3rem; }
 .result b { font-weight: 500; font-size: .95rem; letter-spacing: -.01em; }
@@ -48,19 +48,18 @@
 
 /* Clinic photograph grid (older About layout; kept for reuse) */
 .facility-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
-.facility-photos .ph { aspect-ratio: 3 / 4; border-radius: 16px; }
+.facility-photos .ph { aspect-ratio: 3 / 4; border-radius: 8px; }
 @media (max-width: 640px) { .facility-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* About: founder photograph */
-.founder-photo { aspect-ratio: 4 / 5; width: min(100%, 420px); border-radius: 20px; margin-bottom: 1.5rem; }
+.founder-photo { aspect-ratio: 4 / 5; width: min(100%, 420px); border-radius: 8px; margin-bottom: 1.5rem; }
 .founder-photo > img { object-position: 50% 30%; }
 
 /* About: clinic tour video, a tall tile beside four photos */
-.facility-photos .tour { grid-row: span 2; position: relative; border-radius: 16px; overflow: hidden; background: var(--bg-2); min-height: 100%; }
+.facility-photos .tour { grid-row: span 2; position: relative; border-radius: 8px; overflow: hidden; background: var(--bg-2); min-height: 100%; }
 .tour-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .tour-toggle { position: absolute; right: .75rem; bottom: .75rem; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer;
-  background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--text); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  transition: transform 160ms var(--ease-out), background-color 150ms ease; }
+  background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--text);  transition: transform 160ms var(--ease-out), background-color 150ms ease; }
 .tour-toggle svg { width: 14px; height: 14px; }
 .tour-toggle:active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .tour-toggle:hover { background: var(--bg); } }

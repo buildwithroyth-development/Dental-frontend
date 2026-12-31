@@ -44,7 +44,7 @@
 .pick-grid { display: grid; gap: 1.2rem; align-items: stretch; }
 @media (min-width: 900px) { .pick-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
 .pick-chips { display: flex; flex-wrap: wrap; gap: .55rem; align-content: flex-start; }
-.pick-chips button { font: inherit; font-size: .95rem; padding: .7rem 1.1rem; min-height: 44px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; text-align: left; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out); }
+.pick-chips button { font: inherit; font-size: .95rem; padding: .7rem 1.1rem; min-height: 44px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; text-align: left; transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 160ms var(--ease-out); }
 .pick-chips button:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .pick-chips button:hover { border-color: var(--cocoa); transform: translateY(-2px); } }
 .pick-chips button[aria-pressed="true"] { background: var(--cocoa); color: var(--accent-ink); border-color: var(--cocoa); }

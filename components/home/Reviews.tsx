@@ -8,7 +8,6 @@ export function Reviews() {
       <div className="wrap">
         <div className="rv-head">
           <div>
-            <span className="eyebrow" data-reveal="">PATIENT EXPERIENCES</span>
             <h2 id="rev-h" className="split h2" data-reveal=""><SplitWords>Smiles That Speak for Themselves.</SplitWords></h2>
           </div>
           <p className="rv-src" data-reveal=""><span className="rv-g" aria-hidden="true">G</span> Reviews shared by patients on Google</p>

@@ -15,15 +15,15 @@ export function FloatingContact() {
       <div className="fab" role="group" aria-label="Contact us">
         <button type="button" className="fab-call" popoverTarget="fab-call" aria-label="Call a clinic">
           <svg {...icon}><path fill="currentColor" d={callPath} /></svg>
-          <span>Call Now</span>
+          <span>Call</span>
         </button>
         <Link className="fab-book" href="/contact">
           <svg {...icon}><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" /></svg>
-          <span>Book My Appointment</span>
+          <span>Appointment</span>
         </Link>
         <button type="button" className="fab-wa" popoverTarget="fab-wa" aria-label="Chat with a clinic on WhatsApp">
           <svg {...icon}><path fill="currentColor" d={waPath} /></svg>
-          <span>Chat on WhatsApp</span>
+          <span>WhatsApp</span>
         </button>
       </div>
       {([["fab-call", "Call a clinic", "phoneHref"], ["fab-wa", "Chat on WhatsApp", "whatsapp"]] as const).map(([id, title, key]) => (

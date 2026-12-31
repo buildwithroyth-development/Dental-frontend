@@ -8,7 +8,6 @@ import { CtaBand } from "@/components/shared/CtaBand";
 import { DoctorPortrait } from "@/components/shared/DoctorPortrait";
 import { Photo } from "@/components/shared/Photo";
 import { Technology } from "@/components/home/Technology";
-import { Shapes } from "@/components/shared/Shapes";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { doctors } from "@/lib/site";
 
@@ -65,10 +64,8 @@ export default function AboutPage() {
   return (
     <main id="main" className="about">
       <section className="ab-hero" data-tone="cream" aria-labelledby="ab-h1">
-        <Shapes name="aboutHero" />
         <div className="wrap ab-hero-in">
           <Crumbs current="About us" />
-          <span className="eyebrow ab-in" style={delay(100)}>About us</span>
           <h1 id="ab-h1" className="ab-title">
             <span className="ln"><span>A Commitment to</span></span>{" "}
             <span className="ln"><span className="em">Better Dental Care.</span></span>
@@ -86,10 +83,8 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-approach ab-story" id="mission" data-tone="cream" aria-labelledby="st-h">
-        <Shapes name="aboutStory" />
         <div className="wrap ab-approach-grid">
           <div>
-            <span className="eyebrow" data-reveal="">My mission</span>
             <h2 id="st-h" className="split h2" data-reveal="" style={{ marginTop: "1rem" }}>
               <SplitWords>Dentistry begins with <span className="em">listening, understanding and preserving.</span></SplitWords>
             </h2>
@@ -123,7 +118,6 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-philo" data-tone="linen" aria-labelledby="ph-h">
-        <Shapes name="aboutPhilosophy" />
         <div className="wrap">
           <h2 id="ph-h" className="split ab-kicker" data-reveal=""><SplitWords>Our Promise</SplitWords></h2>
           <p className="ab-statement">
@@ -138,7 +132,6 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-founder" data-tone="cream" aria-labelledby="fo-h">
-        <Shapes name="aboutFounder" />
         <div className="wrap">
           <h2 id="fo-h" className="split ab-kicker" data-reveal=""><SplitWords>Meet Our Founder</SplitWords></h2>
           <p className="ab-name">
@@ -147,7 +140,10 @@ export default function AboutPage() {
           </p>
           <div className="ab-founder-grid">
             <figure className="ab-award" data-reveal="">
-              <Photo name="clinic/founder-reception" alt="Two people standing at the reception below the Dr. Bobby Thomas clinic sign" uncover sizes="(max-width: 899px) 100vw, 420px" />
+              <div className="ab-shots">
+                <Photo name="clinic/founder-bobby" alt="Dr. Bobby Thomas at the clinic reception, below the Dr. Bobby Thomas sign" uncover sizes="(max-width: 599px) 100vw, 360px" />
+                <Photo name="clinic/founder-reception" alt="Two people standing at the reception below the Dr. Bobby Thomas clinic sign" uncover sizes="(max-width: 599px) 100vw, 230px" />
+              </div>
               <figcaption className="ab-role">Founder &amp; Chief Dental Surgeon</figcaption>
             </figure>
             <div className="ab-founder-text">
@@ -165,7 +161,6 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-approach" data-tone="linen" aria-labelledby="ap-h">
-        <Shapes name="aboutApproach" />
         <div className="wrap ab-approach-grid">
           <h2 id="ap-h" className="split h2" data-reveal=""><SplitWords>Our Approach to <span className="em">Conservative Dentistry.</span></SplitWords></h2>
           <div>
@@ -186,10 +181,8 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-gallery" data-tone="cream" aria-labelledby="fa-h">
-        <Shapes name="aboutGallery" />
         <div className="wrap ab-gallery-head">
           <div>
-            <span className="eyebrow" data-reveal="">WE LOOK FORWARD TO WELCOMING YOU</span>
             <h2 id="fa-h" className="split h2" data-reveal=""><SplitWords>Our Clinic and <span className="em">Facilities.</span></SplitWords></h2>
           </div>
           <p className="ab-count" aria-hidden="true"><b>01</b> / <span>{photographs.length + 1}</span></p>
@@ -222,11 +215,9 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-team" data-tone="linen" aria-labelledby="tm-h">
-        <Shapes name="aboutTeam" />
         <div className="wrap">
           <div className="section-head split">
             <div>
-              <span className="eyebrow" data-reveal="">THE PEOPLE BEHIND YOUR SMILE</span>
               <h2 id="tm-h" className="split h2" data-reveal=""><SplitWords>Meet Our <span className="em">Dental Team.</span></SplitWords></h2>
             </div>
             <p className="lead" data-reveal="">Our dental team brings together clinical experience and different areas of dental expertise to help patients receive appropriate care for their individual needs.</p>

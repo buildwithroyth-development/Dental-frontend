@@ -18,7 +18,6 @@ export function ClinicShowcase() {
     <section className="clinic-feature home-clinic" id="our-clinic" aria-labelledby="hc-h">
       <div className="wrap">
         <div className="section-head">
-          <span className="eyebrow" data-reveal="">Inside our clinic</span>
           <h2 id="hc-h" className="split h2" data-reveal=""><SplitWords>A Calm, Welcoming Space <span className="em">For Every Visit.</span></SplitWords></h2>
           <p className="lead" data-reveal="">Step inside our clinics in Bengaluru, from the patient education area where your dentist explains your care to the rooms where treatment takes place.</p>
         </div>

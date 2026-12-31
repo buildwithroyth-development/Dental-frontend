@@ -5,11 +5,19 @@ import ba1 from "@/public/images/ba-1.jpg";
 import ba2 from "@/public/images/ba-2.jpg";
 import ba3 from "@/public/images/ba-3.jpg";
 import clinicEgl from "@/public/images/clinic-egl.jpg";
+import eglReception from "@/public/images/egl-reception.jpg";
+import eglChair from "@/public/images/egl-chair.jpg";
+import eglRoom from "@/public/images/egl-room.jpg";
+import mgReception from "@/public/images/mg-reception.jpg";
+import mgLounge from "@/public/images/mg-lounge.jpg";
+import mgSeating from "@/public/images/mg-seating.jpg";
+import mgTerrace from "@/public/images/mg-terrace.jpg";
 import clinicMagrath from "@/public/images/clinic-magrath.jpg";
 import clinicDentistAtWork1 from "@/public/images/clinic/dentist-at-work-1.jpg";
 import clinicDentistAtWork2 from "@/public/images/clinic/dentist-at-work-2.jpg";
 import clinicDrBobbyAward from "@/public/images/clinic/dr-bobby-award.jpg";
 import clinicFounderReception from "@/public/images/clinic/founder-reception.jpg";
+import clinicFounderBobby from "@/public/images/clinic/founder-bobby.jpg";
 import clinicLounge from "@/public/images/clinic/lounge.jpg";
 import clinicReception from "@/public/images/clinic/reception.jpg";
 import clinicTreatmentRoom from "@/public/images/clinic/treatment-room.jpg";
@@ -38,6 +46,7 @@ import galleryOrtho10 from "@/public/images/gallery/ortho-10.jpg";
 import galleryOrtho11 from "@/public/images/gallery/ortho-11.jpg";
 import teeth3d from "@/public/images/teeth-3d.png";
 import preWedding from "@/public/images/pre-wedding.jpg";
+import preWeddingPoster from "@/public/images/pre-wedding-poster.jpg";
 import clinicWaitingArea from "@/public/images/clinic/waiting-area.jpg";
 import clinicPatientEducation from "@/public/images/clinic/patient-education.jpg";
 import clinicPatientEducationRoom from "@/public/images/clinic/patient-education-room.jpg";
@@ -69,11 +78,19 @@ export const images: Record<string, StaticImageData> = {
   "ba-2": ba2,
   "ba-3": ba3,
   "clinic-egl": clinicEgl,
+  "egl-reception": eglReception,
+  "egl-chair": eglChair,
+  "egl-room": eglRoom,
+  "mg-reception": mgReception,
+  "mg-lounge": mgLounge,
+  "mg-seating": mgSeating,
+  "mg-terrace": mgTerrace,
   "clinic-magrath": clinicMagrath,
   "clinic/dentist-at-work-1": clinicDentistAtWork1,
   "clinic/dentist-at-work-2": clinicDentistAtWork2,
   "clinic/dr-bobby-award": clinicDrBobbyAward,
   "clinic/founder-reception": clinicFounderReception,
+  "clinic/founder-bobby": clinicFounderBobby,
   "clinic/lounge": clinicLounge,
   "clinic/reception": clinicReception,
   "clinic/treatment-room": clinicTreatmentRoom,
@@ -101,6 +118,7 @@ export const images: Record<string, StaticImageData> = {
   "gallery/ortho-10": galleryOrtho10,
   "gallery/ortho-11": galleryOrtho11,
   "pre-wedding": preWedding,
+  "pre-wedding-poster": preWeddingPoster,
   "clinic/waiting-area": clinicWaitingArea,
   "clinic/patient-education": clinicPatientEducation,
   "clinic/patient-education-room": clinicPatientEducationRoom,
@@ -121,6 +139,7 @@ export const images: Record<string, StaticImageData> = {
   "treat-pre-wedding-smile": preWedding,
   "treat-laser-microscopic-dentistry": techLaser,
   "treat-prp-prf-therapy": clinicDentistAtWork1,
+  "treat-family-dental-care": clinicWaitingArea,
   "treat-cosmetic-dentistry": treatCosmeticDentistry,
   "treat-crowns-bridges": treatCrownsBridges,
   "treat-dental-implants": treatDentalImplants,

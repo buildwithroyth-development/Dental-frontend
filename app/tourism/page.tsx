@@ -4,7 +4,6 @@ import { Crumbs } from "@/components/shared/Crumbs";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { Photo } from "@/components/shared/Photo";
-import { SmileArc } from "@/components/shared/SmileArc";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { emailHref, site } from "@/lib/site";
 
@@ -29,11 +28,9 @@ export default function TourismPage() {
           <Crumbs current="Visiting from another city or country" />
           <div className="hero-2">
             <div>
-              <span className="eyebrow" data-reveal="">Dental tourism</span>
               <h1 className="split">
                 <SplitWords>Your Dental Treatment, Planned Around <span className="em">Your Journey.</span></SplitWords>
               </h1>
-              <SmileArc />
               <p className="lead" data-reveal="">Travelling for dental treatment requires careful planning, clear communication and an understanding of the procedures involved.</p>
               <p className="lead" data-reveal="">At Dr. Bobby Thomas Dental &amp; Implant Centre, patients visiting Bengaluru from other cities or countries can enquire about consultation and treatment planning before their visit.</p>
               <p className="lead" data-reveal="">Where appropriate, patients may share relevant dental records and X-rays for an initial discussion with the clinic.</p>

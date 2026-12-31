@@ -25,7 +25,6 @@ export default function CareersPage() {
     <main id="main">
       <PageHero
         crumb="Careers"
-        eyebrow="Careers"
         title={<>Build Brighter Smiles <span className="em">With Our Team.</span></>}
         leads={[
           "We believe that great patient care starts with a dedicated and supportive team.",
@@ -36,7 +35,6 @@ export default function CareersPage() {
       <div className="wrap" style={{ paddingBottom: "var(--section)" }}>
         <section className="row">
           <div className="side">
-            <span className="eyebrow">Roles at the clinic</span>
             <h2 className="split" data-reveal=""><SplitWords>Clinical and non-clinical positions</SplitWords></h2>
           </div>
           <div className="content jobs">

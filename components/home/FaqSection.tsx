@@ -9,7 +9,6 @@ export function FaqSection() {
       <Shapes name="faq" />
       <div className="wrap faq-wrap">
         <div className="sticky">
-          <span className="eyebrow" data-reveal="">GOOD TO KNOW</span>
           <h2 id="faq-h" className="split h2" data-reveal=""><SplitWords>Frequently Asked Questions.</SplitWords></h2>
           <p className="faq-intro" data-reveal="">Quick answers about our clinics, treatments and how to book. Can&rsquo;t find yours? Ask us directly.</p>
           <div className="faq-ask" data-reveal="">

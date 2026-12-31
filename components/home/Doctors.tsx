@@ -10,7 +10,6 @@ export function Doctors() {
       <div className="wrap">
         <div className="section-head split">
           <div>
-            <span className="eyebrow" data-reveal="">THE PEOPLE BEHIND YOUR SMILE</span>
             <h2 id="doc-h" className="split h2" data-reveal=""><SplitWords>Experienced Hands. <span className="em">Thoughtful Dental Care.</span></SplitWords></h2>
           </div>
           <p className="lead" data-reveal="">Seven doctors with different areas of expertise, so you see the right one for your concern.</p>

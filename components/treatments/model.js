@@ -367,7 +367,8 @@ export function createMouth({ stage, names, onPick }) {
     "full-mouth-rehabilitation": { yaw: 0.5, pitch: 0.16, dist: 11.5, at: [0.4, -0.1, 0.2], open: 0.34 },
     "pre-wedding-smile": { yaw: 0, pitch: 0.04, dist: 8.6, at: [0, 0.6, 1.3], open: 0.14 },
     "laser-microscopic-dentistry": { yaw: 0.3, pitch: 0.04, dist: 8.2, at: [0.45, 0.5, 1.7], open: 0.28 },
-    "prp-prf-therapy": { yaw: 0.9, pitch: 0.34, dist: 7.8, at: [1.3, -0.55, 0.5], open: 0.4 }
+    "prp-prf-therapy": { yaw: 0.9, pitch: 0.34, dist: 7.8, at: [1.3, -0.55, 0.5], open: 0.4 },
+    "family-dental-care": { yaw: 0, pitch: 0.1, dist: 10.6, at: [0, 0, 0.2], open: 0.18 }
   };
 
   var now = { yaw: 0.6, pitch: 0.3, dist: 15, x: 0, y: 0, z: 0, open: 0.5, scale: 1, lift: 0, canal: 0, braces: 0, bridge: 0, bone: 0, joint: 0, aligner: 0, veneer: 0, shine: 0, ring: 0, laser: 0, nerve: 0, prf: 0 };

@@ -5,12 +5,13 @@ import { notFound } from "next/navigation";
 import { Crumbs } from "@/components/shared/Crumbs";
 import { CtaBand } from "@/components/shared/CtaBand";
 import { DoctorPortrait } from "@/components/shared/DoctorPortrait";
+import { Faq } from "@/components/shared/Faq";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { TeamGrid } from "@/components/shared/TeamGrid";
 import { doctorDetails } from "@/lib/content";
-import { doctorDescription, doctorSchema, doctorTitle } from "@/lib/seo";
+import { doctorDescription, doctorSchema, doctorTitle, faqSchema } from "@/lib/seo";
 import { doctors } from "@/lib/site";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -36,7 +37,10 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
   const { id } = await params;
   const doctor = doctors.find((d) => d.id === id);
   if (!doctor) notFound();
-  const { featured, bio, quals, interests } = doctorDetails[id];
+  const { bio, quals, interests, heading, line, faqs } = doctorDetails[id];
+
+  /* the heading already names the speciality, so the line under it starts at the degrees */
+  const subline = heading && line ? line.split(" · ").slice(1).join(" · ") : (line ?? doctor.role);
 
   return (
     <main id="main">
@@ -47,9 +51,8 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
           </figure>
           <div className="dp-main">
             <Crumbs trail={[["Our doctors", "/doctors"]]} current={doctor.name} />
-            <span className="eyebrow rise" style={delay(60)}>{featured ? "Featured doctor" : "Our dental team"}</span>
-            <h1 className="split"><SplitWords>{doctor.name}</SplitWords></h1>
-            {doctor.role && <p className="role rise" style={delay(130)}>{doctor.role}</p>}
+            <h1 className={heading ? "split long" : "split"}><SplitWords>{heading ?? doctor.name}</SplitWords></h1>
+            {subline && <p className="role rise" style={delay(130)}>{subline}</p>}
             <div className="actions rise" style={delay(150)}>
               <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
             </div>
@@ -59,20 +62,34 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
                 {bio.slice(1).map((text) => <p data-reveal="" key={text}>{text}</p>)}
               </div>
             )}
-            {quals && (
-              <div className="dp-block">
-                <h2 className="split" data-reveal=""><SplitWords>Qualifications &amp; Professional Credentials</SplitWords></h2>
-                <ul className="quals">{quals.map((q) => <li data-reveal="" key={q}>{q}</li>)}</ul>
+          </div>
+        </div>
+        {(quals || interests || faqs) && (
+          <div className="wrap dp-detail">
+            {(quals || interests) && (
+              <div className="dp-cols">
+                {quals && (
+                  <div className="dp-block">
+                    <h2 className="split" data-reveal=""><SplitWords>Qualifications &amp; Professional Credentials</SplitWords></h2>
+                    <ul className="quals">{quals.map((q) => <li data-reveal="" key={q}>{q}</li>)}</ul>
+                  </div>
+                )}
+                {interests && (
+                  <div className="dp-block">
+                    <h2 className="split" data-reveal=""><SplitWords>{faqs ? "Areas of expertise" : "Areas of Clinical Interest"}</SplitWords></h2>
+                    <ul className="tags">{interests.map((q) => <li data-reveal="" key={q}>{q}</li>)}</ul>
+                  </div>
+                )}
               </div>
             )}
-            {interests && (
+            {faqs && (
               <div className="dp-block">
-                <h2 className="split" data-reveal=""><SplitWords>Areas of Clinical Interest</SplitWords></h2>
-                <ul className="tags">{interests.map((q) => <li data-reveal="" key={q}>{q}</li>)}</ul>
+                <h2 className="split" data-reveal=""><SplitWords>Frequently asked questions</SplitWords></h2>
+                <Faq items={faqs} />
               </div>
             )}
           </div>
-        </div>
+        )}
       </section>
       <section className="team-strip">
         <div className="wrap">
@@ -83,6 +100,7 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
       <CtaBand />
       <PageMotion title={doctor.name} />
       <JsonLd data={doctorSchema(doctor)} />
+      {faqs && <JsonLd data={faqSchema(faqs)} />}
     </main>
   );
 }

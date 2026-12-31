@@ -113,6 +113,11 @@ export const treatments: Treatment[] = [
     "id": "prp-prf-therapy",
     "name": "PRP & PRF Therapy",
     "short": "Healing concentrates made from your own blood, used alongside surgical treatment."
+  },
+  {
+    "id": "family-dental-care",
+    "name": "Family Dental Care",
+    "short": "Check-ups and treatment for every age, from children to grandparents, under one roof."
   }
 ];
 
@@ -154,6 +159,7 @@ export const doctors: Doctor[] = [
   },
   {
     "id": "rajaram",
+    "degree": "MDS, Conservative Dentistry and Endodontics",
     "name": "Dr. Rajaram S",
     "role": "Conservative Dentist and Endodontist",
     "photo": "doctor-rajaram"
@@ -168,7 +174,7 @@ export const doctors: Doctor[] = [
   {
     "id": "romir-navaneetham",
     "profession": "Implantologist & TMJ Specialist",
-    "degree": "MDS · FICIO (USA), FTMJF",
+    "degree": "MDS · FICOI (USA), FTMJF",
     "name": "Dr. Romir Navaneetham",
     "photo": "doctor-romir-navaneetham",
     "listQuals": true

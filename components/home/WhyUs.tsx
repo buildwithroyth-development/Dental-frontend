@@ -17,7 +17,6 @@ export function WhyUs() {
       <div className="wrap">
         <div className="section-head split">
           <div>
-            <span className="eyebrow" data-reveal="">THE DIFFERENCE IS IN OUR CARE</span>
             <h2 id="why-h" className="split h2" data-reveal=""><SplitWords>More Than Dental Treatment. <span className="em">A Better Dental Experience.</span></SplitWords></h2>
           </div>
           <p className="lead" data-reveal="">Choosing the right dental clinic is an important decision. At Dr. Bobby Thomas Dental &amp; Implant Centre, we believe good dentistry is about understanding patients, preserving natural teeth wherever possible and providing appropriate treatment recommendations.</p>

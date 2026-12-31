@@ -15,7 +15,6 @@ export function Safety() {
       <div className="wrap">
         <div className="section-head split">
           <div>
-            <span className="eyebrow" data-reveal="">YOUR WELLBEING MATTERS</span>
             <h2 id="safe-h" className="split h2" data-reveal=""><SplitWords>Thoughtful Care at <span className="em">Every Step.</span></SplitWords></h2>
           </div>
           <div>

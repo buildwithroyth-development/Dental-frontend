@@ -40,7 +40,7 @@
 .wall-slant { display: grid; gap: .9rem; transform: rotate(-3deg) scale(1.05); }
 .wall-row { display: flex; width: max-content; }
 .wall-row ul { list-style: none; margin: 0; padding: 0 .9rem 0 0; display: flex; gap: .9rem; }
-.wall-row li { position: relative; flex: none; width: clamp(210px, 25vw, 340px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; border: 2px solid var(--sand); }
+.wall-row li { position: relative; flex: none; width: clamp(210px, 25vw, 340px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; border: 2px solid var(--sand); }
 .wall-row li img { object-fit: cover; }
 .wall-pause { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--sand); background: var(--espresso); color: var(--accent-ink); cursor: pointer; }
 .wall-pause svg { width: 14px; height: 14px; }

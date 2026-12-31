@@ -22,7 +22,6 @@ export default function DoctorsPage() {
     <main id="main">
       <PageHero
         crumb="Our doctors"
-        eyebrow="THE PEOPLE BEHIND YOUR SMILE"
         title={<>Experienced Hands. <span className="em">Thoughtful Dental Care.</span></>}
         leads={[
           "A great dental experience begins with the right guidance. Our dental team brings together clinical experience and different areas of dental expertise to help patients receive appropriate care for their individual needs.",
@@ -31,20 +30,19 @@ export default function DoctorsPage() {
       />
       <div className="wrap" style={{ paddingBottom: "var(--section)" }}>
         <div className="group-row">
-          <div className="section-head">
-            <h2 className="split h2" data-reveal="">
-              <SplitWords>Meet Our Group of <span className="em">Experts</span></SplitWords>
-            </h2>
-          </div>
+          <h2 className="split h2" data-reveal="">
+            <SplitWords>Meet Our Group of <span className="em">Experts</span></SplitWords>
+          </h2>
           <div className="group-pic">
             <Image
               src={images["doctors-group"]}
               alt="Members of our dental team standing together at the clinic"
               sizes="(max-width: 700px) 100vw, 660px"
+              placeholder="blur"
+              loading="eager"
             />
           </div>
         </div>
-        <h2 className="split h3 group-sub" data-reveal=""><SplitWords>Our Doctors</SplitWords></h2>
         <TeamGrid />
       </div>
       <FaqSection />

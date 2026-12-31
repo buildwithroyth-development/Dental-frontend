@@ -41,6 +41,14 @@ const techNav = [
   { id: "class-b-autoclave", name: "Class B Autoclave", note: "Advanced instrument sterilisation", image: "tech/class-b-autoclave" },
 ];
 
+/* the bottom bar on phones: one icon each, filled when you are on that page */
+const tabs = [
+  { href: "/", label: "Home", d: "M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" },
+  { href: "/treatments", label: "Treatments", d: "M7.5 3C4.9 3 3.5 5 3.5 7.6c0 2 .9 3.3 1.5 5 .7 2.2.7 8.4 2.8 8.4 1.9 0 1.6-5.6 4.2-5.6s2.3 5.6 4.2 5.6c2.1 0 2.1-6.2 2.8-8.4.6-1.700 1.500-3 1.500-5C20.500 5 19.100 3 16.500 3c-1.8 0-2.7 1-4.5 1s-2.700-1-4.500-1z" },
+  { href: "/doctors", label: "Doctors", d: "M12 3a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM4 21c0-4 3.600-6.500 8-6.500s8 2.500 8 6.500z" },
+  { href: "/clinics", label: "Clinics", d: "M12 2.500a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7zm0 4.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z" },
+];
+
 const isFinePointer = () => matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 /** Floating header, treatments menu, mobile drawer, scroll progress and mobile booking bar. */
@@ -62,6 +70,7 @@ export function Header() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [callOpen, setCallOpen] = useState(false);
   const callRef = useRef<HTMLDivElement>(null);
@@ -137,7 +146,7 @@ export function Header() {
   function closeMenu() {
     setMenuOpen(false);
     /* once the page behind is usable again */
-    requestAnimationFrame(() => menuButtonRef.current?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => (openerRef.current ?? menuButtonRef.current)?.focus({ preventScroll: true }));
   }
 
   /* sliding hover highlight: the first hover appears in place, later hovers slide between links */
@@ -313,7 +322,7 @@ export function Header() {
                 aria-label="Open menu"
                 aria-expanded={menuOpen}
                 aria-controls="drawer"
-                onClick={() => setMenuOpen(true)}
+                onClick={() => { openerRef.current = null; setMenuOpen(true); }}
                 ref={menuButtonRef}
               >
                 <i />
@@ -375,6 +384,19 @@ export function Header() {
       </div>
 
       {pathname !== "/contact" && <QuickBar show={showCta} />}
+
+      <nav className="tabbar" aria-label="Sections">
+        {tabs.map((t) => (
+          <Link href={t.href} key={t.href} aria-current={current(t.href)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} fillRule="evenodd" /></svg>
+            <span>{t.label}</span>
+          </Link>
+        ))}
+        <button type="button" aria-expanded={menuOpen} aria-controls="drawer" onClick={(e) => { openerRef.current = e.currentTarget; setMenuOpen(true); }}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16" /></svg>
+          <span>Menu</span>
+        </button>
+      </nav>
     </>
   );
 }

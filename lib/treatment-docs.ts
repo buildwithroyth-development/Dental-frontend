@@ -1033,15 +1033,32 @@ export const treatmentDocs = {
  },
  "dental-implants": {
   "fullName": "Dental Implants",
-  "seoTitle": "Dental Implants in Bengaluru | Dr. Bobby Thomas",
-  "meta": "Dental implants in Bengaluru, planned with CBCT 3D scans by an implantologist with 30+ years’ experience. Single tooth to full-mouth implants.",
-  "keywords": [],
-  "heading": "Dental Implants in Bengaluru",
+  "seoTitle": "Dental Implants in Bangalore | Advanced Implant Dentistry | Dr Bobby Thomas",
+  "meta": "Looking for dental implants in Bangalore? Restore missing teeth with advanced dental implant solutions, digital planning and personalised care at Dr Bobby Thomas Dental & Implant Centre.",
+  "keywords": [
+   "Dental implants in Bangalore",
+   "implant dentist in Bangalore",
+   "best dental implant clinic in Bangalore",
+   "tooth replacement Magrath Road",
+   "dental implants Ashok Nagar",
+   "dental implants MG Road",
+   "dental implants Domlur"
+  ],
+  "heading": "Advanced Dental Implants in Bangalore – Restore Your Smile with Confidence",
   "intro": [
-   "Permanent, natural-looking tooth replacement at our EGL, Domlur and Magrath Road clinics. A dental implant replaces both the root and the visible tooth, so it looks, feels and works like your own.",
+   "Missing teeth can affect your smile, chewing ability, facial appearance and confidence. At Dr Bobby Thomas Dental & Implant Centre, Bangalore, we offer advanced dental implant treatments designed to restore your smile with comfort, precision and long-term function.",
    "Planned with CBCT 3D imaging"
   ],
   "sections": [
+   {
+    "type": "text",
+    "h": "About dental implants",
+    "p": [
+     "Dental implants are a modern solution for replacing missing teeth. They act as artificial tooth roots and provide a stable foundation for natural-looking replacement teeth. Whether you need a single tooth implant, multiple dental implants or full-mouth dental rehabilitation, treatment is planned according to your bone condition, bite, gum health and individual requirements.",
+     "Our approach combines digital dentistry, CBCT-based assessment, precision implant planning and advanced restorative techniques to deliver predictable treatment outcomes. We offer different implant systems based on clinical suitability, patient requirements and treatment goals.",
+     "If you are searching for an experienced implant dentist in Bangalore, visit Dr Bobby Thomas Dental & Implant Centre for personalised implant consultation and comprehensive treatment planning."
+    ]
+   },
    {
     "type": "list",
     "h": "What an implant is made of",
@@ -1076,6 +1093,117 @@ export const treatmentDocs = {
       "Loose denture",
       "Implants that clip the denture firmly in place"
      ]
+    ]
+   },
+   {
+    "type": "mixed",
+    "h": "Implant systems we use",
+    "blocks": [
+     {
+      "type": "text",
+      "h": "",
+      "p": [
+       "Not every mouth needs the same implant. We offer several trusted implant systems, so the implant can be matched to your bone, the position of the tooth, your timeline and your budget. We explain the options and recommend one after your CBCT scan."
+      ]
+     },
+     {
+      "type": "pair",
+      "items": [
+       [
+        "Nobel Biocare NobelActive",
+        [
+         "NobelActive is a premium implant from Nobel Biocare, one of the world’s best-known implant companies. Its tapered body and expanding thread design help it grip firmly even in soft bone or in a fresh extraction socket. This high initial stability makes it a strong choice for immediate implants and for front teeth, where natural-looking gums and bone matter most. A narrow 3.0 mm version is available for small spaces, such as missing lower front teeth.",
+         "Best for: front teeth, immediate implants after extraction, soft bone and narrow spaces."
+        ]
+       ],
+       [
+        "Nobel Biocare NobelReplace",
+        [
+         "NobelReplace is a well-established tapered implant from Nobel Biocare with a simple, predictable placement protocol. It suits a wide range of cases, from a single missing tooth to several implants supporting a bridge, in both healed and fresh sites.",
+         "Best for: single and multiple teeth in most bone types, where a proven premium system is preferred."
+        ]
+       ],
+       [
+        "Brident implants",
+        [
+         "Brident implants are a reliable option for patients who want a dependable implant at a more accessible cost. We’ll explain how they compare with the other systems for your case.",
+         "Best for: patients looking for a value option for single or multiple teeth."
+        ]
+       ],
+       [
+        "Korean implant systems",
+        [
+         "Korean implant systems are widely used in India and around the world. They combine modern surface treatments and thread designs with good clinical results at a moderate cost.",
+         "Best for: a balance of quality and value, for single teeth, bridges and full-mouth cases."
+        ]
+       ],
+       [
+        "Israeli implant systems",
+        [
+         "Israeli implant systems are known for practical designs that achieve good stability in many bone types, at a cost-effective price.",
+         "Best for: budget-conscious treatment without compromising careful planning."
+        ]
+       ]
+      ]
+     },
+     {
+      "type": "table",
+      "h": "",
+      "head": [
+       "",
+       "Nobel Biocare (NobelActive, NobelReplace)",
+       "Korean and Israeli systems",
+       "Brident"
+      ],
+      "rows": [
+       [
+        "Category",
+        "Premium",
+        "Mid-range and value",
+        "Value"
+       ],
+       [
+        "Research and track record",
+        "Extensive long-term clinical research",
+        "Good clinical results, widely used",
+        "Established option"
+       ],
+       [
+        "Best suited to",
+        "Front teeth, immediate implants, soft bone",
+        "Most routine cases",
+        "Routine cases on a budget"
+       ],
+       [
+        "Cost",
+        "Higher",
+        "Moderate",
+        "More accessible"
+       ]
+      ]
+     },
+     {
+      "type": "text",
+      "h": "",
+      "p": [
+       "Whichever system you choose, the planning, CBCT scan, sterilisation and care are the same."
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "h": "Single and multiple tooth replacement",
+    "p": [
+     "Single tooth: one implant replaces one missing tooth with a crown on top. The neighbouring teeth aren’t touched, so they stay healthy and intact.",
+     "Multiple teeth: when several teeth are missing next to each other, two or more implants can support a fixed bridge. For example, two implants can hold three or four teeth, so you need fewer implants than missing teeth. Teeth missing in different parts of the mouth can each be replaced with their own implant."
+    ]
+   },
+   {
+    "type": "text",
+    "h": "Full-mouth implant rehabilitation",
+    "p": [
+     "If all or most of your teeth are missing or can’t be saved, a full set of fixed teeth can be supported on four to six implants per jaw. These teeth don’t come out, don’t cover the palate and let you chew with confidence, unlike a removable denture. In suitable cases, temporary fixed teeth can be attached soon after the implants are placed, with the final teeth fitted once the implants have bonded with the bone. Each case is planned with a CBCT scan so the implants go where the bone is strongest. See full mouth rehabilitation for more."
     ]
    },
    {
@@ -1412,6 +1540,26 @@ export const treatmentDocs = {
    [
     "How do I book an implant consultation?",
     "Call or WhatsApp either clinic. Both are open Monday to Saturday, 10:00 AM to 7:30 PM."
+   ],
+   [
+    "Which implant brands do you use?",
+    "We offer Nobel Biocare NobelActive and NobelReplace, Brident implants, and Korean and Israeli implant systems. We recommend one after your CBCT scan."
+   ],
+   [
+    "Is a premium implant better than a value implant?",
+    "Premium systems such as Nobel Biocare have extensive long-term research and suit demanding cases like front teeth and immediate implants. Value systems work well in many routine cases. Careful planning matters as much as the brand."
+   ],
+   [
+    "What is NobelActive used for?",
+    "It is designed for high stability in soft bone and fresh extraction sockets, so it is often chosen for front teeth and immediate implants."
+   ],
+   [
+    "Can one implant replace two teeth?",
+    "Two implants can often support a bridge of three or four teeth, so you may need fewer implants than missing teeth."
+   ],
+   [
+    "Can I get fixed teeth instead of dentures?",
+    "Yes. Four to six implants per jaw can support a full set of fixed teeth that don’t come out."
    ]
   ]
  },
@@ -2143,15 +2291,34 @@ export const treatmentDocs = {
  },
  "invisalign": {
   "fullName": "Invisalign Aligners",
-  "seoTitle": "Invisalign Provider in Bengaluru | Dr. Bobby Thomas",
-  "meta": "Invisalign clear aligners in Bengaluru, planned by an MDS orthodontist and Invisalign provider at our Domlur and Magrath Road clinics.",
-  "keywords": [],
-  "heading": "Invisalign in Bengaluru",
+  "seoTitle": "Invisalign in Bangalore | Clear Aligners & Smile Correction",
+  "meta": "Straighten your teeth discreetly with Invisalign and clear aligners in Bangalore. Explore personalised digital smile planning at Dr Bobby Thomas Dental & Implant Centre.",
+  "keywords": [
+   "Invisalign Bangalore",
+   "Invisalign dentist in Bangalore",
+   "clear aligners Bangalore",
+   "invisible braces Bangalore",
+   "teeth straightening Bangalore",
+   "Invisalign Ashok Nagar",
+   "Invisalign MG Road",
+   "Invisalign Domlur"
+  ],
+  "heading": "Invisalign Treatment in Bangalore – Straighten Your Teeth Without Braces",
   "intro": [
-   "Straighten your teeth with clear, removable aligners at our EGL, Domlur and Magrath Road clinics. Invisalign is almost invisible, comfortable to wear and planned by an orthodontist, not by software alone.",
+   "Dreaming of a beautifully aligned smile without traditional metal braces? Invisalign clear aligners offer a discreet, comfortable and convenient way to straighten your teeth.",
    "Suits teenagers and adults"
   ],
   "sections": [
+   {
+    "type": "text",
+    "h": "About Invisalign treatment",
+    "p": [
+     "At Dr Bobby Thomas Dental & Implant Centre, Bangalore, we offer personalised Invisalign and clear aligner treatment using digital dental assessment and treatment planning. Clear aligners are designed to gradually move teeth into their desired positions while allowing you to maintain your everyday lifestyle.",
+     "Whether you have crowded teeth, gaps, spacing, mild bite irregularities or teeth that have shifted over time, clear aligner treatment may help improve your smile and dental alignment.",
+     "Our treatment planning considers not just straight teeth, but also bite balance, facial aesthetics, gum health and long-term dental stability. Each treatment is customised to the individual’s dental condition and smile goals.",
+     "Take the first step towards a confident smile with a personalised Invisalign consultation in Bangalore."
+    ]
+   },
    {
     "type": "text",
     "h": "How Invisalign straightens teeth",
@@ -2396,7 +2563,7 @@ export const treatmentDocs = {
    ],
    [
     "Who is an Invisalign provider near me in Bengaluru?",
-    "Our orthodontist, an Invisalign provider, treats patients at our Domlur and Magrath Road clinics."
+    "Our orthodontist, an Invisalign provider, treats patients at our Domlur and MG Road clinics."
    ],
    [
     "Can I get a second opinion on my aligner plan?",
@@ -2454,8 +2621,8 @@ export const treatmentDocs = {
  },
  "pediatric-dentistry": {
   "fullName": "Pediatric Dentistry",
-  "seoTitle": "Pediatric Dentist in Bengaluru | Dr. Bobby Thomas",
-  "meta": "Gentle children’s dentistry in Bengaluru: first visits, check-ups, fluoride, sealants, fillings and kids’ root canals at our Domlur and Magrath Road clinics.",
+  "seoTitle": "Pediatric Dentist in Bengaluru | Children’s Dentist near MG Road | Dr. Bobby Thomas",
+  "meta": "Gentle children’s dentistry in Bengaluru: first visits, check-ups, fluoride, sealants, fillings and kids’ root canals at our Domlur and MG Road clinics.",
   "keywords": [],
   "heading": "Children’s Dentist in Bengaluru",
   "intro": [
@@ -2582,6 +2749,53 @@ export const treatmentDocs = {
       "Habit guidance",
       "Help with thumb-sucking and tongue thrusting"
      ]
+    ]
+   },
+   {
+    "type": "mixed",
+    "h": "Our children’s dental services",
+    "blocks": [
+     {
+      "type": "pair",
+      "items": [
+       [
+        "Children’s dental check-ups",
+        [
+         "Regular check-ups every six months keep your child’s teeth healthy and help them feel at home in the dental chair. We check each tooth, the gums, the bite and how the jaws are growing, using low-radiation handheld X-rays only when needed. Small problems found early are quick and gentle to treat."
+        ]
+       ],
+       [
+        "Milk teeth fillings",
+        [
+         "Cavities in baby teeth can grow quickly, because their enamel is thinner than adult teeth. We repair them with tooth-coloured fillings, gently and with the area numbed when needed. Treating milk teeth matters: they help children chew, speak clearly and hold space for the adult teeth."
+        ]
+       ],
+       [
+        "Preventive orthodontics",
+        [
+         "Some bite and spacing problems can be prevented or reduced before they become serious. Space maintainers hold room for adult teeth when a baby tooth is lost early. Simple appliances can guide the jaws and teeth while they are still growing, which can make later braces shorter or unnecessary."
+        ]
+       ],
+       [
+        "Fluoride treatments",
+        [
+         "A quick, painless fluoride varnish painted onto the teeth strengthens enamel and helps protect against decay. It is especially helpful for children who get cavities easily. Combined with pit and fissure sealants on the back teeth, it is one of the most effective ways to prevent cavities."
+        ]
+       ],
+       [
+        "Habit correction",
+        [
+         "Thumb-sucking, finger-sucking, tongue thrusting and mouth breathing that continue beyond the early years can push teeth out of position and affect jaw growth. We use gentle advice and, if needed, a habit-breaking appliance to help your child stop."
+        ]
+       ],
+       [
+        "Early orthodontic assessment",
+        [
+         "An orthodontic check around age 7 can spot crowding, crossbites, overbites and jaw growth problems early. Most children won’t need treatment straight away, but early guidance at the right time can lead to simpler, quicker treatment later. See orthodontics and dentofacial care."
+        ]
+       ]
+      ]
+     }
     ]
    },
    {
@@ -2793,6 +3007,14 @@ export const treatmentDocs = {
    [
     "How do I book my child’s appointment?",
     "Call or WhatsApp either clinic. Both are open Monday to Saturday, 10:00 AM to 7:30 PM."
+   ],
+   [
+    "What is preventive orthodontics?",
+    "Treatment that stops bite and spacing problems from getting worse while a child is growing, such as space maintainers or simple jaw-guiding appliances."
+   ],
+   [
+    "How often does my child need fluoride treatment?",
+    "Usually every six months at the check-up, or more often if your child has a high risk of cavities."
    ]
   ]
  },
@@ -4137,190 +4359,119 @@ export const treatmentDocs = {
  },
  "pre-wedding-smile": {
   "fullName": "Pre-Wedding Smile Makeover",
-  "seoTitle": "Pre-Wedding Smile Makeover in Bengaluru",
-  "meta": "Look your best on your wedding day. Pre-wedding smile makeovers in Bengaluru: whitening, smile design, aligners, veneers and polishing, planned to your date.",
-  "keywords": [],
-  "heading": "Pre-Wedding Smile Makeover in Bengaluru",
+  "seoTitle": "Pre-Wedding Smile Packages in Bangalore | Dr Bobby Thomas",
+  "meta": "Pre-wedding smile packages in Bangalore from ₹8,000: scaling, polishing, whitening and deep cleaning at our Domlur and Magrath Road clinics.",
+  "keywords": [
+   "pre-wedding smile Bangalore",
+   "bridal smile makeover Bangalore",
+   "teeth whitening before wedding Bangalore",
+   "pre-wedding dental package Domlur",
+   "smile makeover Magrath Road",
+   "wedding smile MG Road"
+  ],
+  "heading": "Your Wedding Day, Your Perfect Smile",
   "intro": [
-   "A beautiful smile for your most photographed day, at our EGL, Domlur and Magrath Road clinics. For brides, grooms and the whole wedding party, we plan treatment backwards from your wedding date, so everything is finished, settled and camera-ready in time.",
-   "Whitening, smile design, aligners, veneers and polishing",
-   "A plan timed to your wedding date"
+   "Pre-Wedding Smiles: your wedding memories deserve a smile that shines.",
+   "Your wedding photos will be looked at for a lifetime. At Dr Bobby Thomas Dental & Implant Centre, Bangalore, backed by 30+ years of advanced dentistry, we help brides, grooms and their families get a brighter, healthier smile before the big day.",
+   "Our pre-wedding smile packages combine professional cleaning, gum care and teeth whitening in one simple plan. Choose the package that suits your smile, from a quick refresh to a complete smile and oral wellness check."
   ],
   "sections": [
    {
-    "type": "table",
-    "h": "Treatments for your big day",
-    "head": [
-     "Treatment",
-     "What it does",
-     "Time needed"
-    ],
-    "rows": [
-     [
-      "Teeth cleaning and polishing",
-      "Removes tartar and stains for a fresh, healthy smile",
-      "1 visit"
-     ],
-     [
-      "Teeth whitening",
-      "Brightens your natural shade",
-      "1–2 visits"
-     ],
-     [
-      "Smile design",
-      "Plans shape, size and shade around your face",
-      "1–2 visits to plan"
-     ],
-     [
-      "Veneers",
-      "Fix chips, gaps, stains and uneven teeth",
-      "2–3 visits over 2–3 weeks"
-     ],
-     [
-      "Tooth-coloured bonding",
-      "Repairs small chips and gaps quickly",
-      "1 visit"
-     ],
-     [
-      "Invisalign",
-      "Straightens teeth almost invisibly, and comes out for photos",
-      "3–18 months"
-     ],
-     [
-      "Gum reshaping",
-      "Evens out a gummy or uneven gum line",
-      "1 visit, plus healing"
-     ]
-    ]
-   },
-   {
     "type": "mixed",
-    "h": "Your wedding smile timeline",
+    "h": "Pre-wedding smile packages",
     "blocks": [
      {
-      "type": "table",
-      "h": "",
-      "head": [
-       "When",
-       "What to do"
-      ],
-      "rows": [
+      "type": "pair",
+      "items": [
        [
-        "12+ months before",
-        "Book a consultation. Start aligners if your teeth need straightening"
+        "Radiant Smile Care: ₹8,000",
+        [
+         "Our essential package for a quick smile refresh. Professional scaling removes tartar and plaque, polishing smooths away surface stains, and one session of teeth whitening brightens your smile for the photos.",
+         "Includes: Professional scaling; professional polishing; teeth whitening (1 session).",
+         "Best for: A brighter, fresher wedding smile."
+        ]
        ],
        [
-        "6 months before",
-        "Finish any fillings, root canals or gum treatment. Plan veneers or bonding"
+        "Advanced Oral Wellness: ₹10,000",
+        [
+         "For couples who want healthier gums as well as a brighter smile. Advanced periodontal care deep-cleans below the gumline to calm bleeding or swollen gums, followed by professional polishing and one session of teeth whitening.",
+         "Includes: Advanced periodontal care (deep cleaning for gum health); professional polishing; teeth whitening (1 session).",
+         "Best for: Healthier gums and a brighter smile."
+        ]
        ],
        [
-        "2–3 months before",
-        "Veneers or bonding, so there’s time to settle and adjust"
-       ],
-       [
-        "3–4 weeks before",
-        "Teeth whitening"
-       ],
-       [
-        "1–2 weeks before",
-        "Final cleaning and polishing"
-       ],
-       [
-        "Wedding week",
-        "Avoid new treatment. Go easy on tea, coffee and red wine"
+        "Signature Wedding Smile: ₹11,500",
+        [
+         "Our most complete package. Along with deep cleaning for gum health, you get a TMJ evaluation of your jaw, muscles and bite, a comprehensive oral cancer screening, an AI-powered dental scan with a personalised report, and a preventive care plan with smile guidance to keep your smile healthy long after the wedding.",
+         "Includes: Advanced periodontal care (deep cleaning for gum health); TMJ evaluation (jaw, muscle and bite assessment); oral cancer evaluation (comprehensive screening); AI-powered dental scan and personalised report; personalised preventive care plan and smile guidance.",
+         "Best for: A complete smile and oral health check before the wedding."
+        ]
        ]
-      ]
-     },
-     {
-      "type": "text",
-      "h": "",
-      "p": [
-       "Short on time? Even 2 to 4 weeks is enough for a cleaning, whitening and bonding."
       ]
      }
     ]
    },
    {
-    "type": "steps",
-    "h": "How your makeover is planned",
+    "type": "list",
+    "h": "Why a pre-wedding smile",
+    "style": "check",
     "items": [
-     [
-      "Consultation",
-      "your wedding date, the look you want and an examination."
-     ],
-     [
-      "Smile analysis",
-      "photos and a 3D scan, to see how your smile suits your face."
-     ],
-     [
-      "Personal plan",
-      "the treatments, the order and a schedule that ends before your wedding, explained in our patient education room."
-     ],
-     [
-      "Health first",
-      "any cavities or gum problems are treated first."
-     ],
-     [
-      "Cosmetic treatment",
-      "whitening, bonding, veneers or aligners, step by step."
-     ],
-     [
-      "Final polish",
-      "a last cleaning and check in the week or two before the wedding."
-     ]
+     "Enhance your smile: cleaner, whiter teeth that look natural, not artificial.",
+     "Look confident in every photo: from the engagement shoot to the reception, smile freely in every picture.",
+     "Keep your gums, bite and smile healthy: our care goes beyond looks, protecting your oral health for the years ahead."
     ]
    },
    {
     "type": "text",
-    "h": "Not just for the couple",
+    "h": "When to book",
     "p": [
-     "Parents, siblings and friends in the wedding party can plan treatment too. Booking together makes scheduling easier."
+     "Book your pre-wedding smile consult at least 4 to 6 weeks before the wedding. This leaves time for deep cleaning to settle the gums, for whitening, and for any extra treatment your dentist recommends. Planning a bigger smile makeover, such as aligners or veneers? Start 3 to 6 months ahead."
     ]
    }
   ],
   "faqs": [
    [
-    "How early should I start before my wedding?",
-    "Ideally 6 to 12 months ahead, especially if you need straightening. A cleaning and whitening can be done in the last month."
+    "How much does a pre-wedding smile package cost?",
+    "Our packages are ₹8,000 (Radiant Smile Care), ₹10,000 (Advanced Oral Wellness) and ₹11,500 (Signature Wedding Smile)."
    ],
    [
-    "Can I straighten my teeth before my wedding?",
-    "Often, yes. Mild cases with Invisalign can take 3 to 6 months. Aligners can also be removed for photos."
+    "Which package should I choose?",
+    "Radiant Smile Care suits a quick refresh. Choose Advanced Oral Wellness if your gums bleed or feel swollen, and Signature Wedding Smile for a complete smile and oral health check."
    ],
    [
-    "When should I whiten my teeth before the wedding?",
-    "About 3 to 4 weeks before, so any sensitivity settles and the shade stabilises."
+    "Is teeth whitening included?",
+    "Yes. The Radiant Smile Care and Advanced Oral Wellness packages include one session of teeth whitening."
    ],
    [
-    "Can veneers be done quickly?",
-    "Ceramic veneers usually take 2 to 3 weeks. Composite bonding can often be done in one visit."
+    "How long before the wedding should I start?",
+    "Ideally 4 to 6 weeks before, so your gums have healed and your whitening has settled in time for the photos."
    ],
    [
-    "Is whitening safe for brides and grooms?",
-    "Yes, when supervised by a dentist. Some temporary sensitivity is common and settles in a day or two."
+    "Can the groom and family members book too?",
+    "Yes. Our pre-wedding packages are for brides, grooms and anyone in the wedding party."
    ],
    [
-    "What if I only have a few weeks?",
-    "A cleaning, polishing, whitening and bonding of small chips can make a visible difference in 2 to 4 weeks."
+    "Is deep cleaning painful?",
+    "Most people feel only mild sensitivity. We use local anaesthetic where needed to keep you comfortable."
    ],
    [
-    "Can my family members book too?",
-    "Yes. We can plan treatment for the whole wedding party."
+    "What is an AI-powered dental scan?",
+    "A digital scan of your teeth and gums, analysed to create a personalised report on your oral health. It is part of the Signature Wedding Smile package."
    ],
    [
-    "How do you keep treatment safe and sterile?",
-    "We sterilise every instrument in a Class B autoclave and follow internationally recommended infection-control protocols."
+    "Where are your clinics?",
+    "We have two centres in Bangalore: Garuda Mall, Magrath Road Centre and EGL, Domlur Centre."
    ]
   ]
  },
  "laser-microscopic-dentistry": {
   "fullName": "Laser & Microscopic Dentistry",
-  "seoTitle": "Laser & Microscope Dentistry in Bengaluru",
-  "meta": "Laser gum treatment and microscope root canals in Bengaluru. More precise, more comfortable dentistry with less bleeding at our Domlur and Magrath Road clinics.",
+  "seoTitle": "Laser Dentistry in Bangalore | Advanced Dental Laser Treatment",
+  "meta": "Experience advanced laser dentistry in Bangalore for selected gum treatments and minimally invasive dental procedures at Dr Bobby Thomas Dental & Implant Centre.",
   "keywords": [],
-  "heading": "Laser & Microscopic Dentistry in Bengaluru",
+  "heading": "Advanced Laser Dentistry in Bangalore – Precision, Comfort and Modern Dental Care",
   "intro": [
-   "More precise, more comfortable treatment with a dental laser and a dental microscope at our EGL, Domlur and Magrath Road clinics. The laser treats soft tissue gently with less bleeding, and the microscope lets us see details invisible to the naked eye.",
+   "Experience the benefits of modern laser dentistry at Dr Bobby Thomas Dental & Implant Centre, Bangalore. Dental laser technology allows dentists to perform selected soft-tissue and gum procedures with precision and minimal tissue trauma.",
    "Laser treatment for gums and soft tissue",
    "Microscope-guided root canals and restorations"
   ],
@@ -4694,6 +4845,241 @@ export const treatmentDocs = {
    [
     "How do you keep treatment safe and sterile?",
     "We sterilise every instrument in a Class B autoclave and follow internationally recommended infection-control protocols."
+   ]
+  ]
+ },
+ "family-dental-care": {
+  "fullName": "Family Dental Care",
+  "seoTitle": "Family Dentist in Bengaluru | Domlur & MG Road | Dr. Bobby Thomas",
+  "meta": "Dental care for the whole family in Bengaluru: check-ups, cleaning, root canals, crowns, gum care and smile rehabilitation at our Domlur and MG Road clinics.",
+  "keywords": [],
+  "heading": "Family Dentist in Bengaluru",
+  "intro": [
+   "One trusted dental home for every member of your family, from grandparents to teenagers, at our EGL, Domlur and Magrath Road clinics. We look after your family’s teeth through every stage of life, with preventive care first and gentle treatment when it’s needed.",
+   "Care for all ages under one roof",
+   "Family appointments planned together",
+   "Two central clinics, open Monday to Saturday"
+  ],
+  "sections": [
+   {
+    "type": "mixed",
+    "h": "Why choose a family dentist?",
+    "blocks": [
+     {
+      "type": "pair",
+      "items": [
+       [
+        "One clinic, everyone’s records",
+        [
+         "Your family’s dental history is in one place, so patterns such as gum problems or crowding that run in families are spotted early."
+        ]
+       ],
+       [
+        "Convenient visits",
+        [
+         "Book back-to-back appointments for the whole family on the same day."
+        ]
+       ],
+       [
+        "Care that grows with you",
+        [
+         "We see children through their growing years, adults through busy working life, and older family members through the changes that come with age."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "type": "mixed",
+    "h": "Our family dental services",
+    "blocks": [
+     {
+      "type": "pair",
+      "items": [
+       [
+        "Regular dental check-ups",
+        [
+         "A check-up every six months is the simplest way to keep your family’s teeth healthy. We examine the teeth, gums, bite and soft tissues, screen for oral cancer, and take digital X-rays when needed. Problems found early are smaller, simpler and less costly to treat."
+        ]
+       ],
+       [
+        "Scaling and polishing",
+        [
+         "Even with good brushing, plaque hardens into tartar that only a professional cleaning can remove. Scaling clears tartar from above and just below the gum line, and polishing removes surface stains from tea, coffee and tobacco. Your teeth feel smooth and fresh, and your gums are protected. See teeth cleaning and scaling."
+        ]
+       ],
+       [
+        "Root canal treatment",
+        [
+         "When decay or injury reaches the nerve of a tooth, a root canal removes the infection, stops the pain and saves the natural tooth. Our endodontists use a dental microscope for precise, comfortable treatment. See root canal treatment."
+        ]
+       ],
+       [
+        "Crowns and bridges",
+        [
+         "A crown protects a weak, cracked or root-canal-treated tooth. A bridge replaces a missing tooth using the teeth on either side. We make both in metal, PFM or zirconia, designed from a digital scan for an accurate fit. See crowns and bridges."
+        ]
+       ],
+       [
+        "Gum care",
+        [
+         "Healthy gums hold your teeth in place for life. We treat bleeding, swollen and receding gums, from a simple cleaning for early gingivitis to deep cleaning and laser-assisted therapy for gum disease. See gum and periodontal therapy."
+        ]
+       ],
+       [
+        "Smile rehabilitation",
+        [
+         "Worn, chipped, discoloured or missing teeth can affect how you eat and how you feel about your smile. Smile rehabilitation combines treatments such as veneers, crowns, whitening and implants into one plan to restore both function and appearance. See veneers and smile rehabilitation."
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "h": "Dental care at every age",
+    "head": [
+     "Age group",
+     "What we focus on"
+    ],
+    "rows": [
+     [
+      "Children (0–12)",
+      "First visits, fluoride, sealants, milk teeth fillings, habit correction, early orthodontic checks"
+     ],
+     [
+      "Teenagers (13–19)",
+      "Cavity prevention, braces or aligners, wisdom tooth monitoring, sports mouthguards"
+     ],
+     [
+      "Adults (20–59)",
+      "Check-ups and cleaning, fillings, root canals, crowns, gum care, cosmetic treatment"
+     ],
+     [
+      "Older adults (60+)",
+      "Gum health, worn teeth, crowns and bridges, implants or dentures, dry mouth, oral cancer screening"
+     ]
+    ]
+   },
+   {
+    "type": "list",
+    "h": "Technology for the whole family",
+    "items": [
+     "Scano Air AI screening: a quick, contactless check that produces a digital oral health report",
+     "AI-assisted digital X-rays: fast, low-radiation images, which matters for children",
+     "3D oral scanner: digital impressions with no uncomfortable trays",
+     "Dental microscope: precise root canal treatment",
+     "CBCT 3D imaging: for implants, wisdom teeth and complex cases",
+     "Patient education room: where we explain your family’s findings and options on screen"
+    ],
+    "style": "check"
+   },
+   {
+    "type": "steps",
+    "h": "What happens at a family visit",
+    "items": [
+     [
+      "Health history",
+      "medicines, conditions and concerns for each family member."
+     ],
+     [
+      "Examination",
+      "teeth, gums, bite and soft tissues."
+     ],
+     [
+      "Screening and X-rays",
+      "only where needed."
+     ],
+     [
+      "Cleaning",
+      "scaling and polishing, if due."
+     ],
+     [
+      "Plan",
+      "a clear plan for each person, explained together, with the next check-up dates."
+     ]
+    ]
+   },
+   {
+    "type": "list",
+    "h": "Keeping your family’s teeth healthy at home",
+    "items": [
+     "Everyone brushes twice a day with fluoride toothpaste. Help children until they are about 7 or 8.",
+     "Clean between the teeth daily with floss or interdental brushes.",
+     "Keep sweets and sugary drinks to mealtimes.",
+     "Drink water between meals.",
+     "Replace toothbrushes every three months.",
+     "Book family check-ups every six months."
+    ],
+    "style": "check"
+   }
+  ],
+  "faqs": [
+   [
+    "What is a family dentist?",
+    "A dentist who looks after patients of all ages, so the whole family can be cared for at one clinic."
+   ],
+   [
+    "Do you treat children and older adults?",
+    "Yes. We care for children, teenagers, adults and older patients at both clinics."
+   ],
+   [
+    "Can we book appointments for the whole family together?",
+    "Yes. We can arrange back-to-back appointments for family members on the same day."
+   ],
+   [
+    "How often should my family see the dentist?",
+    "Every six months for most people. Some family members may need more frequent visits, for example during braces or gum treatment."
+   ],
+   [
+    "What does a family dental check-up include?",
+    "An examination of the teeth, gums, bite and soft tissues, oral cancer screening, X-rays if needed, and advice for home care."
+   ],
+   [
+    "Do you offer teeth cleaning for the whole family?",
+    "Yes. We offer scaling and polishing for adults and gentle cleaning for children."
+   ],
+   [
+    "Can you treat a toothache on the same day?",
+    "Call the nearest clinic and describe the problem. We’ll advise you and arrange the earliest available appointment."
+   ],
+   [
+    "Do you do root canals for children?",
+    "Yes. Baby teeth with deep decay can be saved with a pulpotomy or pulpectomy, which are root canal treatments for children."
+   ],
+   [
+    "Do you offer crowns and bridges?",
+    "Yes. We make crowns and bridges in metal, PFM and zirconia, designed from a digital scan."
+   ],
+   [
+    "Do you treat gum problems?",
+    "Yes. We treat everything from bleeding gums to advanced gum disease, including deep cleaning and laser-assisted gum therapy."
+   ],
+   [
+    "What is smile rehabilitation?",
+    "A combination of treatments, such as veneers, crowns, whitening and implants, planned together to restore the look and function of your smile."
+   ],
+   [
+    "Do you provide dental care for elderly family members?",
+    "Yes. We help with gum health, worn teeth, crowns, bridges, implants, dentures and oral cancer screening."
+   ],
+   [
+    "How do you make visits comfortable for nervous family members?",
+    "We explain every step, go at your pace, numb sensitive areas and agree a signal for breaks."
+   ],
+   [
+    "Is there a family dentist near Domlur or MG Road?",
+    "Yes. We see families at our EGL, Domlur clinic and our Magrath Road clinic, opposite Garuda Mall."
+   ],
+   [
+    "How do you keep treatment safe and sterile?",
+    "We sterilise every instrument in a Class B autoclave and follow internationally recommended infection-control protocols."
+   ],
+   [
+    "How do I book a family appointment?",
+    "Call or WhatsApp either clinic. Both are open Monday to Saturday, 10:00 AM to 7:30 PM."
    ]
   ]
  }

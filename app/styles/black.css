@@ -7,7 +7,7 @@
   --accent: #C9A45C; --accent-ink: #100E0A; --accent-soft: #111111; --blush: #111111;
   --cocoa: #C9A45C; --cocoa-hover: #DCC084; --sand: #C9A45C; --sand-hover: #D8B976; --caramel: #D6D1C7; --espresso: #050505;
   --line: rgba(244,241,234,.11); --line-strong: rgba(244,241,234,.22);
-  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 18px 40px -18px rgba(0,0,0,.8);
+  --shadow: none;
   color-scheme: dark;
 }
 .sh { --ink: rgba(203,174,116,.42) !important; }
@@ -33,7 +33,7 @@
 .ab3-band li + li { border-color: rgba(203,174,116,.28); }
 
 /* warm gradients become a low gold light on black */
-.cta-band, .final { background: radial-gradient(120% 90% at 50% 100%, rgba(203,174,116,.2), rgba(203,174,116,0) 65%), #0C0C0C; border-top: 1px solid rgba(203,174,116,.4); }
+.cta-band, .final { background: #0C0C0C; border-top: 1px solid rgba(203,174,116,.4); }
 .cta-band .lead, .final .lead { color: var(--text); }
 .cta-band .eyebrow, .final .eyebrow { background: rgba(203,174,116,.12); }
 .site-footer { background: #070707; border-top: 1px solid var(--line); }
@@ -72,10 +72,9 @@ body { background: linear-gradient(180deg, #0A0A0A, #100E0A 50%, #0A0A0A); }
 .ab3-band li + li { border-color: var(--edge); }
 .ab3-band .n, .why-years .big, .why-rows .n { color: var(--mist); }
 .why-years .big sup { color: var(--sand); }
-.cta-band, .final { background: radial-gradient(70% 90% at 18% 100%, rgba(120,116,108,.3), transparent 70%), radial-gradient(70% 90% at 84% 100%, rgba(90,88,84,.26), transparent 70%), #0C0C0C; border-top-color: var(--edge); }
+.cta-band, .final { background: #0C0C0C; border-top-color: var(--edge); }
 .cta-band .eyebrow, .final .eyebrow { background: var(--veil); }
 
-.em { color: #D6D1C7; }
 .eyebrow { background: var(--veil); border-color: var(--edge); color: var(--mist); }
 .eyebrow::before { background: var(--sand); }
 .foot-grid h4 { background: var(--veil); color: var(--mist); }
@@ -94,4 +93,3 @@ body { background: linear-gradient(180deg, #0A0A0A, #100E0A 50%, #0A0A0A); }
 
 /* neutral veils and rules: white on black reads brighter than the tinted ones, so they stay faint */
 :root { --veil: rgba(255,255,255,.06); --edge: rgba(255,255,255,.13); --line: rgba(255,255,255,.1); --line-strong: rgba(255,255,255,.2); }
-.em { color: #D9C08C; }

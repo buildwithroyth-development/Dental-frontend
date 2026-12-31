@@ -29,7 +29,6 @@ export function WhyBobby() {
     <section className="section alt" id="why" aria-labelledby="why-h">
       <div className="wrap why-grid">
         <div className="why-head">
-          <span className="eyebrow" data-reveal="">WHY DR. BOBBY THOMAS</span>
           <h2 id="why-h" className="split h2" data-reveal=""><SplitWords>Small details that make <span className="em">every visit easier.</span></SplitWords></h2>
           <p className="why-note" data-reveal="">Two central clinics, 30+ years of experience and a team of specialists, planned around your time.</p>
           <div className="actions" data-reveal="">

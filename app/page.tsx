@@ -1,4 +1,3 @@
-import { Opener } from "@/components/shared/Opener";
 import { Hero } from "@/components/home/Hero";
 import { Treatments } from "@/components/home/Treatments";
 import { PreWedding } from "@/components/home/PreWedding";
@@ -23,7 +22,6 @@ import { clinics, faqs } from "@/lib/site";
 export default function Home() {
   return (
     <main id="main" data-page="home">
-      <Opener />
       <Hero />
       <Treatments />
       <PreWedding />

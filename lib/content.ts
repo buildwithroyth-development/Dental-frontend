@@ -1116,7 +1116,8 @@ const earlierDetails = {
 /* The clinic's treatment pages document replaces the earlier text and adds the new pages. */
 export const treatmentDetails: Record<string, TreatmentDetail> = { ...earlierDetails, ...treatmentDocs };
 
-export type DoctorDetail = { featured: boolean; bio: string[]; quals?: string[]; interests?: string[] };
+/* `heading` to `faqs` come from the clinic's doctor profiles document */
+export type DoctorDetail = { featured: boolean; bio: string[]; quals?: string[]; interests?: string[]; heading?: string; line?: string; seoTitle?: string; meta?: string; faqs?: [string, string][] };
 
 export const doctorDetails: Record<string, DoctorDetail> = {
   "bobby-thomas": {
@@ -1147,58 +1148,257 @@ export const doctorDetails: Record<string, DoctorDetail> = {
   },
   "pranav": {
     "featured": false,
-    "bio": [],
+    "heading": "Dr. Pranav Pradeep, Orthodontist in Bengaluru",
+    "line": "Orthodontist · MDS (Orthodontics and Dentofacial Orthopaedics) · Invisalign Provider · 10 years of experience",
+    "seoTitle": "Dr. Pranav Pradeep, Orthodontist & Invisalign Provider in Bengaluru",
+    "meta": "Dr. Pranav Pradeep is an MDS orthodontist and Invisalign provider with 10 years’ experience, treating braces and clear aligners in Domlur and MG Road, Bengaluru.",
+    "bio": [
+      "Dr. Pranav Pradeep is an orthodontist at Dr. Bobby Thomas Dental & Implant Centre with 10 years of experience in straightening teeth and correcting bites. He holds an MDS in Orthodontics and Dentofacial Orthopaedics and is a certified Invisalign provider.",
+      "Dr. Pranav treats children, teenagers and adults with metal braces, ceramic braces and clear aligners. He plans every case with a 3D oral scan and X-rays, looking at the teeth, jaws and face together so the result is healthy, stable and natural-looking. For children, he offers early orthodontic assessments to spot jaw and bite problems while they are still easy to guide.",
+      "He believes good orthodontics starts with clear explanations. Before treatment begins, he shows each patient how their teeth are expected to move and talks them through the options, timeline and aftercare."
+    ],
     "quals": [
-      "MDS (Orthodontics and Dentofacial Orthopedics)",
-      "Invisalign Provider"
+      "MDS, Orthodontics and Dentofacial Orthopaedics",
+      "Certified Invisalign Provider"
+    ],
+    "interests": [
+      "Metal and ceramic braces",
+      "Invisalign clear aligners",
+      "Early orthodontic assessment for children",
+      "Bite correction: overbite, underbite, crossbite and open bite",
+      "Dentofacial orthopaedics and jaw growth guidance",
+      "Retainers and relapse correction"
+    ],
+    "faqs": [
+      [
+        "What does an orthodontist do?",
+        "An orthodontist specialises in straightening teeth and correcting bite and jaw problems with braces, aligners and other appliances."
+      ],
+      [
+        "Is Dr. Pranav Pradeep an Invisalign provider?",
+        "Yes. He is a certified Invisalign provider and plans every aligner case himself."
+      ],
+      [
+        "Does Dr. Pranav treat children?",
+        "Yes. He sees children for early orthodontic checks, usually around age 7, and treats children, teenagers and adults."
+      ],
+      [
+        "How do I book an appointment with Dr. Pranav Pradeep?",
+        "Call or WhatsApp either clinic and ask for an orthodontic consultation with Dr. Pranav."
+      ]
     ]
   },
   "saad-ahmed": {
     "featured": false,
+    "heading": "Dr. Saad Ahmed, Resident Dentist in Bengaluru",
+    "line": "Resident Dentist · BDS · Fellowship in Endodontics · 3 years of experience",
+    "seoTitle": "Dr. Saad Ahmed, Dentist (Fellowship in Endodontics), Bengaluru",
+    "meta": "Dr. Saad Ahmed is a resident dentist with a fellowship in endodontics and 3 years’ experience in root canals and general dentistry in Domlur and MG Road, Bengaluru.",
     "bio": [
-      "Dr. Saad Ahmed is a Resident Dentist with fellowship training in Endodontics, with a professional interest in the diagnosis and treatment of dental conditions affecting the inner structures of teeth.",
-      "This area of dentistry covers root canal treatment, management of tooth pain and procedures focused on preserving natural teeth."
+      "Dr. Saad Ahmed is a resident dentist at Dr. Bobby Thomas Dental & Implant Centre with 3 years of experience. He holds a BDS and a Fellowship in Endodontics, with a special interest in root canal treatment and saving natural teeth.",
+      "As a resident dentist, Dr. Saad looks after patients’ everyday dental needs, including check-ups, cleanings, fillings and treatment for toothache. His endodontic training means he can diagnose and treat infected or inflamed teeth with root canal treatment, using digital X-rays and the clinic’s dental microscope for precision.",
+      "Dr. Saad aims to make every visit gentle and reassuring. He takes time to explain each step, keeps treatment as comfortable as possible and makes sure patients understand how to care for their teeth afterwards."
     ],
     "quals": [
       "BDS",
       "Fellowship in Endodontics"
+    ],
+    "interests": [
+      "Root canal treatment",
+      "Check-ups and preventive care",
+      "Tooth-coloured fillings",
+      "Toothache and dental pain relief",
+      "Teeth cleaning and scaling",
+      "General dentistry for all ages"
+    ],
+    "faqs": [
+      [
+        "What is a resident dentist?",
+        "A dentist based at the clinic who looks after patients’ everyday dental care and coordinates with specialists when needed."
+      ],
+      [
+        "Does Dr. Saad Ahmed perform root canals?",
+        "Yes. With his fellowship in endodontics, he performs root canal treatment to save infected teeth."
+      ],
+      [
+        "Can I see Dr. Saad for a general check-up?",
+        "Yes. He handles check-ups, cleanings, fillings and everyday dental concerns."
+      ],
+      [
+        "How do I book an appointment with Dr. Saad Ahmed?",
+        "Call or WhatsApp either clinic and ask for an appointment with Dr. Saad."
+      ]
     ]
   },
   "aswathy": {
     "featured": false,
-    "bio": [],
+    "heading": "Dr. Aswathy Prabhu, Periodontist in Bengaluru",
+    "line": "Periodontist · MDS (Periodontology) · Certificate in Oral Implantology · 4 years of experience",
+    "seoTitle": "Dr. Aswathy Prabhu, Periodontist & Gum Specialist in Bengaluru",
+    "meta": "Dr. Aswathy Prabhu is an MDS periodontist with 4 years’ experience treating gum disease and gum health around implants in Domlur and MG Road, Bengaluru.",
+    "bio": [
+      "Dr. Aswathy Prabhu is a periodontist (gum specialist) at Dr. Bobby Thomas Dental & Implant Centre with 4 years of experience. She holds an MDS in Periodontology, a Certificate in Oral Implantology and an MBA in Healthcare Management.",
+      "Dr. Aswathy treats everything from bleeding gums and early gingivitis to advanced gum disease and receding gums. Her care includes deep cleaning, laser-assisted gum therapy, gum reshaping and long-term maintenance. With her training in implantology, she also looks after the health of the gums around dental implants, helping implants stay healthy for years.",
+      "She believes healthy gums are the foundation of every lasting smile. She takes time to explain how gum disease develops, how it affects overall health, and the simple daily habits that keep it under control."
+    ],
     "quals": [
-      "MDS Periodontology",
+      "MDS, Periodontology",
       "Certificate Course in Oral Implantology",
-      "MBA Healthcare Management"
+      "MBA, Healthcare Management"
+    ],
+    "interests": [
+      "Gum disease (gingivitis and periodontitis) treatment",
+      "Deep cleaning (scaling and root planing)",
+      "Laser-assisted gum therapy",
+      "Gum reshaping and treatment for receding gums",
+      "Gum care around dental implants",
+      "Periodontal maintenance"
+    ],
+    "faqs": [
+      [
+        "What is a periodontist?",
+        "A dentist with specialist training in the gums and the bone that supports the teeth."
+      ],
+      [
+        "When should I see a gum specialist?",
+        "If your gums bleed, are swollen or receding, if you have persistent bad breath, or if your teeth feel loose."
+      ],
+      [
+        "Does Dr. Aswathy treat gums around implants?",
+        "Yes. With her training in oral implantology, she treats and prevents gum problems around implants."
+      ],
+      [
+        "How do I book an appointment with Dr. Aswathy Prabhu?",
+        "Call or WhatsApp either clinic and ask for a gum consultation with Dr. Aswathy."
+      ]
     ]
   },
   "rajaram": {
     "featured": false,
+    "heading": "Dr. Rajaram S, Endodontist in Bengaluru",
+    "line": "Conservative Dentist and Endodontist · MDS · Microscopic Endodontics · 6 years of experience",
+    "seoTitle": "Dr. Rajaram S, Endodontist & Microscopic Root Canal Specialist, Bengaluru",
+    "meta": "Dr. Rajaram S is an MDS endodontist with 6 years’ experience in microscope root canal treatment and re-treatment in Domlur and MG Road, Bengaluru.",
     "bio": [
-      "Dr. Rajaram S is a conservative dentist and endodontist at our clinics.",
-      "This area of dentistry covers root canal treatment and the restoration of damaged teeth, with the aim of preserving natural teeth wherever possible."
+      "Dr. Rajaram S is a conservative dentist and endodontist at Dr. Bobby Thomas Dental & Implant Centre with 6 years of experience in saving natural teeth. He holds an MDS and specialises in microscopic endodontics: root canal treatment carried out under a dental microscope.",
+      "Working under high magnification, Dr. Rajaram can find hidden canals, fine cracks and calcified roots that are easily missed with the naked eye. This precision helps him treat complex molars, redo failed root canals and keep as much healthy tooth as possible. He also restores damaged teeth with fillings, inlays and crowns once the root canal is complete.",
+      "Dr. Rajaram’s focus is on comfortable, unhurried treatment. He makes sure the tooth is fully numb, explains each step, and helps nervous patients feel at ease from the first visit."
+    ],
+    "quals": [
+      "MDS, Conservative Dentistry and Endodontics",
+      "Specialist in microscopic endodontics"
+    ],
+    "interests": [
+      "Microscope root canal treatment",
+      "Root canal re-treatment",
+      "Complex molars, curved and calcified canals",
+      "Cracked tooth diagnosis",
+      "Tooth-coloured fillings and restorations",
+      "Crowns after root canal treatment"
+    ],
+    "faqs": [
+      [
+        "What is an endodontist?",
+        "A dentist with specialist training in treating the inside of the tooth, mainly through root canal treatment."
+      ],
+      [
+        "What is microscopic endodontics?",
+        "Root canal treatment done under a dental microscope, which magnifies the tooth so hidden canals and cracks can be found and treated precisely."
+      ],
+      [
+        "Does Dr. Rajaram redo old root canals?",
+        "Yes. He treats root canals that have become infected again, using the microscope to find canals missed the first time."
+      ],
+      [
+        "How do I book an appointment with Dr. Rajaram S?",
+        "Call or WhatsApp either clinic and ask for a root canal consultation with Dr. Rajaram."
+      ]
     ]
   },
   "amit-asudani": {
     "featured": false,
-    "bio": [],
+    "heading": "Dr. Amit Asudani, Orthodontics & Smile Design in Bengaluru",
+    "line": "Orthodontics, Clear Aligners & Smile Design · BDS, MSc Orthodontics · 15 years of experience",
+    "seoTitle": "Dr. Amit Asudani, Orthodontics, Clear Aligners & Smile Design, Bengaluru",
+    "meta": "Dr. Amit Asudani has 15 years’ experience in orthodontics, clear aligners, smile design and jaw pain care at our Domlur and MG Road clinics in Bengaluru.",
+    "bio": [
+      "Dr. Amit Asudani brings 15 years of experience in orthodontics and smile design to Dr. Bobby Thomas Dental & Implant Centre. He holds a BDS and an MSc in Orthodontics, along with an Advanced Fellowship in Orofacial & Jaw Pain, TMD, Sleep & Airway Management.",
+      "Dr. Amit focuses on clear aligner treatment and smile design, creating straighter, more balanced smiles planned around each patient’s face, lips and bite. His fellowship training means he also looks beyond the teeth, at jaw pain, clicking jaws, teeth grinding and how the bite and airway affect sleep and comfort.",
+      "He combines careful digital planning with a calm, patient-first approach. Before treatment begins, he walks each patient through their 3D treatment plan, so they know exactly what to expect and how their new smile will look."
+    ],
     "quals": [
       "BDS",
-      "MSc Orthodontics",
+      "MSc, Orthodontics",
       "Advanced Fellowship in Orofacial & Jaw Pain, TMD, Sleep & Airway Management"
+    ],
+    "interests": [
+      "Clear aligners and Invisalign",
+      "Braces for teens and adults",
+      "Smile design and smile makeovers",
+      "Pre-wedding smile planning",
+      "Jaw pain, TMD and teeth grinding",
+      "Bite assessment, including its link with sleep and airway"
+    ],
+    "faqs": [
+      [
+        "Does Dr. Amit Asudani treat adults with clear aligners?",
+        "Yes. He treats both adults and teenagers with clear aligners, for discreet, removable treatment."
+      ],
+      [
+        "What is smile design?",
+        "A planned smile makeover that considers the shape, size, colour and alignment of the teeth in relation to the face."
+      ],
+      [
+        "Can Dr. Amit help with jaw pain or teeth grinding?",
+        "Yes. His advanced fellowship covers jaw pain, TMD, sleep and airway, so he assesses how your bite affects your jaw and comfort."
+      ],
+      [
+        "How do I book an appointment with Dr. Amit Asudani?",
+        "Call or WhatsApp either clinic and ask for a consultation with Dr. Amit."
+      ]
     ]
   },
   "romir-navaneetham": {
     "featured": false,
+    "heading": "Dr. Romir Navaneetham, Implantologist & TMJ Specialist in Bengaluru",
+    "line": "Implantologist & TMJ Specialist · MDS · FICOI (USA) · FTMJF · 5 years of experience",
+    "seoTitle": "Dr. Romir Navaneetham, Implantologist & TMJ Specialist, Bengaluru",
+    "meta": "Dr. Romir Navaneetham is an implantologist and TMJ specialist with 5 years’ experience in dental implants and jaw pain care in Domlur and MG Road, Bengaluru.",
     "bio": [
-      "Dr. Romir Navaneetham is an implantologist and TMJ specialist at our clinics.",
-      "This work covers dental implants, and jaw pain, clicking, teeth grinding and related headaches. TMJ care can include a bite assessment, custom splints or night guards, and follow-up."
+      "Dr. Romir Navaneetham is an implantologist and TMJ specialist at Dr. Bobby Thomas Dental & Implant Centre with 5 years of experience. He holds an MDS, is a Fellow of the International Congress of Oral Implantologists (FICOI, USA) and holds a fellowship in TMJ disorders (FTMJF).",
+      "In implant dentistry, Dr. Romir plans and places implants using CBCT 3D imaging, from single missing teeth to multiple-tooth bridges and full-mouth rehabilitation. He is part of the clinic’s implant team, which also handles bone grafting and immediate implants.",
+      "As a TMJ specialist, he treats jaw pain, clicking, locking, teeth grinding and related headaches. He starts with a careful assessment of the jaw joints, muscles and bite, and favours conservative care such as custom splints, night guards, jaw exercises and bite correction."
     ],
     "quals": [
       "MDS",
-      "Implantologist, FICIO (USA)",
-      "TMJ Specialist, FTMJF"
+      "FICOI (USA), Fellow of the International Congress of Oral Implantologists",
+      "FTMJF, Fellowship in TMJ disorders"
+    ],
+    "interests": [
+      "Single and multiple tooth implants",
+      "Full-mouth implant rehabilitation",
+      "Immediate implants and bone grafting",
+      "CBCT-guided implant planning",
+      "TMJ and jaw pain treatment",
+      "Teeth grinding, splints and night guards"
+    ],
+    "faqs": [
+      [
+        "What is an implantologist?",
+        "A dentist with advanced training in planning and placing dental implants to replace missing teeth."
+      ],
+      [
+        "What does a TMJ specialist treat?",
+        "Problems with the jaw joint and jaw muscles, such as jaw pain, clicking, locking, teeth grinding and related headaches."
+      ],
+      [
+        "Does Dr. Romir use CBCT for implant planning?",
+        "Yes. Every implant case is planned with a CBCT 3D scan for safe, accurate placement."
+      ],
+      [
+        "How do I book an appointment with Dr. Romir Navaneetham?",
+        "Call or WhatsApp either clinic and ask for an implant or TMJ consultation with Dr. Romir."
+      ]
     ]
   }
 };

@@ -9,7 +9,7 @@ const initials = (name: string) =>
 export function DoctorPortrait({ doctor, sizes, priority }: { doctor: Doctor; sizes: string; priority?: boolean }) {
   const label = [doctor.name, doctor.role ?? doctor.profession].filter(Boolean).join(", ");
   return doctor.photo ? (
-    <Image src={images[doctor.photo]} alt={label} sizes={sizes} priority={priority} />
+    <Image src={images[doctor.photo]} alt={label} sizes={sizes} priority={priority} placeholder="blur" />
   ) : (
     <span className="doc-mono" role="img" aria-label={label}>{initials(doctor.name)}</span>
   );

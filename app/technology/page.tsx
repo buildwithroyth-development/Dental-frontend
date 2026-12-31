@@ -25,7 +25,6 @@ export default function TechnologyPage() {
     <main id="main" className="tech-index">
       <PageHero
         crumb="Technology"
-        eyebrow="Technology we use"
         title={<>Technology Behind <span className="em">Your Dental Care.</span></>}
         leads={[
           "Our clinics use modern dental technology to support assessment, treatment planning and selected procedures.",
@@ -39,7 +38,6 @@ export default function TechnologyPage() {
       <section className="clinic-feature" aria-labelledby="cf-h">
         <div className="wrap">
           <div className="section-head">
-            <span className="eyebrow" data-reveal="">Inside our clinic</span>
             <h2 id="cf-h" className="split h2" data-reveal=""><SplitWords>A Calm Space Where Care <span className="em">Is Explained.</span></SplitWords></h2>
             <p className="lead" data-reveal="">Our patient education areas are where your dentist walks you through your images, scans and treatment options before anything begins.</p>
           </div>

@@ -15,7 +15,6 @@ export default function GalleryPage() {
     <main id="main">
       <PageHero
         crumb="Smile gallery"
-        eyebrow="REAL SMILES, REAL STORIES"
         title={<>A Closer Look at <span className="em">Smile Transformations.</span></>}
         leads={[
           "Every smile is unique, and every dental treatment journey is different. Explore selected dental cases and smile transformations from our clinic.",

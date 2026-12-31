@@ -16,7 +16,6 @@ export function BlogTeaser() {
     <section className="section" id="blog" aria-labelledby="blog-h">
       <div className="wrap">
         <div className="section-head">
-          <span className="eyebrow" data-reveal="">FROM OUR BLOG</span>
           <h2 id="blog-h" className="split h2" data-reveal=""><SplitWords>Dental health <span className="em">guides.</span></SplitWords></h2>
         </div>
         <ul className="blog-grid four">

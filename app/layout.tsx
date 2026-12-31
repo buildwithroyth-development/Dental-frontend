@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   other: { "geo.region": "IN-KA", "geo.placename": "Bengaluru" },
-  title: "Dentist in Bengaluru | Dr. Bobby Thomas Dental & Implant",
+  title: "Dentist in Bangalore, Ashok Nagar & Domlur | Dr. Bobby Thomas",
   description:
     "Thoughtful, personalised dental care in Bengaluru. 30+ years of advanced dentistry: implants, root canal treatment, smile design and comprehensive dental care at EGL Domlur and Magrath Road.",
 };

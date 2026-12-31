@@ -48,13 +48,17 @@ export const websiteSchema = () => ({
 });
 
 /** The doctor's role is shown when the title stays short enough to appear whole in search results. */
-export function doctorTitle({ name, role }: Doctor) {
+export function doctorTitle({ id, name, role }: Doctor) {
+  const { seoTitle } = doctorDetails[id];
+  if (seoTitle) return seoTitle;
   const withRole = role && `${name} | ${role}`;
   return withRole && withRole.length <= 60 ? withRole : `${name} | Dr. Bobby Thomas Dental, Bengaluru`;
 }
 
 /** A search-result summary built only from what the clinic has supplied about the doctor. */
 export function doctorDescription({ id, name, role }: Doctor) {
+  const { meta } = doctorDetails[id];
+  if (meta) return meta;
   const quals = doctorDetails[id].quals?.slice(0, 2).join(", ");
   const intro = `${[name, role].filter(Boolean).join(", ")} at ${site.name}, Bengaluru.`;
   return quals ? `${intro} ${quals}.` : intro;

@@ -16,7 +16,6 @@ export default function TreatmentsPage() {
     <main id="main">
       <PageHero
         crumb="Treatments"
-        eyebrow="WHAT WE OFFER"
         title={<>Comprehensive Dental Care for <span className="em">Every Smile.</span></>}
         leads={[
           "From preventive dental check-ups to advanced restorative and cosmetic procedures, we offer a range of dental treatments designed to support your oral health and smile goals.",
@@ -27,7 +26,6 @@ export default function TreatmentsPage() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="eyebrow" data-reveal="">Explore in 3D</span>
               <h2 id="ex-h" className="split h2" data-reveal=""><SplitWords>Choose a Treatment. <span className="em">See It in the Mouth.</span></SplitWords></h2>
             </div>
           </div>

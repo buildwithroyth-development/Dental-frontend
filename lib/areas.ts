@@ -45,4 +45,46 @@ export const areas: Area[] = [
     landmark: "Sadat Court, directly opposite Garuda Mall on Magrath Road, PIN code 560025.",
     route: "Within Ashok Nagar, make your way to Magrath Road and use Garuda Mall as your marker. Sadat Court is across the road from it.",
   },
+  {
+    id: "koramangala", name: "Koramangala", clinic: "egl",
+    line: "Our EGL clinic in Embassy Golf Links, Domlur, sits on the Intermediate Ring Road that links Koramangala and Domlur.",
+    landmark: "Embassy Golf Links business park and, inside it, Pyramid Food Court. The clinic is on the first floor, above the food court.",
+    route: "From Koramangala, take the Intermediate Ring Road towards Domlur until you reach Embassy Golf Links, then ask for Pyramid Food Court.",
+  },
+  {
+    id: "vivek-nagar", name: "Vivek Nagar", clinic: "egl",
+    line: "Patients from Vivek Nagar can visit our EGL clinic in Embassy Golf Links, Domlur, or our Magrath Road clinic in Ashok Nagar.",
+    landmark: "Embassy Golf Links business park and Pyramid Food Court. The clinic is on the first floor, above the food court.",
+    route: "From Vivek Nagar, make your way to the Intermediate Ring Road and go to Embassy Golf Links. An auto or cab is the easiest option.",
+  },
+  {
+    id: "austin-town", name: "Austin Town", clinic: "magrath",
+    line: "Our Magrath Road clinic in Ashok Nagar, opposite Garuda Mall, is a short trip from Austin Town.",
+    landmark: "Garuda Mall on Magrath Road. The clinic is on the 3rd floor of Sadat Court, directly opposite.",
+    route: "From Austin Town, take an auto or cab to Garuda Mall on Magrath Road, then cross to Sadat Court.",
+  },
+  {
+    id: "residency-road", name: "Residency Road", clinic: "magrath",
+    line: "Our Magrath Road clinic in Ashok Nagar, opposite Garuda Mall, is close to Residency Road.",
+    landmark: "Garuda Mall on Magrath Road. The clinic is on the 3rd floor of Sadat Court, directly opposite.",
+    route: "From Residency Road, head towards Garuda Mall on Magrath Road. In an auto or cab, ask for Sadat Court, opposite Garuda Mall.",
+  },
+  {
+    id: "richmond-town", name: "Richmond Town", clinic: "magrath",
+    line: "Our Magrath Road clinic in Ashok Nagar, opposite Garuda Mall, is close to Richmond Town.",
+    landmark: "Garuda Mall. The clinic is on the 3rd floor of Sadat Court, opposite the mall.",
+    route: "From Richmond Town, head across Richmond Road to Magrath Road and look for Garuda Mall. Sadat Court is opposite.",
+  },
+];
+
+/* the searches the clinic wants to be found for, each with the page that answers it */
+export const searched: [label: string, href: string][] = [
+  ["Dental Implants in Bangalore", "/treatments/dental-implants"],
+  ["Invisalign in Bangalore", "/treatments/invisalign"],
+  ["Root Canal Treatment in Bangalore", "/treatments/root-canal"],
+  ["Laser Dentist in Bangalore", "/treatments/laser-microscopic-dentistry"],
+  ["Family Dentist in Bangalore", "/treatments/family-dental-care"],
+  ["Pediatric Dentist in Bangalore", "/treatments/pediatric-dentistry"],
+  ["Orthodontist and Braces in Bangalore", "/treatments/orthodontics"],
+  ["Teeth Whitening in Bangalore", "/treatments/teeth-whitening"],
 ];

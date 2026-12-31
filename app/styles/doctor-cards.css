@@ -15,7 +15,7 @@
   .docs > li:nth-child(5):nth-last-child(2) { grid-column: 3 / span 2; }
 }
 .js .docs > li[data-reveal] { opacity: 1; transform: none; }
-.doc-card { position: relative; display: block; width: 100%; overflow: hidden; text-align: center; text-decoration: none; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-bottom: 3px solid var(--cocoa); border-radius: 22px; padding-bottom: 1.25rem; -webkit-tap-highlight-color: transparent; }
+.doc-card { position: relative; display: block; width: 100%; overflow: hidden; text-align: center; text-decoration: none; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-bottom: 3px solid var(--cocoa); border-radius: 8px; padding-bottom: 1.25rem; -webkit-tap-highlight-color: transparent; }
 .doc-photo { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-2); margin-bottom: 1rem; }
 .doc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 50% 0; }
 .doc-mono { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; font-family: var(--font-serif); font-style: italic; font-size: clamp(3rem, 6vw, 4.6rem); color: var(--caramel); }
@@ -32,19 +32,20 @@
   .doc-card::before, .doc-card::after { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 4 / 5; pointer-events: none; }
   .doc-card::before { content: ""; z-index: 2; background: linear-gradient(115deg, transparent 35%, rgba(255,251,242, .45) 50%, transparent 65%); transform: translateX(-120%); }
   .doc-card::after { content: "View profile  \2192"; z-index: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 1.4rem; background: linear-gradient(to top, rgba(14,26,51, .9), rgba(14,26,51, 0) 55%); font-size: .7rem; font-weight: 700; line-height: 1; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-ink); opacity: 0; transform: translateY(14px); }
-  .doc-card:hover, .doc-card:focus-visible { transform: translateY(-10px); border-color: var(--cocoa); box-shadow: 0 26px 50px -22px rgba(14,26,51, .45); }
+  .doc-card:hover, .doc-card:focus-visible { transform: translateY(-4px); border-color: var(--cocoa); box-shadow: none; }
   .doc-card:hover::before { transform: translateX(120%); }
   .doc-card:hover::after, .doc-card:focus-visible::after { opacity: 1; transform: none; }
-  .doc-card:hover .doc-photo img { transform: scale(1.045); }
+  .doc-card:hover .doc-photo img { transform: scale(1.02); }
 }
 .doc-card:focus-visible { border-color: var(--cocoa); }
 @media (prefers-reduced-motion: no-preference) {
   .doc-card { transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 200ms ease; }
-  .doc-card::after { transition: opacity 450ms, transform 450ms; }
-  .doc-card:hover::before { transition: transform 1100ms; }
-  .doc-photo img { transition: transform 1100ms var(--ease-out); }
+  .doc-card::after { transition: opacity 200ms ease, transform 200ms var(--ease-out); }
+  .doc-card:hover::before { transition: transform 600ms var(--ease-out); }
+  .doc-photo img { transition: transform 300ms var(--ease-out); }
+  .doc-card:active { transform: scale(.98); transition-duration: 140ms; }
   /* arrival: each card rises and is uncovered in turn */
   .js .docs > li:not(.in) > .doc-card { clip-path: inset(100% 0 0 0 round 22px); }
-  .js .docs > li.in > .doc-card { animation: doc-in 800ms var(--ease-out) var(--d, 0ms) backwards; }
+  .js .docs > li.in > .doc-card { animation: doc-in 400ms var(--ease-out) var(--d, 0ms) backwards; }
 }
-@keyframes doc-in { from { clip-path: inset(100% 0 0 0 round 22px); transform: translateY(2.5rem); } to { clip-path: inset(0 0 0 0 round 22px); transform: none; } }
+@keyframes doc-in { from { clip-path: inset(100% 0 0 0 round 22px); transform: translateY(1rem); } to { clip-path: inset(0 0 0 0 round 22px); transform: none; } }

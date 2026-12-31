@@ -25,7 +25,6 @@ export function Hero() {
             {phrases.map((p, i) => <span className="lp-say" style={at(i)} key={p}><span>{p}</span></span>).flatMap((el, i) => (i ? [" ", el] : [el]))}
             <span className="sr-only"> Dental care in Bengaluru</span>
           </h1>
-          <svg className="lp-arc" viewBox="0 0 400 60" aria-hidden="true" preserveAspectRatio="none"><path d="M4 8 C 90 62, 310 62, 396 8" pathLength="1" /></svg>
           <p className="lp-lead">Comprehensive dental care that <em style={at(0)}>preserves natural teeth</em> and <em style={at(1)}>restores healthy smiles.</em></p>
           <div className="lp-actions">
             <Link className="btn" href="/contact">Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
