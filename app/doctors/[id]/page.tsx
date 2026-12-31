@@ -66,20 +66,16 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
         </div>
         {(quals || interests || faqs) && (
           <div className="wrap dp-detail">
-            {(quals || interests) && (
-              <div className="dp-cols">
-                {quals && (
-                  <div className="dp-block">
-                    <h2 className="split" data-reveal=""><SplitWords>Qualifications &amp; Professional Credentials</SplitWords></h2>
-                    <ul className="quals">{quals.map((q) => <li data-reveal="" key={q}>{q}</li>)}</ul>
-                  </div>
-                )}
-                {interests && (
-                  <div className="dp-block">
-                    <h2 className="split" data-reveal=""><SplitWords>{faqs ? "Areas of expertise" : "Areas of Clinical Interest"}</SplitWords></h2>
-                    <ul className="tags">{interests.map((q) => <li data-reveal="" key={q}>{q}</li>)}</ul>
-                  </div>
-                )}
+            {quals && (
+              <div className="dp-block">
+                <h2 className="split" data-reveal=""><SplitWords>Qualifications &amp; Professional Credentials</SplitWords></h2>
+                <ul className="quals">{quals.map((q) => <li data-reveal="" key={q}>{q}</li>)}</ul>
+              </div>
+            )}
+            {interests && (
+              <div className="dp-block dp-exp">
+                <h2 className="split" data-reveal=""><SplitWords>{faqs ? "Areas of expertise" : "Areas of Clinical Interest"}</SplitWords></h2>
+                <ul data-reveal="fade">{interests.map((q, i) => <li style={{ "--n": i } as CSSProperties} key={q}>{q}</li>)}</ul>
               </div>
             )}
             {faqs && (

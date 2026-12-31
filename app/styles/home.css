@@ -163,10 +163,33 @@
 .ab-quals-h { margin: 1.2rem 0 .6rem; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sand); }
 
 /* visitors from abroad: four steps through the trip */
-.vi-head { display: grid; gap: 1.2rem 3rem; align-items: end; margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
+.vi-head { display: grid; gap: 1.2rem 3rem; align-items: center; margin-bottom: clamp(1.6rem, 4vw, 2.6rem); }
 .vi-head .lead { margin: 0; }
 .vi-head .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.3rem; }
 @media (min-width: 900px) { .vi-head { grid-template-columns: 1.15fr 1fr; } }
+
+/* one flight path, from the visitor's city to Bengaluru */
+.vi-flight { justify-self: center; width: min(100%, 440px); }
+.vi-flight svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vf-route { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.vf-flown { fill: none; stroke: var(--sand); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: .62 1; }
+.vf-from { fill: var(--bg); stroke: var(--sand); stroke-width: 1.5; }
+.vf-tooth { fill: none; stroke: var(--sand); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.vf-glint { fill: #f0dca8; }
+.vi-flight text { fill: var(--muted); font-size: 14px; }
+.vf-plane { fill: var(--sand); offset-distance: 62%; offset-rotate: auto; }
+/* one slow trip when it first comes into view; it then rests mid-flight */
+@media (prefers-reduced-motion: no-preference) {
+  .js .vi-flight:not(.in) .vf-flown { stroke-dasharray: 0 1; }
+  .js .vi-flight.in .vf-flown { animation: vf-draw 2.2s cubic-bezier(.77, 0, .175, 1) both; }
+  .js .vi-flight.in .vf-plane { animation: vf-fly 2.2s cubic-bezier(.77, 0, .175, 1) both; }
+  /* the glint catches as the plane settles */
+  .js .vi-flight:not(.in) .vf-glint { opacity: 0; }
+  .js .vi-flight.in .vf-glint { animation: vf-glint .7s 1.9s cubic-bezier(.23, 1, .32, 1) both; }
+}
+@keyframes vf-draw { from { stroke-dasharray: 0 1; } }
+@keyframes vf-fly { from { offset-distance: 0%; } }
+@keyframes vf-glint { from { opacity: 0; } }
 
 .vi-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem 1.6rem; counter-reset: vs; }
 .vi-steps li { counter-increment: vs; display: grid; gap: .35rem; align-content: start; padding-top: 1rem; border-top: 1px solid var(--line-strong); }

@@ -158,12 +158,16 @@
 @media (min-width: 920px) { #main .dp-photo { position: sticky; top: 120px; } }
 /* doctor profile: photo and introduction side by side, then credentials and questions across the full width */
 #main .dp-detail { margin-top: clamp(2.5rem, 4vw, 3.5rem); padding-top: clamp(2rem, 3vw, 2.5rem); border-top: 1px solid var(--line-strong); }
-#main .dp-cols { display: grid; gap: 2.5rem; }
-#main .dp-cols .dp-block { margin-top: 0; }
-/* areas of expertise: an aligned list, not a pile of boxes (nothing here is clickable) */
-#main .dp-detail .tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 2.5rem; margin: 0; padding: 0; list-style: none; }
-#main .dp-detail .tags li { display: flex; align-items: baseline; gap: .8rem; margin: 0; padding: .95rem 0; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: none; box-shadow: none; font-size: 1.02rem; line-height: 1.4; color: var(--text); }
-#main .dp-detail .tags li::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; translate: 0 -1px; rotate: 45deg; background: var(--gold, #c9a45c); }
+/* areas of expertise: a plain list with solid gold tooth bullets */
+#main .dp-exp ul { display: grid; gap: .8rem; justify-items: start; margin: 0; padding: 0; list-style: none; }
+#main .dp-exp li { display: flex; align-items: flex-start; gap: .8rem; font-size: 1.08rem; font-weight: 500; line-height: 1.6; color: var(--text); }
+#main .dp-exp li::before { content: ""; flex: 0 0 auto; width: 1.2rem; height: 1.2rem; margin-top: .24rem; background: var(--sand); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 3C4.9 3 3.5 5 3.5 7.6c0 2 .9 3.3 1.5 5 .7 2.2.7 8.4 2.8 8.4 1.9 0 1.6-5.6 4.2-5.6s2.3 5.6 4.2 5.6c2.1 0 2.1-6.2 2.8-8.4.6-1.7 1.5-3 1.5-5C20.5 5 19.1 3 16.5 3c-1.8 0-2.7 1-4.5 1s-2.7-1-4.5-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.5 3C4.9 3 3.5 5 3.5 7.6c0 2 .9 3.3 1.5 5 .7 2.2.7 8.4 2.8 8.4 1.9 0 1.6-5.6 4.2-5.6s2.3 5.6 4.2 5.6c2.1 0 2.1-6.2 2.8-8.4.6-1.7 1.5-3 1.5-5C20.5 5 19.1 3 16.5 3c-1.8 0-2.7 1-4.5 1s-2.7-1-4.5-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* once, when the list arrives, the teeth fill in one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .js #main .dp-exp ul:not(.in) li::before { opacity: 0; }
+  .js #main .dp-exp ul.in li::before { animation: exp-tooth .3s calc(var(--n) * 90ms) cubic-bezier(.23, 1, .32, 1) backwards; }
+}
+@keyframes exp-tooth { from { opacity: 0; transform: scale(.9); } }
 
 /* ---------- phones ---------- */
 .tabbar { display: none; }
