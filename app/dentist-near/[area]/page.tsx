@@ -7,9 +7,9 @@ import { Faq } from "@/components/shared/Faq";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
-import { areas } from "@/lib/areas";
+import { areas, phrase, speciality } from "@/lib/areas";
 import { clinicSchema, faqSchema } from "@/lib/seo";
-import { clinics, faqs, treatments } from "@/lib/site";
+import { clinics, doctors, faqs, treatments } from "@/lib/site";
 
 /* every area is prerendered from the list below, so navigation need not be validated as instant */
 export const instant = false;
@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: PageProps<"/dentist-near/[are
   if (!area) return {};
   const clinic = clinics.find((c) => c.id === area.clinic)!;
   return {
-    title: `Dentist near ${area.name}, Bangalore | Dr. Bobby Thomas Dental`,
-    description: `Looking for the best dentist near ${area.name}? Implants, Invisalign, root canals and laser dentistry at our ${clinic.id === "egl" ? "EGL, Domlur" : "Magrath Road"} clinic. Open Monday to Saturday.`,
+    title: `Best Dentist in ${area.name}, Bangalore | Dr. Bobby Thomas Dental`,
+    description: `Best dental clinic near ${area.name}: implants, Invisalign, root canals and laser dentistry at our ${clinic.id === "egl" ? "EGL, Domlur" : "Magrath Road"} clinic. Open Monday to Saturday.`,
   };
 }
 
@@ -47,7 +47,7 @@ export default async function AreaPage({ params }: PageProps<"/dentist-near/[are
       <section className="page-hero">
         <div className="wrap">
           <Crumbs trail={[["Clinics", "/clinics"]]} current={`Dentist near ${area.name}`} />
-          <h1 className="split"><SplitWords>{`Dentist near ${area.name}, Bangalore`}</SplitWords></h1>
+          <h1 className="split"><SplitWords>{`Best Dentist in ${area.name}, Bangalore`}</SplitWords></h1>
           <p className="lead" data-reveal="">{area.line} Led by Dr. Bobby Thomas (BDS, FICOI), who has more than 30 years of experience, the clinic offers complete dental care under one roof.</p>
           <div className="actions" data-reveal="">
             <Link className="btn" href={`/contact?clinic=${clinic.id}`}>Book a consultation <span className="arrow" aria-hidden="true">→</span></Link>
@@ -74,21 +74,34 @@ export default async function AreaPage({ params }: PageProps<"/dentist-near/[are
 
         <section className="row">
           <div className="side">
-            <h2 className="split" data-reveal=""><SplitWords>{`Looking for the best dentist near ${area.name}?`}</SplitWords></h2>
+            <h2 className="split" data-reveal=""><SplitWords>{`Best dental clinic near ${area.name}`}</SplitWords></h2>
           </div>
           <div className="content">
-            <p data-reveal="">Patients from {area.name} come to us for <Link className="link" href="/treatments/dental-implants">dental implants</Link>, <Link className="link" href="/treatments/invisalign">Invisalign clear aligners</Link>, <Link className="link" href="/treatments/root-canal">root canal treatment</Link> and <Link className="link" href="/treatments/laser-microscopic-dentistry">laser dentistry</Link>.</p>
+            <p data-reveal="">Looking for the best dentist near {area.name}? Patients from {area.name} come to our {clinic.name} clinic for dental implants, Invisalign, root canal treatment and laser dentistry.</p>
           </div>
         </section>
 
         <section className="row">
           <div className="side">
-            <h2 className="split" data-reveal=""><SplitWords>Treatments at our clinics</SplitWords></h2>
+            <h2 className="split" data-reveal=""><SplitWords>{`Best dental treatments in ${area.name}`}</SplitWords></h2>
           </div>
           <div className="content">
             <ul className="chips" style={{ listStyle: "none", padding: 0 }} data-reveal="">
               {treatments.map((t) => (
-                <li key={t.id}><Link className="chip" href={`/treatments/${t.id}`}>{t.name}</Link></li>
+                <li key={t.id}><Link className="chip" href={`/treatments/${t.id}`}>Best {phrase(t)} in {area.name}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="row">
+          <div className="side">
+            <h2 className="split" data-reveal=""><SplitWords>{`Best dentists for ${area.name}`}</SplitWords></h2>
+          </div>
+          <div className="content">
+            <ul className="chips" style={{ listStyle: "none", padding: 0 }} data-reveal="">
+              {doctors.map((d) => (
+                <li key={d.id}><Link className="chip" href={`/doctors/${d.id}`}>Best {speciality[d.id]} in {area.name}: {d.name}</Link></li>
               ))}
             </ul>
           </div>

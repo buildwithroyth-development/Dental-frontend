@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { PageMotion } from "@/components/shared/PageMotion";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { TeamGrid } from "@/components/shared/TeamGrid";
+import { areas, speciality } from "@/lib/areas";
 import { doctorDetails } from "@/lib/content";
 import { doctorDescription, doctorSchema, doctorTitle, faqSchema } from "@/lib/seo";
 import { doctors } from "@/lib/site";
@@ -86,6 +87,12 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[id]">)
             )}
           </div>
         )}
+      </section>
+      <section className="dp-areas">
+        <div className="wrap">
+          <h2 className="split" data-reveal=""><SplitWords>{`Best ${speciality[id]} in Bangalore`}</SplitWords></h2>
+          <p data-reveal="">Looking for the best {speciality[id]} near you? {doctor.name} is part of our team at EGL, Domlur and Magrath Road. Patients come to us from {areas.map((a, i) => <span key={a.id}>{i > 0 && (i === areas.length - 1 ? " and " : ", ")}<Link className="link" href={`/dentist-near/${a.id}`}>{a.name}</Link></span>)}.</p>
+        </div>
       </section>
       <section className="team-strip">
         <div className="wrap">

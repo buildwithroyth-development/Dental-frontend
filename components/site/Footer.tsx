@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { areas, searched } from "@/lib/areas";
-import { clinics, emailHref, site, treatments } from "@/lib/site";
+import { areas, searched, speciality } from "@/lib/areas";
+import { clinics, doctors, emailHref, site, treatments } from "@/lib/site";
 import { Brand } from "./Brand";
 
 async function Copyright() {
@@ -19,6 +19,13 @@ const explore: [string, string][] = [
   ["Contact", "/contact"],
 ];
 
+/* the search-wording lists, shown in columns */
+const groups: [title: string, links: [label: string, href: string][]][] = [
+  ["Best dental treatments in Bangalore", searched],
+  ["Best dentists in Bangalore", doctors.map((d) => [`Best ${speciality[d.id]} in Bangalore: ${d.name}`, `/doctors/${d.id}`])],
+  ["Areas we serve", areas.map((a) => [`Best Dentist in ${a.name}`, `/dentist-near/${a.id}`])],
+];
+
 export function Footer() {
   return (
     <footer className="site-footer ft">
@@ -31,7 +38,7 @@ export function Footer() {
             <p className="ft-mail">Patients abroad: <a href={emailHref}>{site.email}</a></p>
           </div>
 
-          <nav aria-label="Treatments">
+          <nav className="ft-treat" aria-label="Treatments">
             <h4>Treatments</h4>
             <ul className="ft-two">
               {treatments.slice(0, 5).map((t) => (
@@ -67,14 +74,13 @@ export function Footer() {
           </div>
         </div>
 
-        <nav className="ft-seo" aria-label="Popular treatments and areas we serve">
-          <p>
-            {searched.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
-          </p>
-          <p>
-            <span>Patients visit us from:</span>
-            {areas.map((a) => <Link href={`/dentist-near/${a.id}`} key={a.id}>{a.name}</Link>)}
-          </p>
+        <nav className="ft-seo" aria-label="Popular searches, doctors and areas we serve">
+          {groups.map(([title, links]) => (
+            <div key={title}>
+              <h4>{title}</h4>
+              <ul>{links.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul>
+            </div>
+          ))}
         </nav>
 
         <div className="ft-bar">

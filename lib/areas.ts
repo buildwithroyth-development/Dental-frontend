@@ -1,3 +1,5 @@
+import { treatments } from "./site";
+
 /* Neighbourhood pages ("dentist near ..."). Each area points to the clinic that serves it, with the
    landmark to look for and how to get there from that neighbourhood. */
 export type Area = { id: string; name: string; clinic: "egl" | "magrath"; line: string; landmark: string; route: string };
@@ -77,14 +79,28 @@ export const areas: Area[] = [
   },
 ];
 
-/* the searches the clinic wants to be found for, each with the page that answers it */
+/* The clinic's requested search wording: "Best ... in <area>", for every treatment and every doctor. */
+const phrases: Record<string, string> = {
+  "invisalign": "Invisalign",
+  "laser-microscopic-dentistry": "Laser Dentist",
+  "family-dental-care": "Family Dentist",
+  "pediatric-dentistry": "Pediatric Dentist",
+  "pre-wedding-smile": "Pre-Wedding Smile Makeover",
+};
+export const phrase = (t: { id: string; name: string }) => phrases[t.id] ?? t.name;
+
+export const speciality: Record<string, string> = {
+  "bobby-thomas": "Implant Dentist",
+  "pranav": "Orthodontist",
+  "saad-ahmed": "Root Canal and Family Dentist",
+  "aswathy": "Periodontist (Gum Specialist)",
+  "rajaram": "Endodontist (Root Canal Specialist)",
+  "amit-asudani": "Clear Aligner and Smile Design Dentist",
+  "romir-navaneetham": "Implantologist and TMJ Specialist",
+};
+
 export const searched: [label: string, href: string][] = [
-  ["Dental Implants in Bangalore", "/treatments/dental-implants"],
-  ["Invisalign in Bangalore", "/treatments/invisalign"],
-  ["Root Canal Treatment in Bangalore", "/treatments/root-canal"],
-  ["Laser Dentist in Bangalore", "/treatments/laser-microscopic-dentistry"],
-  ["Family Dentist in Bangalore", "/treatments/family-dental-care"],
-  ["Pediatric Dentist in Bangalore", "/treatments/pediatric-dentistry"],
-  ["Orthodontist and Braces in Bangalore", "/treatments/orthodontics"],
-  ["Teeth Whitening in Bangalore", "/treatments/teeth-whitening"],
+  ["Best Dental Clinic in Bangalore", "/clinics"],
+  ["Best Dentist in Bangalore", "/doctors"],
+  ...treatments.map((t): [string, string] => [`Best ${phrase(t)} in Bangalore`, `/treatments/${t.id}`]),
 ];

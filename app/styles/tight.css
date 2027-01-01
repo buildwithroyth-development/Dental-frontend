@@ -118,11 +118,19 @@
 /* a heading that carries the profession and city */
 #main .dp-main h1.long, #main .tp-hero h1.long { font-size: clamp(2rem, 1.5rem + 1.8vw, 3.1rem); line-height: 1.08; }
 /* footer lines of treatment and area links */
-.ft-seo { border-top: 1px solid var(--line-strong); padding: .7rem 0; font-size: .8rem; color: var(--muted); }
-.ft-seo p { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: 0 0 .35rem; }
-.ft-seo p:last-child { margin: 0; }
-.site-footer .ft-seo a { color: var(--muted); display: inline-block; padding-block: .25rem; }
-.ft-seo span { padding-block: .25rem; color: var(--text); font-weight: 600; }
+/* footer search links: all visible, as flowing lines under small headings so they take little height */
+.ft-seo > div { border-top: 1px solid var(--line-strong); padding: .65rem 0 .6rem; }
+.ft-seo h4 { margin-bottom: .2rem; }
+.site-footer .ft-seo ul { display: block; margin: 0; padding: 0; list-style: none; font-size: .74rem; line-height: 1.5; }
+.ft-seo li { display: inline; }
+.ft-seo li:not(:last-child)::after { content: "·"; margin: 0 .5rem; color: var(--sand); }
+/* inline padding makes each link easier to tap without adding height */
+.site-footer .ft-seo a { display: inline; padding-block: .3rem; color: var(--muted); }
+.site-footer .ft-seo a:hover { color: var(--text); }
+/* phones: tighter lines, and no short treatment column since every treatment is listed just below */
+@media (max-width: 699px) { .site-footer .ft-seo ul { font-size: .7rem; line-height: 1.7; } .ft .ft-treat { display: none; } }
+/* phones: room under the lists so the floating buttons cover the copyright row's empty side, not a link */
+@media (max-width: 699px) { .site-footer .ft-bar { min-height: 7.5rem; align-content: start; padding-right: 5rem; } }
 /* clinic photos: one row on wide screens, two by two on phones */
 #main .clinic-inside { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-top: 1.5rem; }
 #main .clinic-inside .ph { margin: 0; height: auto; aspect-ratio: 3 / 4; }
@@ -211,3 +219,8 @@
   .site-footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
   #main .explorer.has-model .model, #main .explorer.brief.has-model .model { top: .5rem; }
 }
+
+/* doctor pages: the area wording, between the profile and the team */
+#main .dp-areas { padding-bottom: clamp(2rem, 4vw, 3rem); }
+#main .dp-areas h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); margin-bottom: .6rem; }
+#main .dp-areas p { max-width: 75ch; color: var(--muted); }

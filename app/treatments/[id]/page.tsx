@@ -9,7 +9,7 @@ import { PageMotion } from "@/components/shared/PageMotion";
 import { Photo } from "@/components/shared/Photo";
 import { SplitWords } from "@/components/shared/SplitWords";
 import { SectionBody, sectionHeading } from "@/components/treatment/SectionBody";
-import { areas } from "@/lib/areas";
+import { areas, phrase } from "@/lib/areas";
 import { treatmentDetails } from "@/lib/content";
 import { clinics, site, treatments } from "@/lib/site";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -23,9 +23,6 @@ const reasons: [string, string][] = [
   ["Personalised Treatment Plans", "Dental recommendations based on individual oral health conditions and patient expectations."],
   ["Clear Communication", "We explain dental conditions, treatment alternatives and associated considerations."],
 ];
-
-/* the services the clinic wants found by neighbourhood, as they read in a sentence */
-const local: Record<string, string> = { "dental-implants": "dental implants", "invisalign": "Invisalign", "root-canal": "root canal treatment", "laser-microscopic-dentistry": "laser dentistry" };
 
 /* every id is prerendered from the list below, so navigation need not be validated as instant */
 export const instant = false;
@@ -94,11 +91,10 @@ export default async function TreatmentPage({ params }: PageProps<"/treatments/[
             <h2 className="split" data-reveal=""><SplitWords>Frequently Asked Questions</SplitWords></h2>
             <Faq items={detail.faqs} />
           </section>
-          {local[id] && (
-            <p data-reveal="">
-              Patients come to us for {local[id]} from {areas.map((a, i) => <span key={a.id}>{i > 0 && (i === areas.length - 1 ? " and " : ", ")}<Link className="link" href={`/dentist-near/${a.id}`}>{a.name}</Link></span>)}.
-            </p>
-          )}
+          <section className="tp-sec" id={`${id}-areas`}>
+            <h2 className="split" data-reveal=""><SplitWords>{`Best ${phrase(treatment)} in Bangalore`}</SplitWords></h2>
+            <p data-reveal="">Looking for the best {phrase(treatment)} near you? Patients come to us from {areas.map((a, i) => <span key={a.id}>{i > 0 && (i === areas.length - 1 ? " and " : ", ")}<Link className="link" href={`/dentist-near/${a.id}`}>{a.name}</Link></span>)}.</p>
+          </section>
           <p className="tp-book" data-reveal="">
             <b>Book your consultation:</b> {clinics.map((c, i) => <span key={c.id}>{i > 0 && " · "}{c.name.split(",")[0]} <a href={c.phoneHref}>{c.phone}</a></span>)} · Monday to Saturday, 10:00 AM–7:30 PM
           </p>
